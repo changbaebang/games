@@ -3,7 +3,8 @@
    COLOUR and TYPE: 하늘색 배경, 초록 섬, 재난마다 다른 하늘빛 / Jua */
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#8ad0ff;font-family:'Jua',system-ui,sans-serif;color:#2a2a2a;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;overscroll-behavior:none}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#game{position:fixed;inset:0}#game canvas{display:block}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:3}
 .hud{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:6px;z-index:5;pointer-events:none;max-width:calc(100% - 70px)}
 .hud>div{background:rgba(255,252,240,.94);border-radius:12px;padding:4px 10px;font-size:16px;box-shadow:0 2px 0 rgba(0,0,0,.25);display:flex;align-items:center;gap:6px}
 .hud b{font-weight:400}
@@ -20,7 +21,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#8ad0ff;font-family:'J
 #banner{position:fixed;left:50%;top:24%;transform:translate(-50%,-50%) scale(.7);background:linear-gradient(180deg,#fff6d0,#ffc85a);color:#6a3a00;border:4px solid #fff;border-radius:20px;padding:12px 22px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transition:opacity .25s,transform .25s;z-index:20;pointer-events:none;max-width:92vw}
 #banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#banner b{display:block;font-size:24px;font-weight:400}#banner small{font-size:16px}
 .pad{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:12px;z-index:6}
-#leftPad{left:max(14px,env(safe-area-inset-left))}#rightPad{right:max(14px,env(safe-area-inset-right));align-items:flex-end}
+#rightPad{right:max(14px,env(safe-area-inset-right));align-items:flex-end}
 .pad button{width:74px;height:74px;border:0;border-radius:50%;background:rgba(255,255,255,.85);font:inherit;font-size:30px;box-shadow:0 4px 0 rgba(0,0,0,.25);color:#3a4a6a}
 .pad button:active,.pad button.on{background:#ffd23f}
 #jBtn{width:86px;height:86px;background:#ffb020;color:#fff}
@@ -52,3 +53,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#8ad0ff;font-family:'J
 .row button:disabled{background:#ddd;color:#999}
 .surv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.surv div{background:#fff;border-radius:10px;padding:6px;font-size:16px}
 .surv .ok{background:#eaffea}.surv .no{background:#ffecec;color:#a05a5a}
+
+#touch{display:none}
+@media (pointer:coarse){#touch{display:block}}
+#joy{position:fixed;left:calc(84px + env(safe-area-inset-left));top:calc(100% - 96px - env(safe-area-inset-bottom));width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.6);z-index:6;pointer-events:none;opacity:.6}
+#joy.on{opacity:1}
+#knob{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.85)}
+#jBtn{font-size:20px!important}
+.mob{display:none}@media (pointer:coarse){.mob{display:block}}
+
+#safe{position:fixed;left:50%;bottom:max(130px,calc(env(safe-area-inset-bottom) + 130px));transform:translateX(-50%);padding:6px 16px;border-radius:14px;font-size:18px;z-index:5;pointer-events:none;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+#safe[hidden]{display:none}#safe.ok{background:#5ac85a;color:#fff}#safe.bad{background:#ff5a4a;color:#fff;animation:sb .5s infinite alternate}
+@keyframes sb{to{transform:translateX(-50%) scale(1.07)}}
