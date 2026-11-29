@@ -1,5 +1,9 @@
 {
  "_설명": "블록 쌓기 설정. size 세계 크기 [가로, 높이, 세로], sea 물 높이, blocks 블록 종류(name 이름, c 기본 색, c2 무늬 색, top 윗면 색(풀 블록처럼), pat 무늬 noise/brick/plank/log/glass/wool/leaf, solid 부딪히는지, alpha 투명도), palette 아래 막대에 나오는 블록 번호 순서, player: 걷기 빠르기, 점프 힘, 날기 빠르기.",
+ "_필드": {
+  "view3d.pixelRatio.mobile": "휴대폰 선명도 최대 배율",
+  "view3d.pixelRatio.desktop": "컴퓨터 선명도 최대 배율"
+ },
  "size": [
   40,
   24,

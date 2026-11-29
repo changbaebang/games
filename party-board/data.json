@@ -1,5 +1,8 @@
 {
  "_설명": "파티 보드게임 설정. rounds 라운드 수, starCost 별 값, startCoins 처음 코인, blue/red 파란칸·빨간칸 코인, prize 미니게임 등수별 코인, boardW·boardH 보드 가로세로(둘레 칸 수 = board 글자 수), dice 주사위 최대 눈, board 칸 종류(B 파란 +코인, R 빨간 -코인, ? 이벤트, S 출발) — 보드를 한 바퀴 도는 순서, players 이름과 색, events 이벤트 칸 내용.",
+ "_필드": {
+  "events[].v": "늘거나 줄어드는 코인 수"
+ },
  "rounds": 10,
  "starCost": 20,
  "startCoins": 10,

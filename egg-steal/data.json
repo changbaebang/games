@@ -1,5 +1,8 @@
 {
  "_설명": "계란 훔치기 데이터. 세계는 왼쪽 기지(base)에서 오른쪽으로 지역(biomes)이 이어진다. 지역 좌표는 그 지역 왼쪽 끝 기준(너비 width, 높이는 world.height). cost 금화로 문을 연다. nests는 둥지 위치, eggs는 그 지역 둥지에서 나오는 알 등급 비율. guards는 경비 수·속도·추격 속도·시야 거리(vision)·시야각(angle, 도). rarities는 알 등급: 부화 시간(hatch 초), 무게(weight, 들고 가면 느려지는 정도), 펫 목록(이름·색·초당 금화). mutations는 부화할 때 붙는 특별 무늬와 수입 배율. upgrades는 가게 물건: 값은 base x growth^레벨. 경비는 알을 들고 있을 때만 쫓아와요(chase는 내 속도보다 느리게 맞춰져요). sparkle: every초마다 둥지 하나에 한 등급 높은 반짝 알이 나와요(부화하면 특별 무늬 확정). streak: 안 잡히고 연속으로 가져오면 금화 보너스(bonus x 연속 수, 최대 max). achievements: 업적과 보상 금화.",
+ "_필드": {
+  "biomes[].eggs.*": "그 등급 알이 나올 비율(%)"
+ },
  "world": {
   "height": 640,
   "baseWidth": 440
