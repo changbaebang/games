@@ -368,10 +368,11 @@ function hud(){if(!me)return;const rt=$('roleTag');rt.className=!me.alive?'ghost
   setT($('saboTxt'),sabo?(sabo.type==='lights'?'💡 불 꺼짐! 전기실에서 고쳐요':'🚨 엔진 위기 '+Math.ceil(sabo.t)+'초 · 엔진실+조종실 버튼'):'');const [d,a]=totalTasks();$('tFill').style.width=(d/a*100)+'%'}
 
 // ---------- 카메라·시야
-let camD=14;const PITCH=1.08,DIST=14;
+let camD=14;const CAM=Arcade.cam3d({mode:'xray',objects:()=>walls.map(w=>w.m),player:()=>me&&me.mesh.g});const PITCH=1.08,DIST=14;
 function updateCamera(dt){let p=state==='title'?{x:Math.sin(time*.1)*10,z:Math.cos(time*.1)*8}:me;if(state==='title'){camera.position.set(p.x,34,p.z+18);camera.lookAt(p.x,0,p.z);return}
   const tgt={x:p.x,y:1,z:p.z};let d=DIST;for(let t=1;t<DIST;t+=.4){const y=tgt.y+Math.sin(PITCH)*t,z=tgt.z+Math.cos(PITCH)*t;if(y<WH+.2){const [r,c]=cellOf(tgt.x,z);if(chAt(r,c)==='#'){d=Math.max(5,t-.3);break}}}
   camD+=(d-camD)*Math.min(1,dt*(d<camD?14:3));camera.position.set(tgt.x,tgt.y+Math.sin(PITCH)*camD,tgt.z+Math.cos(PITCH)*camD);camera.lookAt(tgt.x,tgt.y,tgt.z);
+  if(me.inVent)CAM.xray(false);else CAM.fix(camera,tgt.x,tgt.y,tgt.z);
   // 나보다 아래(화면 앞쪽) 벽은 투명하게
   for(const w of walls){if(!w.fade)continue;const m=(w.z>p.z+.5&&w.z<p.z+6&&Math.abs(w.x-p.x)<w.w/2+4)?w.fade:w.base;if(w.m.material!==m)w.m.material=m}
   // 시야: 내 주변만 밝게

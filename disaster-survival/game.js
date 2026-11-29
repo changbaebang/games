@@ -63,7 +63,9 @@ function makeAnimal(n){const g=new THREE.Group();const b=new THREE.Mesh(SPH,lam(
   if(n.c==='#ffd23f'||n.c==='#3a4a6a'){const e=new THREE.Mesh(new THREE.ConeGeometry(.08,.25,4),lam('#ff9a3a'));e.rotation.x=Math.PI/2;e.position.set(0,.45,.5);g.add(e)}
   g.scale.setScalar(1.15);scene.add(g);return {g}}
 function mkEnt(o){return Object.assign({x:0,y:0,z:0,vx:0,vy:0,vz:0,hp:PS.hp,air:100,cold:0,on:false,face:0,walk:0,dead:false,hitWave:false,tx:0,tz:0,think:0,R:.32,HT:1.6,burnT:0},o)}
-const ME=makeKid();let P=mkEnt({me:true,name:'나'}),npcs=[],ents=[];
+const ME=makeKid();
+// 카메라: 집·언덕이 가리면 앞으로 당기고, 그래도 가리면 윤곽
+const CAM=Arcade.cam3d({solid:(x,y,z)=>solidV(Math.floor(x),Math.floor(y),Math.floor(z)),player:ME.g,min:1.6});let P=mkEnt({me:true,name:'나'}),npcs=[],ents=[];
 const npcMesh=D.npcs.map(n=>{const m=makeAnimal(n);m.g.visible=false;return m});
 
 // ---------- 물리 (한 칸 턱은 저절로 올라가요)
@@ -218,7 +220,7 @@ function render(dt){if(dirty)rebuild();skyC.set(skyFor());scene.background.lerp(
   tornMesh.visible=!!tornado;if(tornado){tornMesh.position.set(tornado.x,0,tornado.z);tornMesh.rotation.y+=dt*6}
   const wet=dis.has('acid')||dis.has('thunder')||dis.has('snow')||dis.has('sand');rain.visible=wet;if(wet){const pos=rainGeo.attributes.position;const sp=dis.has('snow')?3:dis.has('sand')?2:18;for(let i=0;i<RN;i++){let y=pos.array[i*3+1]-sp*dt;let x=pos.array[i*3]+(dis.has('sand')?14*dt:0);if(y<0)y+=30;if(x>30)x-=60;pos.array[i*3+1]=y;pos.array[i*3]=x}pos.needsUpdate=true;rain.position.set(P.x,0,P.z);rain.material.color.set(dis.has('acid')?0xa0ff60:dis.has('sand')?0xd8a860:0xffffff);rain.material.size=dis.has('snow')?.3:.15}
   const p=state==='title'||state==='lobby'?{x:0,y:2,z:0}:P;if(state==='title'||state==='lobby')yaw+=dt*.1;const cp=Math.cos(pitch),dd=state==='title'||state==='lobby'?34:dist;const sx=shake>0?rand(-.25,.25):0;
-  camera.position.set(p.x-Math.sin(yaw)*cp*dd+sx,p.y+1.4+Math.sin(pitch)*dd,p.z-Math.cos(yaw)*cp*dd+sx);camera.lookAt(p.x,p.y+1.2,p.z);renderer.render(scene,camera)}
+  camera.position.set(p.x-Math.sin(yaw)*cp*dd+sx,p.y+1.4+Math.sin(pitch)*dd,p.z-Math.cos(yaw)*cp*dd+sx);camera.lookAt(p.x,p.y+1.2,p.z);if(state==='title'||state==='lobby')CAM.reset();else CAM.fix(camera,p.x,p.y+1.2,p.z);renderer.render(scene,camera)}
 
 // ---------- 시작
 function toTitle(){state='title';resetDis();$('titleOv').hidden=false;$('lobbyOv').hidden=true;setT($('tRec'),S.rounds?'살아남은 판 '+S.wins+' · 최고 연속 '+S.best+' · ⭐'+S.pts:'')}

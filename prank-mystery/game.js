@@ -172,11 +172,11 @@ function hud(){const m=Math.max(0,Math.ceil(left));setT($('time'),Math.floor(m/6
 
 // ---------- 카메라: 벽에 가리면 당겨요
 function camHit(from,to){const dx=to.x-from.x,dy=to.y-from.y,dz=to.z-from.z,L=Math.hypot(dx,dy,dz);let best=L;const n=Math.ceil(L/.25);for(let i=1;i<=n;i++){const t=i/n*L;const x=from.x+dx/L*t,y=from.y+dy/L*t,z=from.z+dz/L*t;if(solidAt(x,y,z)){best=t;break}}return best}
-let camD=10;
+let camD=10;const CAM=Arcade.cam3d({mode:'xray',objects:()=>[world],player:ME.g});
 function updateCamera(dt){let p;if(state==='title'||!me)p={x:0,y:0,z:0};else if(me.alive)p=me;else{const al=ents.filter(e=>e.alive);p=al.length?al[specI%al.length]:me}
   if(state==='title')yaw+=dt*.12;const cp=Math.cos(pitch),want=state==='title'?28:dist;const tgt={x:p.x,y:p.y+1.2,z:p.z};const cam={x:tgt.x-Math.sin(yaw)*cp*want,y:tgt.y+Math.sin(pitch)*want,z:tgt.z-Math.cos(yaw)*cp*want};
   let d=want;if(state!=='title'){d=Math.max(1.4,Math.min(want,camHit(tgt,cam)-.3))}camD+=(d-camD)*Math.min(1,dt*(d<camD?20:4));
-  camera.position.set(tgt.x-Math.sin(yaw)*cp*camD,tgt.y+Math.sin(pitch)*camD,tgt.z-Math.cos(yaw)*cp*camD);camera.lookAt(tgt.x,tgt.y,tgt.z);
+  camera.position.set(tgt.x-Math.sin(yaw)*cp*camD,tgt.y+Math.sin(pitch)*camD,tgt.z-Math.cos(yaw)*cp*camD);camera.lookAt(tgt.x,tgt.y,tgt.z);if(state!=='title'&&me&&me.alive)CAM.fix(camera,tgt.x,tgt.y,tgt.z);else CAM.xray(false);
   // 나와 카메라 사이 벽은 살짝 투명하게
   for(const w of walls){const near=Math.abs(w.x-p.x)<w.w/2+3&&Math.abs(w.z-p.z)<w.d/2+3;const between=near&&((w.z-p.z)*(camera.position.z-p.z)+(w.x-p.x)*(camera.position.x-p.x))>0;if(w.fade){const m=between?w.fade:w.base;if(w.m.material!==m)w.m.material=m}}}
 

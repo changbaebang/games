@@ -78,6 +78,8 @@ function limb(w,h,d,c,x,y,par){const p=new THREE.Group();p.position.set(x,y,0);c
 const P=(()=>{const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.scale.setScalar(.62);const legL=limb(.48,1,.5,'#3a5aa0',-.26,1,b),legR=limb(.48,1,.5,'#3a5aa0',.26,1,b);cube(lam('#ff6a5a'),1.04,1.05,.55,0,1.52,0,b);
   const armL=limb(.42,.95,.44,'#ffd8b0',-.74,2.02,b),armR=limb(.42,.95,.44,'#ffd8b0',.74,2.02,b);cube(lam('#ffd8b0'),.82,.82,.82,0,2.47,0,b);cube(lam('#ffd23f'),.95,.25,.95,0,2.95,0,b);cube(lam('#ffd23f'),.5,.12,.5,0,2.88,.6,b);
   for(const sx of [-.18,.18])cube(lam('#111'),.13,.15,.04,sx,2.56,.42,b);const stack=new THREE.Group();stack.position.y=3.3;b.add(stack);scene.add(g);return {g,legL,legR,armL,armR,stack}})();
+// 카메라: 벽·발판이 가리면 반투명하게, 그래도 가리면 윤곽
+const CAM=Arcade.cam3d({objects:()=>scene.children,ignore:()=>[sea,...waves.map(w=>w.m)],player:P.g,min:2});
 const pl={x:0,y:0,z:BASE_Z-6,vx:0,vy:0,vz:0,face:Math.PI,ground:true,coyote:0,buf:0,phase:0,R:.4,HT:1.8,inv:0,carried:[]};
 let yaw=Math.PI,pitch=.42,dist=11;
 
@@ -204,7 +206,7 @@ let last=performance.now();
 function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;time+=dt;update(dt);
   const p=state==='title'?{x:0,y:0,z:-20}:pl;if(state==='title')yaw+=dt*.12;
   if(state==="play"&&!drag&&jid!==null&&joy.y<-.5&&Math.abs(joy.x)<.6){let d=pl.face-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*dt*1.2}
-  const cp=Math.cos(pitch),dd=state==='title'?24:dist;camera.position.set(p.x-Math.sin(yaw)*cp*dd,p.y+1.6+Math.sin(pitch)*dd,p.z-Math.cos(yaw)*cp*dd);camera.lookAt(p.x,p.y+1.4,p.z);
+  const cp=Math.cos(pitch),dd=state==='title'?24:dist;camera.position.set(p.x-Math.sin(yaw)*cp*dd,p.y+1.6+Math.sin(pitch)*dd,p.z-Math.cos(yaw)*cp*dd);camera.lookAt(p.x,p.y+1.4,p.z);if(state!=='title')CAM.fix(camera,p.x,p.y+1.4,p.z);else CAM.reset();
   sun.position.set(p.x+20,p.y+40,p.z+10);sun.target.position.set(p.x,p.y,p.z);sea.position.y=-.6+Math.sin(time)*.1;
   renderer.render(scene,camera);requestAnimationFrame(frame)}
 toTitle();requestAnimationFrame(frame);

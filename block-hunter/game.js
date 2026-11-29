@@ -135,6 +135,8 @@ function weaponMesh(id){
   return g}
 
 const P=makeChar({head:'#ffd23f',torso:'#2f7de1',arm:'#ffd23f',leg:'#3a9a48',smile:true});scene.add(P.g);
+// 카메라: 언덕에 가리면 앞으로 당기고, 나무는 반투명하게, 그래도 가리면 윤곽
+const CAM=Arcade.cam3d({solid:(x,y,z)=>{const c=tileC(x),r=tileC(z);return c<0||r<0||c>=N||r>=N?y<5:y<tiles[r*N+c].h},objects:()=>trees.map(t=>t.g),player:P.g,min:2.2});
 const shieldM=new THREE.Mesh(new THREE.BoxGeometry(2.6,3.6,2.6),new THREE.MeshLambertMaterial({color:new THREE.Color('#7fd8ff'),transparent:true,opacity:.22,depthWrite:false}));
 shieldM.position.y=1.6;shieldM.visible=false;P.g.add(shieldM);
 let wR=null,wL=null;
@@ -574,6 +576,7 @@ function frame(now){
   cy=Math.max(cy,heightAt(cx,cz)+1);
   camera.position.set(cx+(Math.random()-.5)*sk,cy+(Math.random()-.5)*sk,cz);
   camera.lookAt(p.x,p.y+2,p.z);
+  if(state!=='title')CAM.fix(camera,p.x,p.y+2,p.z);else CAM.reset();
   sun.position.set(p.x+28,p.y+50,p.z+18);if(sun.target){sun.target.position.set(p.x,p.y,p.z);sun.target.updateMatrixWorld&&sun.target.updateMatrixWorld()}
   renderer.render(scene,camera);requestAnimationFrame(frame);
 }

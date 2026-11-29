@@ -67,6 +67,8 @@ function makeAnimal(a){const g=new THREE.Group(),b=new THREE.Group();g.add(b);sc
   else if(a.ears==='small'){cube(a.body,.25,.2,.15,-.3,1.95,.1,b);cube(a.body,.25,.2,.15,.3,1.95,.1,b)}
   else if(a.id==='chick')cube('#ff4a4a',.2,.25,.4,0,1.95,.1,b);
   cube(a.beak,.25,.15,.35,-.3,.05,.1,b);cube(a.beak,.25,.15,.35,.3,.05,.1,b);return {g,b}}
+// 나무·차에 가리면 윤곽을 보여줘요
+const CAM=Arcade.cam3d({mode:'xray',objects:()=>scene.children,player:()=>A&&A.g,up:.3});
 let A=null;function setAnimal(){if(A)scene.remove(A.g);A=makeAnimal(D.animals.find(x=>x.id===save.animal)||D.animals[0])}
 const bird=new THREE.Group();scene.add(bird);cube('#5a3a2a',2.4,.8,1.6,0,0,0,bird);cube('#5a3a2a',6,.2,1.4,0,.2,0,bird);cube('#ffd23f',.5,.4,.6,0,-.1,1.1,bird);bird.visible=false;
 
@@ -147,7 +149,7 @@ function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;
       if(deathT>1.6){state='over-wait';endGame()}}}
   if(A){A.g.position.x=state==='play'||state==='dying'?pl.x:A.g.position.x;A.g.position.z=pl.z;let d=pl.face-A.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));A.g.rotation.y+=d*Math.min(1,dt*20)}
   const cx=pl.x*.4,port=camera.aspect<1;
-  camera.position.set(cx+(port?3:5),port?20:16,camZ-(port?12:10));camera.lookAt(cx,0,camZ+(port?5:3));
+  camera.position.set(cx+(port?3:5),port?20:16,camZ-(port?12:10));camera.lookAt(cx,0,camZ+(port?5:3));if(A&&state!=='title')CAM.fix(camera,A.g.position.x,A.g.position.y+.5,A.g.position.z);
   sun.position.set(cx+10,30,camZ-5);sun.target.position.set(cx,0,camZ+5);
   renderer.render(scene,camera);requestAnimationFrame(frame)}
 

@@ -144,13 +144,13 @@ function rayBox(o,dv,b,maxT){const e=.15;let t0=0,t1=maxT;const mn=[b.x-b.w/2-e,
   for(let i=0;i<3;i++){if(Math.abs(dd[i])<1e-6){if(oo[i]<mn[i]||oo[i]>mx[i])return null;continue}let a=(mn[i]-oo[i])/dd[i],c=(mx[i]-oo[i])/dd[i];if(a>c){const t=a;a=c;c=t}t0=Math.max(t0,a);t1=Math.min(t1,c);if(t0>t1)return null}return t0}
 function camHit(from,to){const dx=to.x-from.x,dy=to.y-from.y,dz=to.z-from.z,L=Math.hypot(dx,dy,dz);const dv={x:dx/L,y:dy/L,z:dz/L};let best=L;
   for(const b of blocks){if(b.type==='glass'||!b.mesh.visible)continue;if(Math.abs(b.y-from.y)>L+b.h+2||Math.abs(b.x-from.x)>L+b.w||Math.abs(b.z-from.z)>L+b.d)continue;const t=rayBox(from,dv,b,best);if(t!=null&&t<best)best=t}return best}
-let camD=9;
+let camD=9;const CAM=Arcade.cam3d({mode:'xray',objects:()=>[world],player:P.g});
 function updateCamera(dt){const p=state==='play'?pl:{x:0,y:camTitleY,z:0};
   if(state==='play'){const o=Math.hypot(pl.x,pl.z);if(time-lastDrag>1.6&&o>1.5){const ty=Math.atan2(-pl.x,-pl.z);let d=ty-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*Math.min(1,dt*2.2)}}
   else yaw+=dt*.15;
   const cp=Math.cos(pitch),want=state==='play'?dist:22;const tgt={x:p.x,y:p.y+1.4,z:p.z};const cam={x:p.x-Math.sin(yaw)*cp*want,y:tgt.y+Math.sin(pitch)*want,z:p.z-Math.cos(yaw)*cp*want};
   let d=want;if(state==='play'){const h=camHit(tgt,cam);d=Math.max(1.3,Math.min(want,h-.35))}camD+=(d-camD)*Math.min(1,dt*(d<camD?18:4));
-  camera.position.set(tgt.x-Math.sin(yaw)*cp*camD,tgt.y+Math.sin(pitch)*camD,tgt.z-Math.cos(yaw)*cp*camD);camera.lookAt(tgt.x,tgt.y,tgt.z);
+  camera.position.set(tgt.x-Math.sin(yaw)*cp*camD,tgt.y+Math.sin(pitch)*camD,tgt.z-Math.cos(yaw)*cp*camD);camera.lookAt(tgt.x,tgt.y,tgt.z);if(state==='play')CAM.fix(camera,tgt.x,tgt.y,tgt.z);else CAM.xray(false);
   P.g.visible=camD>1.6||state!=='play';sun.position.set(p.x+15,p.y+30,p.z+8);sun.target.position.set(p.x,p.y,p.z)}
 let camTitleY=10;
 

@@ -75,6 +75,8 @@ function makeChar(){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.sca
   for(const sx of [-.18,.18])cube(lam('#111'),.13,.15,.04,sx,2.56,.42,b);cube(lam('#111'),.34,.07,.04,0,2.33,.42,b);
   b.add(legL,legR,armL,armR);scene.add(g);return {g,b,legL,legR,armL,armR}}
 const P=makeChar();
+// 카메라가 발판에 가리면 발판을 반투명하게, 그래도 가리면 윤곽을 보여줘요
+const CAM=Arcade.cam3d({objects:()=>world?[world]:[],player:P.g,min:2});
 const pl={x:0,y:0,z:0,vx:0,vy:0,vz:0,face:0,ground:null,coyote:0,buf:0,phase:0,R:.38,HT:1.8};
 let state='title',paused=false,t0=0,elapsed=0,deaths=0,got=0,yaw=Math.PI,pitch=.45,dist=10,time=0,respawn={x:0,y:0,z:0};
 
@@ -194,7 +196,7 @@ function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;
     clouds.rotation.y+=dt*.004}
   const p=state==='title'?{x:0,y:0,z:0}:pl,cp=Math.cos(pitch),dd=state==='title'?26:dist;
   if(state==='play'&&!drag&&jid!==null&&joy.y<-.5&&Math.abs(joy.x)<.6){let d=pl.face-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*dt*1.2}
-  camera.position.set(p.x-Math.sin(yaw)*cp*dd,p.y+1.5+Math.sin(pitch)*dd,p.z-Math.cos(yaw)*cp*dd);camera.lookAt(p.x,p.y+1.2,p.z);
+  camera.position.set(p.x-Math.sin(yaw)*cp*dd,p.y+1.5+Math.sin(pitch)*dd,p.z-Math.cos(yaw)*cp*dd);camera.lookAt(p.x,p.y+1.2,p.z);if(state==='play')CAM.fix(camera,p.x,p.y+1.2,p.z);else CAM.reset();
   sun.position.set(p.x+20,p.y+40,p.z+10);if(sun.target)sun.target.position.set(p.x,p.y,p.z);
   renderer.render(scene,camera);requestAnimationFrame(frame)}
 toTitle();requestAnimationFrame(frame);

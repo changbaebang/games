@@ -281,3 +281,92 @@
   }
   window.ArcadeBreak = { show: show, get paused() { return paused; } };
 })();
+
+/* 3D 카메라 도우미: 캐릭터가 벽에 가리지 않게 해요
+ * Arcade.cam3d({solid, objects, ignore, player, min}) 로 만들고, 매 프레임 카메라를 놓은 뒤 .fix(camera, x, y, z) 를 불러요.
+ * - solid(x,y,z): 그 자리가 막혔는지 (블록 게임). 막히면 카메라를 앞으로 당겨요.
+ * - objects(): 가릴 수 있는 3D 물체 목록. 얇은 물체는 반투명하게, InstancedMesh 는 카메라를 당겨요.
+ * - player: 그래도 가리면 벽 너머로 캐릭터 윤곽을 보여 줘요. */
+(function () {
+  'use strict';
+  if (!window.Arcade) return;
+  function make(o) {
+    o = o || {};
+    var st = { d: null, last: 0, faded: new Map(), xr: null, xrOf: null, rc: null }, fcache = {};
+    var MIN = o.min == null ? 1.4 : o.min, PAD = o.pad == null ? 0.35 : o.pad, UP = o.up == null ? 0.55 : o.up;
+    function fadeMat(m) {
+      if (Array.isArray(m)) return m.map(fadeMat);
+      if (!m || m.__arcFade) return m;
+      var k = m.uuid; if (!fcache[k]) { var c = m.clone(); c.transparent = true; c.opacity = Math.min(m.opacity == null ? 1 : m.opacity, o.fadeOpacity || 0.25); c.depthWrite = false; c.__arcFade = 1; fcache[k] = c; }
+      return fcache[k];
+    }
+    function shown(ob) { for (var p = ob; p; p = p.parent) { if (p.visible === false) return false; } return true; }
+    function ignored(ob) { var ig = o.ignore ? (typeof o.ignore === 'function' ? o.ignore() : o.ignore) : []; for (var p = ob; p; p = p.parent) { if (p.userData && p.userData.__x) return true; if (ig.indexOf(p) >= 0) return true; if (o.player && p === o.player) return true; } return false; }
+    function clearish(ob) { var m = ob.material; if (Array.isArray(m)) m = m[0]; if (!m) return true; if (m.__arcFade) return false; return m.transparent && m.opacity != null && m.opacity < 0.6; }
+    function cast(T, dx, dy, dz, L, fades, cam) {
+      var best = L, hard = false;
+      if (o.solid) { for (var t = 0.3; t < best; t += 0.2) { if (o.solid(T.x + dx * t, T.y + dy * t, T.z + dz * t)) { best = t; hard = true; break; } } }
+      if (o.objects && window.THREE) {
+        if (!st.rc) st.rc = new THREE.Raycaster();
+        st.rc.set(new THREE.Vector3(T.x, T.y, T.z), new THREE.Vector3(dx, dy, dz)); st.rc.near = 0.05; st.rc.far = best; st.rc.camera = cam;
+        var list = typeof o.objects === 'function' ? o.objects() : o.objects, hits = [];
+        try { hits = st.rc.intersectObjects(list, true); } catch (e) { hits = []; }
+        for (var i = 0; i < hits.length; i++) {
+          var h = hits[i], ob = h.object;
+          if (!ob.isMesh || ob.isSprite || !shown(ob) || ignored(ob) || clearish(ob)) continue;
+          if (ob.userData && ob.userData.noOcclude) continue;
+          var pull = ob.isInstancedMesh || (ob.userData && ob.userData.solidView) || (o.pullAll === true);
+          if (pull) { if (h.distance < best) { best = h.distance; hard = true; } break; }
+          fades.add(ob);
+        }
+      }
+      return { d: best, hard: hard };
+    }
+    function buildX(root) {
+      var list = [], xs = [];
+      root.traverse(function (m) { if (m.isMesh && !m.isInstancedMesh && m.geometry && !(m.userData && m.userData.__x)) list.push(m); });
+      list.forEach(function (m) {
+        var src = Array.isArray(m.material) ? m.material[0] : m.material, col = new THREE.Color('#ffffff'); if (src && src.color && col.copy) col.copy(src.color);
+        if (col.lerp) col.lerp(new THREE.Color('#ffffff'), 0.35);
+        var mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.6, depthTest: false, depthWrite: false });
+        var c = new THREE.Mesh(m.geometry, mat); c.userData.__x = 1; c.renderOrder = 999; c.visible = false; m.add(c); xs.push(c);
+      });
+      return xs;
+    }
+    function setX(on) {
+      if (!o.player || !window.THREE) return;
+      if (!on && !st.xr) return;
+      var pl = typeof o.player === 'function' ? o.player() : o.player; if (!pl) return;
+      if (st.xrOf !== pl) { st.xr = buildX(pl); st.xrOf = pl; }
+      for (var i = 0; i < st.xr.length; i++) st.xr[i].visible = on;
+    }
+    return {
+      fix: function (camera, tx, ty, tz) {
+        var now = (window.performance ? performance.now() : Date.now()), dt = Math.min(0.1, st.last ? (now - st.last) / 1000 : 0.016); st.last = now;
+        var c = camera.position, dx = c.x - tx, dy = c.y - ty, dz = c.z - tz, L = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (!(L > 0.01)) return; dx /= L; dy /= L; dz /= L;
+        var fades = new Set(), T = { x: tx, y: ty, z: tz };
+        if (o.mode === 'xray') { var sv = o.pullAll; o.pullAll = true; var q = cast(T, dx, dy, dz, L, fades, camera); o.pullAll = sv; setX(q.hard); return L; }
+        var a = cast(T, dx, dy, dz, L, fades, camera), b = cast({ x: tx, y: ty + UP, z: tz }, dx, dy, dz, L, fades, camera);
+        var hit = Math.min(a.d, b.d), hard = a.hard || b.hard;
+        var want = hard ? Math.max(MIN, Math.min(L, hit - PAD)) : L;
+        if (st.d == null || want < st.d || st.d > L) st.d = want; else st.d += (want - st.d) * Math.min(1, dt * (o.ease || 3));
+        if (st.d > L) st.d = L;
+        c.set(tx + dx * st.d, ty + dy * st.d, tz + dz * st.d);
+        // 얇은 물체는 반투명하게 (카메라와 캐릭터 사이에 있는 것만)
+        var keep = new Set();
+        fades.forEach(function (ob) {
+          if (!st.faded.has(ob)) { st.faded.set(ob, ob.material); }
+          var orig = st.faded.get(ob); if (ob.material !== fadeMat(orig)) ob.material = fadeMat(orig); keep.add(ob);
+        });
+        st.faded.forEach(function (orig, ob) { if (!keep.has(ob)) { if (ob.material && ob.material.__arcFade) ob.material = orig; st.faded.delete(ob); } });
+        // 그래도 가리면 윤곽 보여주기
+        setX(hard && hit - PAD < MIN + 0.05 || (o.xrayWhen ? o.xrayWhen() : false));
+        return st.d;
+      },
+      xray: setX,
+      reset: function () { st.d = null; st.faded.forEach(function (orig, ob) { if (ob.material && ob.material.__arcFade) ob.material = orig; }); st.faded.clear(); setX(false); }
+    };
+  }
+  window.Arcade.cam3d = make;
+})();

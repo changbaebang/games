@@ -219,6 +219,8 @@ const TMP={x:0,y:0,z:0,h:0,g:0};
 // ---------- 상태
 let mode='race',trackI=0,state='title',paused=false,raceT=0,countT=0,shake=0,time=0;
 const me={s:0,lap:0,d:0,v:0,dv:0,yaw:0,nitro:0,boost:false,drift:false,driftT:0,m:null,finished:false,lapStart:0,bestLap:1e9,finishT:0};
+// 카메라: 나무·건물이 가리면 반투명하게, 그래도 가리면 내 차 윤곽
+const CAM=Arcade.cam3d({objects:()=>world?[world]:[],player:()=>me.m,min:3});
 let others=[],finishOrder=[],chase=null,camYaw=0,steer=0,fov=64;
 function clearCars(){for(const o of others)scene.remove(o.m.g);others=[];if(me.m){scene.remove(me.m.g);me.m=null}}
 function progress(c){return c.lap*L+c.s}
@@ -649,6 +651,7 @@ function frame(now){
     const cp=camera.position,k=state==='count'?1:Math.min(1,dt*9);
     cp.x+=(tx-cp.x)*k;cp.z+=(tz-cp.z)*k;cp.y+=(ty-cp.y)*k;
     camera.position.set(cp.x+(Math.random()-.5)*sk,cp.y+(Math.random()-.5)*sk,cp.z);
+    CAM.fix(camera,g.x,g.y+1,g.z);
     const ah=port?16:9;camera.lookAt(g.x+fx_*ah,g.y+(port?.6:1.3),g.z+fz*ah);
     const ft=baseFov+me.v*.13+(me.boost?9:0);fov+=(ft-fov)*Math.min(1,dt*4);camera.fov=fov;camera.updateProjectionMatrix();
   }

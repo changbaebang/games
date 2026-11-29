@@ -43,6 +43,8 @@ function makeChar(o){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.sc
   b.add(legL,legR,armL,armR);scene.add(g);return {g,b,legL,legR,armL,armR}}
 const P=makeChar({head:'#ffd23f',torso:'#2f8cff',arm:'#ffd23f',leg:'#3a3a5a',cap:'#ff4a2a'});P.g.rotation.y=Math.PI;
 const BOT=makeChar({head:'#a0a8b8',torso:'#6a7488',arm:'#a0a8b8',leg:'#4a5060',eye:'#ff3030'});BOT.g.rotation.y=Math.PI;BOT.g.visible=false;
+// 기차에 가리면 내 캐릭터 윤곽을 보여줘요
+const CAM=Arcade.cam3d({mode:'xray',objects:()=>scene.children,ignore:()=>[ground,grass,BOT.g],player:P.g});
 const jetM=cube(lam('#ffb020'),.6,.9,.4,0,1.1,.35,P.g);jetM.visible=false;
 
 // ---------- 상태
@@ -174,7 +176,7 @@ function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;
   if(!paused){time+=dt;if(state==='play')update(dt);else if(state==='over'){P.g.position.y=Math.max(pl.ground,P.g.position.y-dt*4)}}
   const port=camera.aspect<1;
   if(state==='title'){camera.position.set(Math.sin(time*.3)*6,4,pl.z-9+Math.cos(time*.3)*2);camera.lookAt(0,1.5,pl.z+4)}
-  else{camera.position.set(pl.x*.7,(port?6:5)+pl.y*.6,pl.z-(port?9:8));camera.lookAt(pl.x*.85,1.4+pl.y*.7,pl.z+(port?12:10))}
+  else{camera.position.set(pl.x*.7,(port?6:5)+pl.y*.6,pl.z-(port?9:8));camera.lookAt(pl.x*.85,1.4+pl.y*.7,pl.z+(port?12:10));CAM.fix(camera,pl.x,pl.y+1,pl.z)}
   renderer.render(scene,camera);requestAnimationFrame(frame)}
 
 // ---------- 처음 화면 / 강화

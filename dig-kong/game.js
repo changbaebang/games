@@ -79,6 +79,8 @@ function gen(){grid.fill(0);hp.fill(0);items.clear();
 // ---------- 고릴라
 function limb(w,h,d,c,x,y,par){const p=new THREE.Group();p.position.set(x,y,0);cube(c,w,h,d,0,-h/2,0,p);par.add(p);return p}
 const G=new THREE.Group(),Gb=new THREE.Group();G.add(Gb);scene.add(G);G.scale.setScalar(.55);
+// 카메라: 동굴 벽이 가리면 앞으로 당기고, 그래도 가리면 윤곽
+const CAM=Arcade.cam3d({solid:(x,y,z)=>solidAt(x,y,z),player:G,min:1.3,pad:.4});
 cube('#6a4428',1.5,1.3,1,0,1.9,0,Gb);cube('#d8a878',1,.8,.1,0,1.85,.5,Gb);cube('#6a4428',1,.9,.9,0,2.9,.1,Gb);cube('#d8a878',.8,.5,.3,0,2.75,.55,Gb);
 cube('#111',.15,.15,.05,-.2,3.05,.56,Gb);cube('#111',.15,.15,.05,.2,3.05,.56,Gb);cube('#ff5a2a',.5,.12,.6,0,3.4,.1,Gb);
 const legL=limb(.5,1.1,.6,'#5a3820',-.4,1.2,Gb),legR=limb(.5,1.1,.6,'#5a3820',.4,1.2,Gb);
@@ -261,7 +263,7 @@ function lose(){state='over';snd('lose');setT($('eTitle'),'쾅쾅이가 지쳤�
 function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
 function setPause(on){if(state!=='play')on=false;paused=on;$('pauseOv').hidden=!on}
 // 카메라: 벽에 막히면 가까이
-function camPlace(px,py,pz,dd){const cp=Math.cos(pitch);camera.position.set(px-Math.sin(yaw)*cp*dd,py+1.6+Math.sin(pitch)*dd,pz-Math.cos(yaw)*cp*dd);
+function camPlace(px,py,pz,dd){const cp=Math.cos(pitch);camera.position.set(px-Math.sin(yaw)*cp*dd,py+1.6+Math.sin(pitch)*dd,pz-Math.cos(yaw)*cp*dd);CAM.fix(camera,px,py+1.2,pz);
   // 사이에 있는 벽은 앞쪽을 잘라서 안 보이게 (가까운 면 자르기)
   let blockedView=false;for(let s=.15;s<=.95;s+=.1){if(solidAt(px+(camera.position.x-px)*s,py+1.6+(camera.position.y-py-1.6)*s,pz+(camera.position.z-pz)*s)){blockedView=true;break}}
   const nearT=blockedView?Math.max(.1,dd-1.6):.1;camera.near+=(nearT-camera.near)*.3;camera.updateProjectionMatrix()}
