@@ -1,12 +1,12 @@
 {
- "_설명": "숲속 99밤 설정. world 숲 크기, day/night 낮·밤 길이(초), fire.levels 모닥불 단계별로 필요한 연료 점수와 빛·탐험 반지름, fuel 연료별 타는 시간과 단계 점수, bench 작업대 단계별 재료와 만들 수 있는 것, items 물건(무게 칸 수), creatures 동물과 밤 손님(나오는 밤, 빠르기, 체력), trader 털 상인 교환표, kids 길 잃은 아기 동물 4마리. ram 뿔 염소 대장: 12번째 밤부터, '음메에!' 하고 멈췄다가 한 방향으로 돌진해요. 옆으로 피하거나 손전등으로 비춰요. kids 동굴에 갇힌 동물 옷 입은 아이 4명.",
+ "_설명": "숲속 99밤 설정. world 숲 크기, day/night 낮·밤 길이(초), fire.levels 모닥불 단계별로 필요한 연료 점수와 빛·탐험 반지름, fuel 연료별 타는 시간과 단계 점수, bench 작업대 단계별 재료와 만들 수 있는 것, items 물건(무게 칸 수), creatures 동물과 밤 손님(나오는 밤, 빠르기, 체력), trader 털 상인 교환표, kids 길 잃은 아기 동물 4마리. ram 뿔 염소 대장: 12번째 밤부터, '음메에!' 하고 멈췄다가 한 방향으로 돌진해요. 옆으로 피하거나 손전등으로 비춰요. kids 동굴에 갇힌 동물 옷 입은 아이 4명. biomes 숲 지역(from 모닥불에서 거리). sling 자동 새총, trap 반짝 덫, torch 빙글 횃불: 연료 도둑 막기.",
  "world": {
-  "size": 4200,
-  "trees": 620,
-  "bushes": 120,
-  "scrap": 90,
-  "rocks": 60,
-  "chests": 40,
+  "size": 7600,
+  "trees": 1900,
+  "bushes": 340,
+  "scrap": 260,
+  "rocks": 170,
+  "chests": 110,
   "seed": 99
  },
  "day": 75,
@@ -23,32 +23,32 @@
    {
     "need": 0,
     "light": 190,
-    "explore": 700
+    "explore": 900
    },
    {
     "need": 12,
     "light": 230,
-    "explore": 1000
+    "explore": 1400
    },
    {
     "need": 40,
     "light": 270,
-    "explore": 1300
+    "explore": 1900
    },
    {
     "need": 100,
     "light": 310,
-    "explore": 1600
+    "explore": 2500
    },
    {
     "need": 200,
     "light": 350,
-    "explore": 1850
+    "explore": 3100
    },
    {
     "need": 360,
     "light": 400,
-    "explore": 2100
+    "explore": 3750
    }
   ],
   "max": 180,
@@ -149,6 +149,16 @@
   ],
   "recipes": [
    {
+    "id": "sling",
+    "name": "자동 새총",
+    "lv": 1,
+    "cost": {
+     "log": 2,
+     "scrap": 1
+    },
+    "desc": "가까이 온 도둑과 늑대를 저절로 콩콩 맞혀요"
+   },
+   {
     "id": "map",
     "name": "지도",
     "lv": 1,
@@ -176,6 +186,16 @@
     },
     "desc": "하트 2칸 회복",
     "item": true
+   },
+   {
+    "id": "trap",
+    "name": "반짝 덫 3개",
+    "lv": 2,
+    "cost": {
+     "log": 3,
+     "scrap": 2
+    },
+    "desc": "모닥불 둘레에 덫! 밟은 도둑은 꼼짝 못 해요"
    },
    {
     "id": "fence",
@@ -236,6 +256,26 @@
      "coal": 2
     },
     "desc": "길 잃은 아기 쪽을 가리켜요"
+   },
+   {
+    "id": "torch",
+    "name": "빙글 횃불",
+    "lv": 3,
+    "cost": {
+     "log": 4,
+     "coal": 1
+    },
+    "desc": "때리면 둘레를 빙글! 한꺼번에 여러 마리"
+   },
+   {
+    "id": "sling2",
+    "name": "번쩍 새총",
+    "lv": 4,
+    "cost": {
+     "scrap": 6,
+     "coal": 2
+    },
+    "desc": "새총이 두 배 빨리, 두 발씩"
    }
   ]
  },
@@ -358,5 +398,47 @@
   80,
   90,
   99
+ ],
+ "biomes": [
+  {
+   "name": "초록 숲",
+   "from": 0,
+   "ground": "#78c058",
+   "dot": "#6cb44e",
+   "leaf": [
+    "#3a9a4a",
+    "#4ab05a"
+   ]
+  },
+  {
+   "name": "단풍 숲",
+   "from": 1500,
+   "ground": "#b8b058",
+   "dot": "#a8a04e",
+   "leaf": [
+    "#e8803a",
+    "#ffb040"
+   ]
+  },
+  {
+   "name": "버섯 늪",
+   "from": 2400,
+   "ground": "#6a9a7a",
+   "dot": "#5a8a6a",
+   "leaf": [
+    "#7a5ab8",
+    "#a07ad8"
+   ]
+  },
+  {
+   "name": "눈 숲",
+   "from": 3100,
+   "ground": "#e8f0f4",
+   "dot": "#d0e0ea",
+   "leaf": [
+    "#5a8a9a",
+    "#e8f4ff"
+   ]
+  }
  ]
 }
