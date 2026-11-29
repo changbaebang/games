@@ -3,7 +3,8 @@
    COLOUR and TYPE: 모래색·하늘색·산호색, 등급마다 다른 바닥색 / Jua */
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#3a8ac8;font-family:'Jua',system-ui,sans-serif;color:#2a2a2a;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;overscroll-behavior:none}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#game{position:fixed;inset:0}#game canvas{display:block}
+#fade{position:fixed;inset:0;background:#7ad8ff;opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}
 .hud{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:6px;z-index:5;pointer-events:none;max-width:calc(100% - 70px)}
 .hud>div{background:rgba(255,252,240,.94);border-radius:12px;padding:4px 10px;font-size:16px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .hud b{font-weight:400}#coinBox{background:#ffd23f!important;color:#5a3a00}#incBox{color:#2a8a3a}
@@ -47,3 +48,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3a8ac8;font-family:'J
 .dex canvas{display:block;margin:0 auto}
 .dex .no{opacity:.35}
 .rar{font-size:15px;margin:10px 0 2px;text-align:left}
+
+#touch{display:none}
+@media (pointer:coarse){#touch{display:block}}
+#joy{position:fixed;left:calc(84px + env(safe-area-inset-left));top:calc(100% - 96px - env(safe-area-inset-bottom));width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.6);z-index:6;pointer-events:none;opacity:.6}
+#joy.on{opacity:1}
+#knob{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.85)}
+#tJump{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:100px;height:100px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffe27a,#ff9f1c);color:#5a2a00;font:inherit;font-size:22px;z-index:6;box-shadow:0 5px 0 rgba(0,0,0,.25);touch-action:none}
+#tJump.on{transform:translateY(4px) scale(.95)}
+.mob{display:none}@media (pointer:coarse){.mob{display:block}}

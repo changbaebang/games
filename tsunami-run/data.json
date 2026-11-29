@@ -1,8 +1,7 @@
 {
- "_설명": "쓰나미 탈출 말랑이 설정. length 길 길이(px), width 길 너비. rar 등급(from 그 거리부터 나와요, inc 초당 금화). crit 말랑이 30마리(ear 귀 모양). waves 파도 종류(speed 빠르기, w 나올 확률 가중치, from 이 거리까지 가 본 뒤부터 나와요). waveEvery 파도 사이 시간(초). alcoveEvery 숨는 구멍 간격. mut 특별 무늬(x 배수, p 확률). speed 빠르기 단계, carry 들 수 있는 수, slots 기지 자리 수(값과 가격). rebirth 다시 태어나기 가격과 보너스. offlineMax 꺼져 있을 때 버는 최대 시간(초).",
- "length": 6600,
- "width": 400,
- "base": 420,
+ "_설명": "쓰나미 탈출 말랑이(3D) 설정. length 길 길이, width 길 너비. rar 등급(from 그 거리부터, inc 초당 금화). crit 말랑이 30마리. waves 파도(h 높이, speed 빠르기, need 이 색 이상 높은 곳이면 안전). safe 피난 언덕(h 높이, w 나오는 비율). waveEvery 파도 사이 시간(초). mut 특별 무늬. speed 빠르기 단계, carry 들 수 있는 수, slots 기지 자리 수. rebirth 다시 태어나기. offlineMax 꺼져 있을 때 버는 최대 시간(초).",
+ "length": 600,
+ "width": 20,
  "rar": [
   {
    "id": "common",
@@ -18,7 +17,7 @@
    "id": "uncommon",
    "name": "드묾",
    "c": "#4ac85a",
-   "from": 600,
+   "from": 70,
    "inc": [
     20,
     40
@@ -28,7 +27,7 @@
    "id": "rare",
    "name": "희귀",
    "c": "#3a8aff",
-   "from": 1500,
+   "from": 160,
    "inc": [
     100,
     160
@@ -38,7 +37,7 @@
    "id": "epic",
    "name": "전설",
    "c": "#b05aff",
-   "from": 2800,
+   "from": 260,
    "inc": [
     500,
     800
@@ -48,7 +47,7 @@
    "id": "mythic",
    "name": "신화",
    "c": "#ff5a7a",
-   "from": 4300,
+   "from": 370,
    "inc": [
     3000,
     5000
@@ -58,7 +57,7 @@
    "id": "celestial",
    "name": "천상",
    "c": "#ffd23f",
-   "from": 5800,
+   "from": 490,
    "inc": [
     20000,
     35000
@@ -277,40 +276,51 @@
    "ear": "horn"
   }
  ],
- "perZone": 7,
+ "perZone": 10,
  "waves": [
   {
-   "name": "느릿 파도",
-   "speed": 230,
+   "name": "작은 파도",
+   "h": 2.6,
+   "speed": 15,
    "w": 6,
-   "from": 0
+   "from": 0,
+   "need": "초록",
+   "c": "#5ad86a"
   },
   {
-   "name": "보통 파도",
-   "speed": 340,
+   "name": "중간 파도",
+   "h": 4.6,
+   "speed": 17,
    "w": 5,
-   "from": 0
+   "from": 0,
+   "need": "노랑",
+   "c": "#ffcc20"
   },
   {
-   "name": "빠른 파도",
-   "speed": 520,
+   "name": "큰 파도",
+   "h": 7.4,
+   "speed": 15,
    "w": 3,
-   "from": 1500
+   "from": 120,
+   "need": "빨강",
+   "c": "#ff5a5a"
   },
   {
    "name": "번개 파도",
-   "speed": 800,
-   "w": 1.5,
-   "from": 3500
+   "h": 4.6,
+   "speed": 32,
+   "w": 2,
+   "from": 250,
+   "need": "노랑",
+   "c": "#ffcc20"
   }
  ],
  "waveEvery": [
-  20,
-  27
+  18,
+  26
  ],
- "firstWave": 28,
- "warnTime": 3,
- "alcoveEvery": 330,
+ "firstWave": 30,
+ "warnTime": 4,
  "mut": [
   {
    "id": "gold",
@@ -335,9 +345,9 @@
   }
  ],
  "speed": {
-  "base": 190,
-  "step": 10,
-  "max": 30,
+  "base": 9,
+  "step": 0.6,
+  "max": 25,
   "cost": 15,
   "grow": 1.42
  },
@@ -386,5 +396,29 @@
  "sparkle": {
   "every": 150,
   "len": 30
+ },
+ "safe": [
+  {
+   "h": 3,
+   "c": "#5ad86a",
+   "name": "초록",
+   "w": 5
+  },
+  {
+   "h": 5,
+   "c": "#ffcc20",
+   "name": "노랑",
+   "w": 3.2
+  },
+  {
+   "h": 8,
+   "c": "#ff5a5a",
+   "name": "빨강",
+   "w": 1.8
+  }
+ ],
+ "player": {
+  "jump": 9.5,
+  "gravity": 26
  }
 }
