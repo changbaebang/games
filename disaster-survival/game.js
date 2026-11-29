@@ -11,11 +11,10 @@ function store(){try{const s=JSON.stringify(S);localStorage.setItem(SAVE,s);loca
 const DIS={};for(const d of D.disasters)DIS[d.id]=d;
 
 // ---------- three.js
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#8ad0ff');scene.fog=new THREE.Fog(0x8ad0ff,45,120);
-const camera=new THREE.PerspectiveCamera(62,W()/H(),.1,400);scene.add(new THREE.HemisphereLight(0xffffff,0x88aa88,.95));const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(20,40,10);scene.add(sun);
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?78:62;camera.updateProjectionMatrix();renderer.setSize(W(),H())}addEventListener('resize',fit);fit();
-const BOX=new THREE.BoxGeometry(1,1,1),SPH=new THREE.SphereGeometry(.5,12,8),mc={};const lam=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));
+const V3=A3D.view(D,{"fov":{"land":62,"port":78},"far":400,"camera":{"dist":12,"pitch":0.5,"distMin":6,"distMax":22,"pitchMin":0.1,"pitchMax":1.3},"occlusion":{"min":1.6}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#8ad0ff',fog:[45,120]});scene.add(new THREE.HemisphereLight(0xffffff,0x88aa88,.95));const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(20,40,10);scene.add(sun);
+
+const BOX=new THREE.BoxGeometry(1,1,1),SPH=new THREE.SphereGeometry(.5,12,8),mc={};const lam=A3D.lam;/* 색 이름 → 공통 재질 */
 function cube(m,w,h,d,x,y,z,par){const k=new THREE.Mesh(BOX,m);k.scale.set(w,h,d);k.position.set(x,y,z);(par||scene).add(k);return k}
 cube(lam('#3a8ad8'),400,1,400,0,-1.6,0);cube(lam('#5ac85a'),N,1,N,0,-.5,0);cube(lam('#a8744a'),N+.02,3,N+.02,0,-2.4,0);
 // 둘레 모래사장
@@ -65,7 +64,7 @@ function makeAnimal(n){const g=new THREE.Group();const b=new THREE.Mesh(SPH,lam(
 function mkEnt(o){return Object.assign({x:0,y:0,z:0,vx:0,vy:0,vz:0,hp:PS.hp,air:100,cold:0,on:false,face:0,walk:0,dead:false,hitWave:false,tx:0,tz:0,think:0,R:.32,HT:1.6,burnT:0},o)}
 const ME=makeKid();
 // 카메라: 집·언덕이 가리면 앞으로 당기고, 그래도 가리면 윤곽
-const CAM=Arcade.cam3d({solid:(x,y,z)=>solidV(Math.floor(x),Math.floor(y),Math.floor(z)),player:ME.g,min:1.6});let P=mkEnt({me:true,name:'나'}),npcs=[],ents=[];
+const CAM=A3D.cam(A3D.occlusion(V3,{solid:(x,y,z)=>solidV(Math.floor(x),Math.floor(y),Math.floor(z)),player:ME.g}));let P=mkEnt({me:true,name:'나'}),npcs=[],ents=[];
 const npcMesh=D.npcs.map(n=>{const m=makeAnimal(n);m.g.visible=false;return m});
 
 // ---------- 물리 (한 칸 턱은 저절로 올라가요)
@@ -166,15 +165,15 @@ function endRound(){state='result';S.rounds++;const alive=!P.dead;let gain=0;for
     const g=document.createElement('div');g.className='surv';for(const e of ents){const d=document.createElement('div');d.className=e.dead?'no':'ok';d.textContent=(e.dead?'✗ ':'✓ ')+e.name;g.appendChild(d)}b.appendChild(g);if(!alive){const q=document.createElement('p');q.className='small';q.textContent='💡 '+curDis.map(i=>DIS[i].tip).join(' / ');b.appendChild(q)}},[['다음 판',()=>{closePanel();toLobby()}]])}
 
 // ---------- 입력
-const keys={},joy={x:0,y:0};let yaw=Math.PI*.75,pitch=.5,dist=12;
+const keys={},joy={x:0,y:0};let yaw=Math.PI*.75,pitch=V3.camera.pitch,dist=V3.camera.dist;
 addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')useApple();if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault()});addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const cv=renderer.domElement,jb=$('joy'),kn=$('knob');let jid=null,jo={x:0,y:0},drag=null;
 function joyMove(e){let x=e.clientX-jo.x,y=e.clientY-jo.y;const l=Math.hypot(x,y),mx=50;if(l>mx){x*=mx/l;y*=mx/l}kn.style.transform=`translate(${x}px,${y}px)`;joy.x=x/mx;joy.y=y/mx}
 function joyEnd(){jid=null;joy.x=joy.y=0;kn.style.transform='';jb.classList.remove('on');jb.style.left=jb.style.top=''}
 cv.addEventListener('pointerdown',e=>{if(paused)return;if(e.pointerType==='touch'&&jid===null&&e.clientX<innerWidth*.5){jid=e.pointerId;jo={x:e.clientX,y:e.clientY};jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.classList.add('on');cv.setPointerCapture(e.pointerId);joyMove(e);return}if(drag)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,.1,1.3);drag.x=e.clientX;drag.y=e.clientY});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,V3.camera.pitchMin,V3.camera.pitchMax);drag.x=e.clientX;drag.y=e.clientY});
 const pEnd=e=>{if(e.pointerId===jid){joyEnd();return}if(drag&&drag.id===e.pointerId)drag=null};cv.addEventListener('pointerup',pEnd);cv.addEventListener('pointercancel',pEnd);
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist+e.deltaY*.01,6,22)},{passive:false});
+A3D.zoom(V3,{get:()=>dist,set:v=>{dist=v},wheelEl:cv});
 let jHold=false;const jbtn=$('jBtn');jbtn.addEventListener('pointerdown',e=>{e.preventDefault();jHold=true;jbtn.classList.add('on')});for(const ev of ['pointerup','pointercancel','pointerleave'])jbtn.addEventListener(ev,()=>{jHold=false;jbtn.classList.remove('on')});
 $('appleBtn').addEventListener('pointerdown',e=>{e.preventDefault();useApple()});
 function useApple(){if(state!=='play'&&state!=='warn')return;if(P.dead||appleUsed)return;if(!(S.items.apple>0)){toast('사과가 없어요');return}if(P.hp>=PS.hp){toast('하트가 가득해요');return}S.items.apple--;appleUsed=true;P.hp=Math.min(PS.hp,P.hp+50);snd('power');toast('🍎 하트 +50');store()}

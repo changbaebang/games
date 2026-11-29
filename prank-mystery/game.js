@@ -11,15 +11,14 @@ const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(save))}catch(_){}}
 const C=D.cell,WH=D.wallH;
 
 // ---------- three.js
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#bfe6ff');const camera=new THREE.PerspectiveCamera(62,W()/H(),.1,300);
+const V3=A3D.view(D,{"fov":{"land":62,"port":76},"far":300,"camera":{"dist":12,"pitch":0.98,"distMin":5,"distMax":22,"pitchMin":0.5,"pitchMax":1.4},"occlusion":{"mode":"xray"}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#bfe6ff'});
 scene.add(new THREE.HemisphereLight(0xffffff,0xa0a0c0,1));const sun=new THREE.DirectionalLight(0xffffff,.45);sun.position.set(10,30,5);scene.add(sun);
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?76:62;camera.updateProjectionMatrix();renderer.setSize(W(),H())}addEventListener('resize',fit);fit();
-const BOX=new THREE.BoxGeometry(1,1,1),SPH=new THREE.SphereGeometry(.5,12,8),mc={};const lam=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));const fc={};const fade=c=>fc[c]||(fc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c),transparent:true,opacity:.32,depthWrite:false}));
+
+const BOX=new THREE.BoxGeometry(1,1,1),SPH=new THREE.SphereGeometry(.5,12,8),mc={};const lam=A3D.lam;/* 색 이름 → 공통 재질 */const fc={};const fade=c=>fc[c]||(fc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c),transparent:true,opacity:.32,depthWrite:false}));
 let world=new THREE.Group();scene.add(world);
 function cube(m,w,h,d,x,y,z,par){const k=new THREE.Mesh(BOX,m);k.scale.set(w,h,d);k.position.set(x,y,z);(par||world).add(k);return k}
-function label(text,color,size){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='40px Jua, sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=8;g.strokeStyle='rgba(20,30,60,.85)';g.strokeText(text,128,32);g.fillStyle=color||'#fff';g.fillText(text,128,32);
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(size||2,(size||2)/4,1);return s}
+const label=(text,color,size)=>A3D.label(text,color,size,{stroke:'rgba(20,30,60,.85)'});
 
 // ---------- 지도
 let MAP,G,ROWS,COLS,OX,OZ,walls=[],candySpots=[],cellWall={};
@@ -121,17 +120,16 @@ function npc(e,dt){const sp=D.speed*.88;const pr=ents.find(o=>o.role==='pr');
   e.think-=dt;if(e.think<=0||!e.path.length){e.think=rand(3,6);const c=candies.length&&Math.random()<.7?pick(candies):null;if(c)goTo(e,c.x,c.z);else{const [x,z]=randCell();goTo(e,x,z)}}follow(e,dt,sp*.85)}
 
 // ---------- 입력
-const keys={},joy={x:0,y:0};let yaw=0,pitch=.98,dist=12,jumpQ=false;
+const keys={},joy={x:0,y:0};let yaw=0,pitch=V3.camera.pitch,dist=V3.camera.dist,jumpQ=false;
 addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP'){setPause(!paused);return}keys[e.code]=true;if(e.repeat)return;if(e.code==='Space'){e.preventDefault();jumpQ=true}if(e.code==='KeyQ')act('equip');if(e.code==='KeyE')act(me&&me.role==='pr'?'tag':'shoot');if(e.code==='KeyF')act('throw')});
 addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const cv=renderer.domElement,jb=$('joy'),kn=$('knob');let jid=null,jo={x:0,y:0},drag=null,specI=0;
 function joyMove(e){let x=e.clientX-jo.x,y=e.clientY-jo.y;const l=Math.hypot(x,y),mx=50;if(l>mx){x*=mx/l;y*=mx/l}kn.style.transform=`translate(${x}px,${y}px)`;joy.x=x/mx;joy.y=y/mx}
 function joyEnd(){jid=null;joy.x=joy.y=0;kn.style.transform='';jb.classList.remove('on');jb.style.left=jb.style.top=''}
 cv.addEventListener('pointerdown',e=>{if(paused||state==='title')return;if(me&&!me.alive&&state==='play'){specI++;return}if(e.pointerType==='touch'&&jid===null&&e.clientX<innerWidth*.5){jid=e.pointerId;jo={x:e.clientX,y:e.clientY};jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.classList.add('on');cv.setPointerCapture(e.pointerId);joyMove(e);return}if(drag)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,.5,1.4);drag.x=e.clientX;drag.y=e.clientY});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,V3.camera.pitchMin,V3.camera.pitchMax);drag.x=e.clientX;drag.y=e.clientY});
 const pEnd=e=>{if(e.pointerId===jid){joyEnd();return}if(drag&&drag.id===e.pointerId)drag=null};cv.addEventListener('pointerup',pEnd);cv.addEventListener('pointercancel',pEnd);
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist+e.deltaY*.01,5,22)},{passive:false});
-$('zIn').onclick=()=>{snd('click');dist=clamp(dist-2.5,5,22)};$('zOut').onclick=()=>{snd('click');dist=clamp(dist+2.5,5,22)};
+A3D.zoom(V3,{get:()=>dist,set:v=>{dist=v},wheelEl:cv});
 const tj=$('tJump');tj.addEventListener('pointerdown',e=>{e.preventDefault();jumpQ=true});
 for(const [id,a] of [['bEquip','equip'],['bTag','tag'],['bThrow','throw'],['bShoot','shoot']]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');act(a)});for(const ev of ['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>b.classList.remove('on'))}
 function act(a){if(state!=='play'||paused||!me||!me.alive)return;
@@ -173,7 +171,7 @@ function hud(){const m=Math.max(0,Math.ceil(left));setT($('time'),Math.floor(m/6
 
 // ---------- 카메라: 벽에 가리면 당겨요
 function camHit(from,to){const dx=to.x-from.x,dy=to.y-from.y,dz=to.z-from.z,L=Math.hypot(dx,dy,dz);let best=L;const n=Math.ceil(L/.25);for(let i=1;i<=n;i++){const t=i/n*L;const x=from.x+dx/L*t,y=from.y+dy/L*t,z=from.z+dz/L*t;if(solidAt(x,y,z)){best=t;break}}return best}
-let camD=10;const CAM=Arcade.cam3d({mode:'xray',objects:()=>[world],player:ME.g});
+let camD=10;const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>[world],player:ME.g}));
 function updateCamera(dt){let p;if(state==='title'||!me)p={x:0,y:0,z:0};else if(me.alive)p=me;else{const al=ents.filter(e=>e.alive);p=al.length?al[specI%al.length]:me}
   if(state==='title')yaw+=dt*.12;const cp=Math.cos(pitch),want=state==='title'?28:dist;const tgt={x:p.x,y:p.y+1.2,z:p.z};const cam={x:tgt.x-Math.sin(yaw)*cp*want,y:tgt.y+Math.sin(pitch)*want,z:tgt.z-Math.cos(yaw)*cp*want};
   const d=want;camD+=(d-camD)*Math.min(1,dt*6);
@@ -193,5 +191,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(tr
 let last=performance.now();
 function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;if(!paused){time+=dt;update(dt)}updateCamera(dt);renderer.render(scene,camera);requestAnimationFrame(frame)}
 buildMap(0);dressUp();toTitle();coinsUp();requestAnimationFrame(frame);
-window.__pm={startRound,get ents(){return ents},get me(){return me},get state(){return state},act,save,get left(){return left}};
+window.__pm={get shots(){return shots},get candies(){return candies},startRound,get ents(){return ents},get me(){return me},get state(){return state},act,save,get left(){return left}};
 });

@@ -80,4 +80,3 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1a2340;font-family:'J
 @media (max-height:500px){#mChat{height:16vh}.pc{min-height:36px;padding:3px 6px}}
 @media(prefers-reduced-motion:reduce){#toast.on,#alarm.on,#ejBal{animation-duration:.01s}}
 
-#zoom{position:fixed;right:max(8px,env(safe-area-inset-right));top:calc(60px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;z-index:6}#zoom button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(20,30,60,.65);color:#fff;font:inherit;font-size:24px;line-height:1}#zoom button:active{transform:scale(.92)}

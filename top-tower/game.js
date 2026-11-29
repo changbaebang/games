@@ -10,17 +10,15 @@ const save=Object.assign({coins:0,own:{},eq:{},wins:0,best:0,towers:0,lvl:'easy'
 const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(save))}catch(_){}};
 
 // ---------- three.js
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());renderer.shadowMap.enabled=!MOBILE;$('game').appendChild(renderer.domElement);
-const SKY='#a8dcff';const scene=new THREE.Scene();scene.background=new THREE.Color(SKY);scene.fog=new THREE.Fog(0xa8dcff,60,200);
-const camera=new THREE.PerspectiveCamera(64,W()/H(),.1,400);scene.add(new THREE.HemisphereLight(0xffffff,0x8fb0d0,.9));
+const SKY='#a8dcff';const V3=A3D.view(D,{"fov":{"land":64,"port":78},"far":400,"camera":{"dist":9,"pitch":0.38,"distMin":4,"distMax":16,"pitchMin":-0.1,"pitchMax":1.25,"zoomTop":230},"occlusion":{"mode":"xray"}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:SKY,fog:[60,200],shadows:!A3D.MOBILE});scene.add(new THREE.HemisphereLight(0xffffff,0x8fb0d0,.9));
 const sun=new THREE.DirectionalLight(0xffffff,.6);sun.castShadow=!MOBILE;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,far:80});scene.add(sun);scene.add(sun.target);
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?78:64;camera.updateProjectionMatrix();renderer.setSize(W(),H())}addEventListener('resize',fit);fit();
+
 const BOX=new THREE.BoxGeometry(1,1,1),SPH=new THREE.SphereGeometry(.5,12,8),mc={};
-const lam=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));
+const lam=A3D.lam;/* 색 이름 → 공통 재질 */
 let world=new THREE.Group();scene.add(world);
 function cube(m,w,h,d,x,y,z,par){const k=new THREE.Mesh(BOX,m);k.scale.set(w,h,d);k.position.set(x,y,z);k.castShadow=!MOBILE;k.receiveShadow=!MOBILE;(par||world).add(k);return k}
-function label(text,color,size){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.font='64px Jua, sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='rgba(20,40,70,.85)';g.strokeText(text,256,64);g.fillStyle=color||'#fff';g.fillText(text,256,64);
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(size||4,(size||4)/4,1);return s}
+const label=(text,color,size)=>A3D.label(text,color,size,{hi:true,stroke:'rgba(20,40,70,.85)'});
 // 땅과 구름 (늘 그대로)
 {const g=new THREE.Mesh(new THREE.CylinderGeometry(30,26,4,24),lam('#7ad86a'));g.position.y=-2;scene.add(g);for(let i=0;i<30;i++){const c=new THREE.Group();for(let j=0;j<3;j++){const m=new THREE.Mesh(SPH,lam('#ffffff'));m.scale.set(9+Math.random()*6,3,6);m.position.set(j*5,Math.random()*2,0);c.add(m)}const a=Math.random()*TAU,r=40+Math.random()*60;c.position.set(Math.cos(a)*r,Math.random()*120,Math.sin(a)*r);scene.add(c)}}
 
@@ -78,15 +76,15 @@ function makeBot(n){const g=new THREE.Group();const b=new THREE.Mesh(SPH,lam(n.c
 const bots=D.bots.map(n=>({n,g:makeBot(n),idx:0,sp:0,done:false,wait:0}));
 
 // ---------- 입력
-const keys={},joy={x:0,y:0};let yaw=0,pitch=.38,dist=9,lastDrag=-9;
+const keys={},joy={x:0,y:0};let yaw=0,pitch=V3.camera.pitch,dist=V3.camera.dist,lastDrag=-9;
 addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP'){setPause(!paused);return}keys[e.code]=true;if(e.code==='Space'){e.preventDefault();if(!e.repeat)pl.buf=.15}});addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const cv=renderer.domElement,jb=$('joy'),kn=$('knob');let jid=null,jo={x:0,y:0},drag=null,jumpHeld=false;
 function joyMove(e){let x=e.clientX-jo.x,y=e.clientY-jo.y;const l=Math.hypot(x,y),mx=50;if(l>mx){x*=mx/l;y*=mx/l}kn.style.transform=`translate(${x}px,${y}px)`;joy.x=x/mx;joy.y=y/mx}
 function joyEnd(){jid=null;joy.x=joy.y=0;kn.style.transform='';jb.classList.remove('on');jb.style.left=jb.style.top=''}
 cv.addEventListener('pointerdown',e=>{if(state!=='play'||paused)return;if(e.pointerType==='touch'&&jid===null&&e.clientX<innerWidth*.5){jid=e.pointerId;jo={x:e.clientX,y:e.clientY};jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.classList.add('on');cv.setPointerCapture(e.pointerId);joyMove(e);return}if(drag)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,-.1,1.25);drag.x=e.clientX;drag.y=e.clientY;lastDrag=time});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,V3.camera.pitchMin,V3.camera.pitchMax);drag.x=e.clientX;drag.y=e.clientY;lastDrag=time});
 const pEnd=e=>{if(e.pointerId===jid){joyEnd();return}if(drag&&drag.id===e.pointerId)drag=null};cv.addEventListener('pointerup',pEnd);cv.addEventListener('pointercancel',pEnd);
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist+e.deltaY*.01,4,16)},{passive:false});
+A3D.zoom(V3,{get:()=>dist,set:v=>{dist=v},wheelEl:cv});
 const tj=$('tJump');tj.addEventListener('pointerdown',e=>{e.preventDefault();pl.buf=.15;jumpHeld=true;tj.classList.add('on')});for(const ev of ['pointerup','pointercancel','pointerleave'])tj.addEventListener(ev,()=>{jumpHeld=false;tj.classList.remove('on')});
 
 // ---------- 물리
@@ -144,7 +142,7 @@ function rayBox(o,dv,b,maxT){const e=.15;let t0=0,t1=maxT;const mn=[b.x-b.w/2-e,
   for(let i=0;i<3;i++){if(Math.abs(dd[i])<1e-6){if(oo[i]<mn[i]||oo[i]>mx[i])return null;continue}let a=(mn[i]-oo[i])/dd[i],c=(mx[i]-oo[i])/dd[i];if(a>c){const t=a;a=c;c=t}t0=Math.max(t0,a);t1=Math.min(t1,c);if(t0>t1)return null}return t0}
 function camHit(from,to){const dx=to.x-from.x,dy=to.y-from.y,dz=to.z-from.z,L=Math.hypot(dx,dy,dz);const dv={x:dx/L,y:dy/L,z:dz/L};let best=L;
   for(const b of blocks){if(b.type==='glass'||!b.mesh.visible)continue;if(Math.abs(b.y-from.y)>L+b.h+2||Math.abs(b.x-from.x)>L+b.w||Math.abs(b.z-from.z)>L+b.d)continue;const t=rayBox(from,dv,b,best);if(t!=null&&t<best)best=t}return best}
-let camD=9;const CAM=Arcade.cam3d({mode:'xray',objects:()=>[world],player:P.g});
+let camD=9;const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>[world],player:P.g}));
 function updateCamera(dt){const p=state==='play'?pl:{x:0,y:camTitleY,z:0};
   if(state==='play'){const o=Math.hypot(pl.x,pl.z);if(time-lastDrag>1.6&&o>1.5){const ty=Math.atan2(-pl.x,-pl.z);let d=ty-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*Math.min(1,dt*2.2)}}
   else yaw+=dt*.15;

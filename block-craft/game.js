@@ -8,12 +8,11 @@ const meta=Object.assign({placed:0,sel:1},(()=>{try{return JSON.parse(localStora
 const storeMeta=()=>{try{localStorage.setItem(META,JSON.stringify(meta))}catch(_){}};
 
 // ---------- 3D 준비
-const renderer=new THREE.WebGLRenderer({antialias:false});if(!renderer.getContext())throw new Error('WebGL을 쓸 수 없어요');
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));$('view').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#8ad0ff');scene.fog=new THREE.Fog('#8ad0ff',22,52);
-const cam=new THREE.PerspectiveCamera(72,1,.05,200);
+const V3=A3D.view(D,{"fov":{"land":72,"port":72},"near":0.05,"far":200,"antialias":false,"pixelRatio":{"mobile":2,"desktop":2}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{mount:'view',bg:'#8ad0ff',fog:[22,52]});
+const cam=camera;if(!renderer.getContext())throw new Error('WebGL을 쓸 수 없어요');
 scene.add(new THREE.HemisphereLight(0xffffff,0x88aa88,.75));const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(.5,1,.3);scene.add(sun);
-function fit(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',fit);fit();
+
 
 // ---------- 블록 무늬 (작은 픽셀 그림)
 function tex(c,c2,pat,seed){const k=document.createElement('canvas');k.width=k.height=16;const g=k.getContext('2d');g.fillStyle=c;g.fillRect(0,0,16,16);let s=seed*9301+49297;const R=()=>(s=(s*9301+49297)%233280)/233280;g.fillStyle=c2;

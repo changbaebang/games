@@ -708,5 +708,24 @@
    ],
    "trees": []
   }
- ]
+ ],
+ "view3d": {
+  "_설명": "3D 화면 설정 (docs/3D.md). fov 시야각(가로·세로 화면), camera 처음 거리·높이각과 확대·축소 범위, occlusion 벽 가림 처리.",
+  "fov": {
+   "land": 60,
+   "port": 78
+  },
+  "far": 300,
+  "camera": {
+   "dist": 14,
+   "pitch": 0.5,
+   "distMin": 7,
+   "distMax": 26,
+   "pitchMin": 0.15,
+   "pitchMax": 1.3
+  },
+  "occlusion": {
+   "min": 2.2
+  }
+ }
 }

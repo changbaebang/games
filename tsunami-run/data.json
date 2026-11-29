@@ -420,5 +420,25 @@
  "player": {
   "jump": 9.5,
   "gravity": 26
+ },
+ "view3d": {
+  "_설명": "3D 화면 설정 (docs/3D.md). fov 시야각(가로·세로 화면), camera 처음 거리·높이각과 확대·축소 범위, occlusion 벽 가림 처리.",
+  "fov": {
+   "land": 62,
+   "port": 78
+  },
+  "far": 500,
+  "camera": {
+   "dist": 11,
+   "pitch": 0.42,
+   "distMin": 6,
+   "distMax": 20,
+   "pitchMin": 0.1,
+   "pitchMax": 1.2,
+   "zoomTop": 170
+  },
+  "occlusion": {
+   "min": 2
+  }
  }
 }

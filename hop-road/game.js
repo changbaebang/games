@@ -9,17 +9,13 @@ const rand=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rand(a,b+1)),pick=a
 const save=Object.assign({best:0,coins:0,owned:['chick'],animal:'chick'},(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(_){return {}}})());
 const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(save))}catch(_){}};
 
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});
-renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());
-renderer.shadowMap.enabled=true;$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#8fd16a');
-const camera=new THREE.PerspectiveCamera(40,W()/H(),.1,200);
+const V3=A3D.view(D,{"fov":{"land":40,"port":52},"far":200,"occlusion":{"mode":"xray","up":0.3}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#8fd16a',shadows:true});
 scene.add(new THREE.HemisphereLight(0xffffff,0x6a8a5a,.85));
 const sun=new THREE.DirectionalLight(0xffffff,.75);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,far:80});scene.add(sun);scene.add(sun.target);
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?52:40;camera.updateProjectionMatrix();renderer.setSize(W(),H())}
-addEventListener('resize',fit);fit();
+
 const BOX=new THREE.BoxGeometry(1,1,1),mc={};
-const lam=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));
+const lam=A3D.lam;/* 색 이름 → 공통 재질 */
 function cube(m,w,h,d,x,y,z,par,sh){const k=new THREE.Mesh(BOX,typeof m==='string'?lam(m):m);k.scale.set(w,h,d);k.position.set(x,y,z);k.castShadow=sh!==false;k.receiveShadow=true;(par||scene).add(k);return k}
 
 // ---------- 줄 만들기
@@ -68,7 +64,7 @@ function makeAnimal(a){const g=new THREE.Group(),b=new THREE.Group();g.add(b);sc
   else if(a.id==='chick')cube('#ff4a4a',.2,.25,.4,0,1.95,.1,b);
   cube(a.beak,.25,.15,.35,-.3,.05,.1,b);cube(a.beak,.25,.15,.35,.3,.05,.1,b);return {g,b}}
 // 나무·차에 가리면 윤곽을 보여줘요
-const CAM=Arcade.cam3d({mode:'xray',objects:()=>scene.children,player:()=>A&&A.g,up:.3});
+const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>scene.children,player:()=>A&&A.g}));
 let A=null;function setAnimal(){if(A)scene.remove(A.g);A=makeAnimal(D.animals.find(x=>x.id===save.animal)||D.animals[0])}
 const bird=new THREE.Group();scene.add(bird);cube('#5a3a2a',2.4,.8,1.6,0,0,0,bird);cube('#5a3a2a',6,.2,1.4,0,.2,0,bird);cube('#ffd23f',.5,.4,.6,0,-.1,1.1,bird);bird.visible=false;
 

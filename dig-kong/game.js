@@ -8,14 +8,13 @@ const rand=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rand(a,b+1));
 const save=Object.assign({best:0,gold:{}},(()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(_){return {}}})());
 const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(save))}catch(_){}};
 
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#1a1410');scene.fog=new THREE.Fog(0x1a1410,10,30);
-const camera=new THREE.PerspectiveCamera(64,W()/H(),.1,120);
+const V3=A3D.view(D,{"fov":{"land":64,"port":78},"far":120,"camera":{"dist":6.5,"pitch":0.42,"distMin":5,"distMax":16,"pitchMin":0.15,"pitchMax":1.3},"occlusion":{"min":1.3,"pad":0.4}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#1a1410',fog:[10,30]});
 const amb=new THREE.HemisphereLight(0xffeedd,0x302018,.55);scene.add(amb);
 const lamp=new THREE.PointLight(0xffd8a0,1.5,18,1.2);scene.add(lamp);
 const torches=[0,1,2].map(()=>{const l=new THREE.PointLight(0xffa860,1.1,12,1.5);scene.add(l);return l});
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?78:64;camera.updateProjectionMatrix();renderer.setSize(W(),H())}addEventListener('resize',fit);fit();
-const BOX=new THREE.BoxGeometry(1,1,1),mc={};const lam=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));
+
+const BOX=new THREE.BoxGeometry(1,1,1),mc={};const lam=A3D.lam;/* 색 이름 → 공통 재질 */
 function cube(c,w,h,d,x,y,z,par){const k=new THREE.Mesh(BOX,typeof c==='string'?lam(c):c);k.scale.set(w,h,d);k.position.set(x,y,z);(par||scene).add(k);return k}
 const glow=(c,e)=>new THREE.MeshLambertMaterial({color:new THREE.Color(c),emissive:new THREE.Color(e)});
 
@@ -80,13 +79,13 @@ function gen(){grid.fill(0);hp.fill(0);items.clear();
 function limb(w,h,d,c,x,y,par){const p=new THREE.Group();p.position.set(x,y,0);cube(c,w,h,d,0,-h/2,0,p);par.add(p);return p}
 const G=new THREE.Group(),Gb=new THREE.Group();G.add(Gb);scene.add(G);G.scale.setScalar(.55);
 // 카메라: 동굴 벽이 가리면 앞으로 당기고, 그래도 가리면 윤곽
-const CAM=Arcade.cam3d({solid:(x,y,z)=>solidAt(x,y,z),player:G,min:1.3,pad:.4});
+const CAM=A3D.cam(A3D.occlusion(V3,{solid:(x,y,z)=>solidAt(x,y,z),player:G}));
 cube('#6a4428',1.5,1.3,1,0,1.9,0,Gb);cube('#d8a878',1,.8,.1,0,1.85,.5,Gb);cube('#6a4428',1,.9,.9,0,2.9,.1,Gb);cube('#d8a878',.8,.5,.3,0,2.75,.55,Gb);
 cube('#111',.15,.15,.05,-.2,3.05,.56,Gb);cube('#111',.15,.15,.05,.2,3.05,.56,Gb);cube('#ff5a2a',.5,.12,.6,0,3.4,.1,Gb);
 const legL=limb(.5,1.1,.6,'#5a3820',-.4,1.2,Gb),legR=limb(.5,1.1,.6,'#5a3820',.4,1.2,Gb);
 const armL=limb(.55,1.5,.6,'#6a4428',-1,2.5,Gb),armR=limb(.55,1.5,.6,'#6a4428',1,2.5,Gb);cube('#d8a878',.6,.5,.6,0,-1.6,0,armR);cube('#d8a878',.6,.5,.6,0,-1.6,0,armL);
 const pl={x:12,y:12,z:12,vx:0,vy:0,vz:0,face:0,ground:false,hp:PS.hp,inv:0,punchT:0,charge:0,phase:0};
-let moles=[],pick=[],fx=[],gems=0,nanas=0,coins=0,state="title",paused=false,time=0,yaw=0,pitch=.42,dist=6.5;
+let moles=[],pick=[],fx=[],gems=0,nanas=0,coins=0,state="title",paused=false,time=0,yaw=0,pitch=V3.camera.pitch,dist=V3.camera.dist;
 
 // ---------- 입력
 const keys={},joy={x:0,y:0};let punchHeld=false,downQ=false,jumpQ=false;
@@ -97,10 +96,10 @@ function joyMove(e){let x=e.clientX-jo.x,y=e.clientY-jo.y;const l=Math.hypot(x,y
 cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&jid===null&&e.clientX<innerWidth*.5&&e.clientY>innerHeight*.3){jid=e.pointerId;jo={x:e.clientX,y:e.clientY};jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.classList.add('on');cv.setPointerCapture(e.pointerId);joyMove(e);return}
   if(!drag){drag={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false,mouse:e.pointerType==='mouse'};cv.setPointerCapture(e.pointerId);if(e.pointerType==='mouse')punchHeld=true}});
 cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<8)return;
-  if(!drag.moved&&drag.mouse){punchHeld=false;pl.charge=0}drag.moved=true;const k=e.pointerType==='touch'?.009:.006;yaw-=dx*k;pitch=Math.max(.15,Math.min(1.3,pitch+dy*k*.7));drag.x=e.clientX;drag.y=e.clientY});
+  if(!drag.moved&&drag.mouse){punchHeld=false;pl.charge=0}drag.moved=true;const k=e.pointerType==='touch'?.009:.006;yaw-=dx*k;pitch=Math.max(V3.camera.pitchMin,Math.min(V3.camera.pitchMax,pitch+dy*k*.7));drag.x=e.clientX;drag.y=e.clientY});
 const pEnd=e=>{if(e.pointerId===jid){jid=null;joy.x=joy.y=0;kn.style.transform='';jb.classList.remove('on');jb.style.left=jb.style.top='';return}if(drag&&drag.id===e.pointerId){if(drag.mouse&&!drag.moved){releasePunch()}punchHeld=false;drag=null}};
 cv.addEventListener('pointerup',pEnd);cv.addEventListener('pointercancel',pEnd);
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(5,Math.min(16,dist+e.deltaY*.01))},{passive:false});
+A3D.zoom(V3,{get:()=>dist,set:v=>{dist=v},wheelEl:cv});
 function hold(id,dn,up){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('on');try{el.setPointerCapture(e.pointerId)}catch(_){}dn()});
   for(const ev of ['pointerup','pointercancel'])el.addEventListener(ev,()=>{if(el.classList.contains('on')){el.classList.remove('on');up&&up()}})}
 hold('tPunch',()=>punchHeld=true,()=>{releasePunch();punchHeld=false});let jumpHeld=false;hold('tJump',()=>{jumpQ=true;jumpHeld=true},()=>jumpHeld=false);hold('tDown',()=>downQ=true);

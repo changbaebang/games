@@ -9,19 +9,14 @@ const save=Object.assign({unlocked:1,best:{},stars:{}},(()=>{try{return JSON.par
 const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(save))}catch(_){}};
 
 // ---------- three.js
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});
-renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());
-renderer.shadowMap.enabled=true;
-$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#9fd8ff');scene.fog=new THREE.Fog(0x9fd8ff,60,180);
-const camera=new THREE.PerspectiveCamera(62,W()/H(),.1,400);
+const V3=A3D.view(D,{"fov":{"land":62,"port":75},"far":400,"camera":{"dist":10,"pitch":0.45,"distMin":6,"distMax":18,"pitchMin":0.1,"pitchMax":1.2},"occlusion":{"min":2}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#9fd8ff',fog:[60,180],shadows:true});
 scene.add(new THREE.HemisphereLight(0xffffff,0x8fb0d0,.85));
 const sun=new THREE.DirectionalLight(0xffffff,.7);sun.castShadow=true;sun.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);
 Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,far:120});scene.add(sun);if(sun.target)scene.add(sun.target);
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?75:62;camera.updateProjectionMatrix();renderer.setSize(W(),H())}
-addEventListener('resize',fit);fit();
+
 const BOX=new THREE.BoxGeometry(1,1,1),mc={};
-const lam=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));
+const lam=A3D.lam;/* 색 이름 → 공통 재질 */
 function cube(m,w,h,d,x,y,z,par){const k=new THREE.Mesh(BOX,m);k.scale.set(w,h,d);k.position.set(x,y,z);k.castShadow=true;k.receiveShadow=true;(par||world).add(k);return k}
 // 구름
 const clouds=new THREE.Group();scene.add(clouds);
@@ -76,9 +71,9 @@ function makeChar(){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.sca
   b.add(legL,legR,armL,armR);scene.add(g);return {g,b,legL,legR,armL,armR}}
 const P=makeChar();
 // 카메라가 발판에 가리면 발판을 반투명하게, 그래도 가리면 윤곽을 보여줘요
-const CAM=Arcade.cam3d({objects:()=>world?[world]:[],player:P.g,min:2});
+const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>world?[world]:[],player:P.g}));
 const pl={x:0,y:0,z:0,vx:0,vy:0,vz:0,face:0,ground:null,coyote:0,buf:0,phase:0,R:.38,HT:1.8};
-let state='title',paused=false,t0=0,elapsed=0,deaths=0,got=0,yaw=Math.PI,pitch=.45,dist=10,time=0,respawn={x:0,y:0,z:0};
+let state='title',paused=false,t0=0,elapsed=0,deaths=0,got=0,yaw=Math.PI,pitch=V3.camera.pitch,dist=V3.camera.dist,time=0,respawn={x:0,y:0,z:0};
 
 // ---------- 입력
 const keys={},joy={x:0,y:0};
@@ -92,10 +87,10 @@ cv.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch'&&jid===null&&e.clientX<innerWidth*.5&&e.clientY>innerHeight*.3){jid=e.pointerId;jo={x:e.clientX,y:e.clientY};jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.classList.add('on');cv.setPointerCapture(e.pointerId);joyMove(e);return}
   if(drag)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;
-  const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=Math.max(.1,Math.min(1.2,pitch+(e.clientY-drag.y)*k*.7));drag.x=e.clientX;drag.y=e.clientY});
+  const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=Math.max(V3.camera.pitchMin,Math.min(V3.camera.pitchMax,pitch+(e.clientY-drag.y)*k*.7));drag.x=e.clientX;drag.y=e.clientY});
 const pEnd=e=>{if(e.pointerId===jid){joyEnd();return}if(drag&&drag.id===e.pointerId)drag=null};
 cv.addEventListener('pointerup',pEnd);cv.addEventListener('pointercancel',pEnd);
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(6,Math.min(18,dist+e.deltaY*.01))},{passive:false});
+A3D.zoom(V3,{get:()=>dist,set:v=>{dist=v},wheelEl:cv});
 const tj=$('tJump');tj.addEventListener('pointerdown',e=>{e.preventDefault();pl.buf=.15;tj.classList.add('on')});
 for(const ev of ['pointerup','pointercancel'])tj.addEventListener(ev,()=>tj.classList.remove('on'));
 

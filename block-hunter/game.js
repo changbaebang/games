@@ -10,19 +10,14 @@ const rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.len
 const setT=(el,v)=>{v=String(v);if(el.textContent!==v)el.textContent=v};
 
 // ---------- three.js 기본
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});
-renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();
+const V3=A3D.view(D,{"fov":{"land":60,"port":78},"far":300,"camera":{"dist":14,"pitch":0.5,"distMin":7,"distMax":26,"pitchMin":0.15,"pitchMax":1.3},"occlusion":{"min":2.2}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{shadows:'soft'});
 const skyCol=new THREE.Color('#87c8f0');scene.background=skyCol;scene.fog=new THREE.Fog(0x87c8f0,55,130);
-const camera=new THREE.PerspectiveCamera(60,W()/H(),.1,300);
 scene.add(new THREE.HemisphereLight(0xffffff,0x5a6a4a,.78));
 const sun=new THREE.DirectionalLight(0xffffff,.8);sun.castShadow=true;
 sun.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,far:150});
 scene.add(sun);if(sun.target)scene.add(sun.target);
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?78:60;camera.updateProjectionMatrix();renderer.setSize(W(),H())}
-addEventListener('resize',fit);fit();
+
 
 const mat=c=>new THREE.MeshLambertMaterial({color:new THREE.Color(c)});
 function box(w,h,d,c){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.castShadow=true;m.receiveShadow=true;return m}
@@ -136,7 +131,7 @@ function weaponMesh(id){
 
 const P=makeChar({head:'#ffd23f',torso:'#2f7de1',arm:'#ffd23f',leg:'#3a9a48',smile:true});scene.add(P.g);
 // 카메라: 언덕에 가리면 앞으로 당기고, 나무는 반투명하게, 그래도 가리면 윤곽
-const CAM=Arcade.cam3d({solid:(x,y,z)=>{const c=tileC(x),r=tileC(z);return c<0||r<0||c>=N||r>=N?y<5:y<tiles[r*N+c].h},objects:()=>trees.map(t=>t.g),player:P.g,min:2.2});
+const CAM=A3D.cam(A3D.occlusion(V3,{solid:(x,y,z)=>{const c=tileC(x),r=tileC(z);return c<0||r<0||c>=N||r>=N?y<5:y<tiles[r*N+c].h},objects:()=>trees.map(t=>t.g),player:P.g}));
 const shieldM=new THREE.Mesh(new THREE.BoxGeometry(2.6,3.6,2.6),new THREE.MeshLambertMaterial({color:new THREE.Color('#7fd8ff'),transparent:true,opacity:.22,depthWrite:false}));
 shieldM.position.y=1.6;shieldM.visible=false;P.g.add(shieldM);
 let wR=null,wL=null;
@@ -148,7 +143,7 @@ function equip(id){
 const pl={hp:100,max:100,vy:0,face:0,atk:0,atkDur:.3,hit:false,hit2:false,lastHurt:-9,phase:0,onGround:true,air:0,
   dash:0,dashCd:0,dx:0,dz:0,boots:0,shield:0,inv:0,coins:0,weapon:{id:'sword',lv:1},bag:{potion:0,bomb:0},alt:false};
 let mode='normal',M=D.modes.normal,wave=1,kills=0,state='title',paused=false,shake=0,time=0,combo=0,lastKill=-9;
-let yaw=0,pitch=.5,dist=14;
+let yaw=0,pitch=V3.camera.pitch,dist=V3.camera.dist;
 
 // ---------- 효과
 const debris=[];
@@ -421,11 +416,11 @@ cv.addEventListener('pointerdown',e=>{
 cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}
   if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.moved&&Math.hypot(dx,dy)<(drag.touch?10:7))return;drag.moved=true;const k=drag.touch?.009:.006;
-  yaw-=dx*k;pitch=Math.max(.15,Math.min(1.3,pitch+dy*k*.7));drag.x=e.clientX;drag.y=e.clientY});
+  yaw-=dx*k;pitch=Math.max(V3.camera.pitchMin,Math.min(V3.camera.pitchMax,pitch+dy*k*.7));drag.x=e.clientX;drag.y=e.clientY});
 const ptrEnd=e=>{if(e.pointerId===jid){joyEnd();return}if(drag&&drag.id===e.pointerId){if(!drag.moved&&e.button===0&&e.type==='pointerup')attack();drag=null}};
 cv.addEventListener('pointerup',ptrEnd);cv.addEventListener('pointercancel',ptrEnd);
 cv.addEventListener('dblclick',e=>e.preventDefault());
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(7,Math.min(26,dist+e.deltaY*.01))},{passive:false});
+A3D.zoom(V3,{get:()=>dist,set:v=>{dist=v},wheelEl:cv});
 let atkHeld=false;const ta=$('tAtk');
 ta.addEventListener('pointerdown',e=>{e.preventDefault();atkHeld=true;try{ta.setPointerCapture(e.pointerId)}catch(_){}attack()});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])ta.addEventListener(ev,()=>atkHeld=false);

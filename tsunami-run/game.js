@@ -22,17 +22,14 @@ const slotMax=()=>D.slots.vals[S.slots];
 const zoneOf=dist=>{let z=0;for(const r of D.rar)if(dist>=r.from)z=r.i;return z};
 
 // ---------- three.js
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());renderer.shadowMap.enabled=!MOBILE;
-$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#8ad4ff');scene.fog=new THREE.Fog(0x8ad4ff,70,190);
-const camera=new THREE.PerspectiveCamera(62,W()/H(),.1,500);
+const V3=A3D.view(D,{"fov":{"land":62,"port":78},"far":500,"camera":{"dist":11,"pitch":0.42,"distMin":6,"distMax":20,"pitchMin":0.1,"pitchMax":1.2,"zoomTop":170},"occlusion":{"min":2}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#8ad4ff',fog:[70,190],shadows:!A3D.MOBILE});
 scene.add(new THREE.HemisphereLight(0xffffff,0x88aacc,.9));const sun=new THREE.DirectionalLight(0xffffff,.65);sun.castShadow=!MOBILE;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,far:120});scene.add(sun);scene.add(sun.target);
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?78:62;camera.updateProjectionMatrix();renderer.setSize(W(),H())}addEventListener('resize',fit);fit();
+
 const BOX=new THREE.BoxGeometry(1,1,1),SPH=new THREE.SphereGeometry(.5,14,10),mc={};
-const lam=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));
+const lam=A3D.lam;/* 색 이름 → 공통 재질 */
 function cube(m,w,h,d,x,y,z,par){const k=new THREE.Mesh(BOX,m);k.scale.set(w,h,d);k.position.set(x,y,z);k.castShadow=!MOBILE;k.receiveShadow=!MOBILE;(par||scene).add(k);return k}
-function label(text,color,size){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.font='64px Jua, sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='rgba(20,40,70,.85)';g.strokeText(text,256,64);g.fillStyle=color||'#fff';g.fillText(text,256,64);
-  const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set((size||4),(size||4)/4,1);return s}
+const label=(text,color,size)=>A3D.label(text,color,size,{hi:true,stroke:'rgba(20,40,70,.85)'});
 
 // ---------- 세상: 길, 기지, 언덕
 const blocks=[];// 부딪히는 상자 {x,y(윗면),z,w,h,d}
@@ -79,9 +76,9 @@ const P=(()=>{const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.scale.set
   const armL=limb(.42,.95,.44,'#ffd8b0',-.74,2.02,b),armR=limb(.42,.95,.44,'#ffd8b0',.74,2.02,b);cube(lam('#ffd8b0'),.82,.82,.82,0,2.47,0,b);cube(lam('#ffd23f'),.95,.25,.95,0,2.95,0,b);cube(lam('#ffd23f'),.5,.12,.5,0,2.88,.6,b);
   for(const sx of [-.18,.18])cube(lam('#111'),.13,.15,.04,sx,2.56,.42,b);const stack=new THREE.Group();stack.position.y=3.3;b.add(stack);scene.add(g);return {g,legL,legR,armL,armR,stack}})();
 // 카메라: 벽·발판이 가리면 반투명하게, 그래도 가리면 윤곽
-const CAM=Arcade.cam3d({objects:()=>scene.children,ignore:()=>[sea,...waves.map(w=>w.m)],player:P.g,min:2});
+const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>scene.children,ignore:()=>[sea,...waves.map(w=>w.m)],player:P.g}));
 const pl={x:0,y:0,z:BASE_Z-6,vx:0,vy:0,vz:0,face:Math.PI,ground:true,coyote:0,buf:0,phase:0,R:.4,HT:1.8,inv:0,carried:[]};
-let yaw=Math.PI,pitch=.42,dist=11;
+let yaw=Math.PI,pitch=V3.camera.pitch,dist=V3.camera.dist;
 
 // ---------- 입력
 const keys={},joy={x:0,y:0};
@@ -92,9 +89,9 @@ function joyEnd(){jid=null;joy.x=joy.y=0;kn.style.transform='';jb.classList.remo
 cv.addEventListener('pointerdown',e=>{if(state!=='play'||paused)return;
   if(e.pointerType==='touch'&&jid===null&&e.clientX<innerWidth*.5){jid=e.pointerId;jo={x:e.clientX,y:e.clientY};jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.classList.add('on');cv.setPointerCapture(e.pointerId);joyMove(e);return}
   if(drag)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,.1,1.2);drag.x=e.clientX;drag.y=e.clientY});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,V3.camera.pitchMin,V3.camera.pitchMax);drag.x=e.clientX;drag.y=e.clientY});
 const pEnd=e=>{if(e.pointerId===jid){joyEnd();return}if(drag&&drag.id===e.pointerId)drag=null};cv.addEventListener('pointerup',pEnd);cv.addEventListener('pointercancel',pEnd);
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist+e.deltaY*.01,6,20)},{passive:false});
+A3D.zoom(V3,{get:()=>dist,set:v=>{dist=v},wheelEl:cv});
 const tj=$('tJump');tj.addEventListener('pointerdown',e=>{e.preventDefault();pl.buf=.15;tj.classList.add('on')});for(const ev of ['pointerup','pointercancel'])tj.addEventListener(ev,()=>tj.classList.remove('on'));
 
 // ---------- 물리 (계단은 저절로 올라가요)

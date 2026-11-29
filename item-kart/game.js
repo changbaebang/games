@@ -15,16 +15,12 @@ const save=Object.assign({coins:0,owned:['bunny'],car:'bunny',color:0,unlocked:1
 function store(){try{localStorage.setItem(SAVE,JSON.stringify(save))}catch(_){}}
 
 // ---------- three.js
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});
-renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());
-$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#0b1030');scene.fog=new THREE.Fog(0x0b1030,60,360);
-const camera=new THREE.PerspectiveCamera(64,W()/H(),.5,1500);camera.rotation.order='YXZ';
+let baseFov=64;
+const V3=A3D.view(D,{"fov":{"land":64,"port":78},"near":0.5,"far":1500,"occlusion":{"min":3}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#0b1030',fog:[60,360],order:'YXZ',onFit:f=>{baseFov=f}});
 const hemi=new THREE.HemisphereLight(0xffffff,0x334455,.8);scene.add(hemi);
 const sunL=new THREE.DirectionalLight(0xffffff,.5);sunL.position.set(-200,300,120);scene.add(sunL);
-let baseFov=64;
-function fit(){camera.aspect=W()/H();baseFov=camera.aspect<1?78:64;camera.updateProjectionMatrix();renderer.setSize(W(),H())}
-addEventListener('resize',fit);fit();
+
 const BOX=new THREE.BoxGeometry(1,1,1);
 const matCache={};
 const lam=c=>matCache['l'+c]||(matCache['l'+c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));
@@ -220,7 +216,7 @@ const TMP={x:0,y:0,z:0,h:0,g:0};
 let mode='race',trackI=0,state='title',paused=false,raceT=0,countT=0,shake=0,time=0;
 const me={s:0,lap:0,d:0,v:0,dv:0,yaw:0,nitro:0,boost:false,drift:false,driftT:0,m:null,finished:false,lapStart:0,bestLap:1e9,finishT:0};
 // 카메라: 나무·건물이 가리면 반투명하게, 그래도 가리면 내 차 윤곽
-const CAM=Arcade.cam3d({objects:()=>world?[world]:[],player:()=>me.m,min:3});
+const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>world?[world]:[],player:()=>me.m}));
 let others=[],finishOrder=[],chase=null,camYaw=0,steer=0,fov=64;
 function clearCars(){for(const o of others)scene.remove(o.m.g);others=[];if(me.m){scene.remove(me.m.g);me.m=null}}
 function progress(c){return c.lap*L+c.s}

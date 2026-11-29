@@ -15,17 +15,16 @@ const JO={이가:['이','가'],을를:['을','를'],은는:['은','는'],이랑:
 const fmt=(s,v)=>s.replace(/\{(\w+)(?:\|(\S+?))?\}/g,(_,k,j)=>v[k]==null?'':j?jo(String(v[k]),j):v[k]);
 
 // ---------- three.js
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#1a2340');const camera=new THREE.PerspectiveCamera(55,W()/H(),.1,300);
+const V3=A3D.view(D,{"fov":{"land":55,"port":70},"far":300,"camera":{"dist":14,"pitch":1.08,"distMin":7,"distMax":26,"zoomTop":60},"occlusion":{"mode":"xray"}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#1a2340'});
 scene.add(new THREE.HemisphereLight(0xffffff,0x8090b0,1));const sun=new THREE.DirectionalLight(0xffffff,.4);sun.position.set(8,30,12);scene.add(sun);
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?70:55;camera.updateProjectionMatrix();renderer.setSize(W(),H())}addEventListener('resize',fit);fit();
-const BOX=new THREE.BoxGeometry(1,1,1),SPH=new THREE.SphereGeometry(.5,12,8),mc={};const lam=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));
+
+const BOX=new THREE.BoxGeometry(1,1,1),SPH=new THREE.SphereGeometry(.5,12,8),mc={};const lam=A3D.lam;/* 색 이름 → 공통 재질 */
 const fc={};const fade=c=>fc[c]||(fc[c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c),transparent:true,opacity:.25,depthWrite:false}));
 const GHOST=new THREE.MeshLambertMaterial({color:new THREE.Color('#dff0ff'),transparent:true,opacity:.4,depthWrite:false});
 const ICE=new THREE.MeshLambertMaterial({color:new THREE.Color('#aee8ff'),transparent:true,opacity:.55});
 function cube(m,w,h,d,x,y,z,par){const k=new THREE.Mesh(BOX,m);k.scale.set(w,h,d);k.position.set(x,y,z);(par||scene).add(k);return k}
-function label(text,color,size){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='40px Jua, sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=8;g.strokeStyle='rgba(15,20,45,.9)';g.strokeText(text,128,32);g.fillStyle=color||'#fff';g.fillText(text,128,32);
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(size||2,(size||2)/4,1);return s}
+const label=(text,color,size)=>A3D.label(text,color,size,{stroke:'rgba(15,20,45,.9)'});
 
 // ---------- 지도
 const G=D.grid.map(r=>r.split(''));const ROWS=G.length,COLS=G[0].length,OX=COLS*C/2,OZ=ROWS*C/2;
@@ -339,8 +338,7 @@ function taskUI(){if(!me)return;const ul=$('tList');ul.innerHTML='';setT($('tTit
   for(const t of me.tasks){const s=ST(t.st);const li=document.createElement('li');li.textContent=roomName(cx(s.cell[1]),cz(s.cell[0]))+': '+D.tasks[s.game];if(t.done)li.className='done';if(me.imp)li.className='fake';ul.appendChild(li)}
   const [d,a]=totalTasks();$('tFill').style.width=(d/a*100)+'%';
   for(const id in stMesh){const m=stMesh[id];m.ring.visible=me.tasks.some(t=>t.st===id&&!t.done)}}
-$('zIn').onclick=()=>{snd('click');DIST=clamp(DIST-3,7,26)};$('zOut').onclick=()=>{snd('click');DIST=clamp(DIST+3,7,26)};
-cv.addEventListener('wheel',e=>{e.preventDefault();DIST=clamp(DIST+e.deltaY*.012,7,26)},{passive:false});
+A3D.zoom(V3,{get:()=>DIST,set:v=>{DIST=v},wheelEl:cv});
 $('tFold').onclick=()=>$('tasks').classList.toggle('fold');
 
 // ---------- 갱신
@@ -370,7 +368,7 @@ function hud(){if(!me)return;const rt=$('roleTag');rt.className=!me.alive?'ghost
   setT($('saboTxt'),sabo?(sabo.type==='lights'?'💡 불 꺼짐! 전기실에서 고쳐요':'🚨 엔진 위기 '+Math.ceil(sabo.t)+'초 · 엔진실+조종실 버튼'):'');const [d,a]=totalTasks();$('tFill').style.width=(d/a*100)+'%'}
 
 // ---------- 카메라·시야
-let camD=14;const CAM=Arcade.cam3d({mode:'xray',objects:()=>walls.map(w=>w.m),player:()=>me&&me.mesh.g});const PITCH=1.08;let DIST=14;
+let camD=14;const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>walls.map(w=>w.m),player:()=>me&&me.mesh.g}));const PITCH=V3.camera.pitch;let DIST=V3.camera.dist;
 function updateCamera(dt){let p=state==='title'?{x:Math.sin(time*.1)*10,z:Math.cos(time*.1)*8}:me;if(state==='title'){camera.position.set(p.x,34,p.z+18);camera.lookAt(p.x,0,p.z);return}
   const tgt={x:p.x,y:1,z:p.z};camD+=(DIST-camD)*Math.min(1,dt*6);camera.position.set(tgt.x,tgt.y+Math.sin(PITCH)*camD,tgt.z+Math.cos(PITCH)*camD);camera.lookAt(tgt.x,tgt.y,tgt.z);
   if(me.inVent)CAM.xray(false);else CAM.fix(camera,tgt.x,tgt.y,tgt.z);

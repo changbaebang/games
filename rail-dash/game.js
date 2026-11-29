@@ -10,14 +10,10 @@ const save=Object.assign({best:0,coins:0,up:{},mult:1,mi:0,mdone:[0,0,0],mprog:{
 const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(save))}catch(_){}};
 
 // ---------- three.js
-const renderer=new THREE.WebGLRenderer({antialias:!MOBILE||devicePixelRatio<2});
-renderer.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1.5:2));renderer.setSize(W(),H());
-$('game').appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#8fd0ff');scene.fog=new THREE.Fog(0x8fd0ff,50,150);
-const camera=new THREE.PerspectiveCamera(62,W()/H(),.1,300);
+const V3=A3D.view(D,{"fov":{"land":62,"port":78},"far":300,"occlusion":{"mode":"xray"}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#8fd0ff',fog:[50,150]});
 scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a7a,.9));const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(-20,40,-10);scene.add(sun);
-function fit(){camera.aspect=W()/H();camera.fov=camera.aspect<1?78:62;camera.updateProjectionMatrix();renderer.setSize(W(),H())}
-addEventListener('resize',fit);fit();
+
 const BOX=new THREE.BoxGeometry(1,1,1),mc={};
 const lam=c=>mc['l'+c]||(mc['l'+c]=new THREE.MeshLambertMaterial({color:new THREE.Color(c)}));
 const basic=c=>mc['b'+c]||(mc['b'+c]=new THREE.MeshBasicMaterial({color:new THREE.Color(c)}));
@@ -44,7 +40,7 @@ function makeChar(o){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.sc
 const P=makeChar({head:'#ffd23f',torso:'#2f8cff',arm:'#ffd23f',leg:'#3a3a5a',cap:'#ff4a2a'});P.g.rotation.y=Math.PI;
 const BOT=makeChar({head:'#a0a8b8',torso:'#6a7488',arm:'#a0a8b8',leg:'#4a5060',eye:'#ff3030'});BOT.g.rotation.y=Math.PI;BOT.g.visible=false;
 // 기차에 가리면 내 캐릭터 윤곽을 보여줘요
-const CAM=Arcade.cam3d({mode:'xray',objects:()=>scene.children,ignore:()=>[ground,grass,BOT.g],player:P.g});
+const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>scene.children,ignore:()=>[ground,grass,BOT.g],player:P.g}));
 const jetM=cube(lam('#ffb020'),.6,.9,.4,0,1.1,.35,P.g);jetM.visible=false;
 
 // ---------- 상태
