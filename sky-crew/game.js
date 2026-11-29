@@ -152,7 +152,7 @@ function npc(e,dt){const sp=spN();
   // 미션
   e.timer-=dt;if(e.mode==='doing'){move(e,dt,0,0,sp);if(e.timer<=0){const t=e.tasks.find(t=>!t.done&&t.st===e.cur);if(t){t.done=true;if(ST(t.st).game==='scan')scanSeen(e)}e.mode='task';e.timer=rand(.3,2.5);taskUI();checkEnd()}return}
   if(e.mode==='idle'){move(e,dt,0,0,sp);if(e.timer<=0)e.mode='task';return}
-  if(!e.path.length){if(e.dest&&e.cur&&Math.hypot(e.dest.x-e.x,e.dest.z-e.z)<1){e.mode='doing';e.timer=ST(e.cur).game==='scan'?6:rand(...RU.npcTask);e.dest=null;e.scanning=ST(e.cur).game==='scan';return}
+  if(!e.path.length){if(e.dest&&e.cur&&Math.hypot(e.dest.x-e.x,e.dest.z-e.z)<1){e.mode='doing';e.timer=ST(e.cur).game==='scan'?6:rand(...RU.npcTask)*(me.imp?1.4:1);e.dest=null;e.scanning=ST(e.cur).game==='scan';return}
     if(e.timer>0){move(e,dt,0,0,sp);return}const left=e.tasks.filter(t=>!t.done);if(left.length){const t=pick(left);e.cur=t.st;const s=ST(t.st);goTo(e,cx(s.cell[1]),cz(s.cell[0]))}else{e.cur=null;const rm=pick(D.rooms);goTo(e,cx((rm.c0+rm.c1)>>1),cz((rm.r0+rm.r1)>>1));e.mode='idle';e.timer=rand(3,7)}}
   follow(e,dt,sp)}
 function scanSeen(e){for(const n of ents){if(n===e||!n.alive||n.imp)continue;if(seesE(n,e))n.mem.clear[e.i]=2}e.scanning=false}
