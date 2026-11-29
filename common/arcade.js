@@ -204,8 +204,80 @@
 
   window.Arcade = {
     play: play, record: record, best: best, boot: boot, base: base.href,
+    pauseSound: function (on) { try { if (ac) { if (on) ac.suspend(); else ac.resume(); } } catch (e) {} },
     get muted() { return muted; }, setMuted: setMuted, toggleMute: function () { setMuted(!muted); }
   };
   installLinks();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addButtons); else addButtons();
+})();
+
+/* 놀이 시간 알림: 게임을 15분 할 때마다 잠깐 멈추고 쉬어 갈지 물어봐요 (강제로 끄지 않아요)
+ * - 모든 게임이 함께 시간을 세요 (게임을 바꿔도 이어서). 20분 넘게 쉬면 처음부터 다시 세요.
+ * - 멈춘 동안에는 게임 화면(requestAnimationFrame)과 키·터치 입력, 소리를 멈춰요. */
+(function () {
+  'use strict';
+  var EVERY = 15 * 60, BREAK = 20 * 60, KEY = 'arcade.playClock';
+  var script = document.currentScript, base = new URL('../', script ? script.src : location.href);
+  var here = new URL('./', location.href);
+  if (here.pathname === base.pathname) return; // 게임 목록 화면은 세지 않아요
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
+  var paused = false, queue = [], box = null;
+  // 화면 멈추기: 멈춘 동안 들어온 그리기 요청은 모아 뒀다가 다시 시작할 때 이어서 돌려요
+  var rawRAF = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = function (cb) { if (paused) { queue.push(cb); return 0; } return rawRAF(cb); };
+  // 입력 막기
+  ['keydown', 'keyup', 'keypress', 'pointerdown', 'pointerup', 'pointermove', 'touchstart', 'touchmove', 'mousedown', 'mouseup', 'click', 'wheel'].forEach(function (ev) {
+    window.addEventListener(ev, function (e) { if (paused && !(box && box.contains(e.target))) { e.stopImmediatePropagation(); if (ev !== 'pointermove' && ev !== 'touchmove' && e.cancelable) e.preventDefault(); } }, true);
+  });
+  function tick() {
+    if (document.hidden || paused) return;
+    var now = Date.now(), c = load();
+    if (!c.at || now - c.at > BREAK * 1000 || new Date(c.at).toDateString() !== new Date(now).toDateString()) { c = { t: 0, next: EVERY }; }
+    c.t = (c.t || 0) + 1; c.at = now; if (!c.next) c.next = EVERY;
+    if (c.t >= c.next) { c.next = c.t + EVERY; save(c); show(Math.round(c.t / 60)); return; }
+    save(c);
+  }
+  setInterval(tick, 1000);
+  if (/arcadeBreakTest/.test(location.search)) setTimeout(function () { show(15); }, 2500);
+  function msg(min) {
+    if (min <= 15) return ['⏰ ' + min + '분 동안 신나게 놀았어요!', '👀 눈을 잠깐 쉬어 볼까요? 먼 곳을 바라보며 눈을 깜빡깜빡~'];
+    if (min <= 30) return ['⏰ 벌써 ' + min + '분이 지났어요!', '💧 물 한 잔 마시고 기지개를 쭉~ 켜 봐요.'];
+    return ['⏰ ' + min + '분이나 놀았어요!', '🌙 오늘은 여기까지 하는 건 어때요? 내일 또 재미있게 놀아요.'];
+  }
+  function show(min) {
+    paused = true; queue = [];
+    try { window.dispatchEvent(new Event('blur')); } catch (e) {}
+    if (window.Arcade && Arcade.pauseSound) Arcade.pauseSound(true);
+    var m = msg(min);
+    box = document.createElement('div');
+    box.id = 'arcade-break';
+    box.style.cssText = 'position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(10,20,40,.72);font:17px/1.5 Jua,system-ui,sans-serif;padding:18px;touch-action:auto';
+    box.innerHTML = '<div style="background:#fffaf0;color:#2a2a2a;border-radius:24px;padding:22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.3)">' +
+      '<div style="font-size:46px;line-height:1">🧸</div><p class="a-t" style="font-size:24px;margin:8px 0 4px;color:#3a6ab8"></p><p class="a-s" style="margin:0 0 6px"></p>' +
+      '<p style="margin:0 0 14px;font-size:14px;color:#8a7a70">게임은 잠깐 멈춰 있어요. 어떻게 할지 골라요!</p>' +
+      '<div style="display:flex;flex-direction:column;gap:10px">' +
+      '<button type="button" class="a-more" style="font:inherit;font-size:19px;border:0;border-radius:14px;padding:12px;background:#4ab85a;color:#fff;box-shadow:0 4px 0 #2a8a3a;min-height:48px">조금 더 할래요</button>' +
+      '<button type="button" class="a-stop" style="font:inherit;font-size:19px;border:0;border-radius:14px;padding:12px;background:#ece8e0;color:#5a4a40;box-shadow:0 4px 0 #b8a898;min-height:48px">오늘은 그만할래요</button></div></div>';
+    box.querySelector('.a-t').textContent = m[0]; box.querySelector('.a-s').textContent = m[1];
+    var more = box.querySelector('.a-more'), wait = 3;
+    more.disabled = true; more.style.opacity = .55; more.textContent = '조금 더 할래요 (' + wait + ')';
+    var iv = setInterval(function () { wait--; if (wait > 0) { more.textContent = '조금 더 할래요 (' + wait + ')'; return; } clearInterval(iv); more.disabled = false; more.style.opacity = 1; more.textContent = '조금 더 할래요'; }, 1000);
+    more.onclick = function () { if (more.disabled) return; resume(); };
+    box.querySelector('.a-stop').onclick = function () {
+      box.firstChild.innerHTML = '<div style="font-size:52px;line-height:1">👋</div><p style="font-size:24px;margin:10px 0 4px;color:#3a6ab8">오늘도 잘 놀았어요!</p><p style="margin:0 0 16px">기록은 저장돼 있어요. 다음에 또 만나요.</p>' +
+        '<a href="' + base.href + '" style="display:block;font-size:19px;border-radius:14px;padding:12px;background:#3a9aff;color:#fff;text-decoration:none;box-shadow:0 4px 0 #1a6ac8">게임 목록으로</a>' +
+        '<button type="button" class="a-back" style="margin-top:12px;font:inherit;font-size:15px;border:0;background:none;color:#8a7a70;text-decoration:underline">아니에요, 조금만 더 할래요</button>';
+      box.querySelector('.a-back').onclick = resume;
+    };
+    (document.body || document.documentElement).appendChild(box);
+  }
+  function resume() {
+    if (box) { box.remove(); box = null; }
+    paused = false;
+    if (window.Arcade && Arcade.pauseSound) Arcade.pauseSound(false);
+    var q = queue; queue = [];
+    q.forEach(function (cb) { rawRAF(cb); });
+  }
+  window.ArcadeBreak = { show: show, get paused() { return paused; } };
 })();
