@@ -1,5 +1,5 @@
 {
- "_설명": "꼭대기 탑 설정. player 빠르기·점프·중력. sections 구간 종류(이름). count 탑 하나의 구간 수(처음, 늘어나는 수, 최대). time 탑 하나 제한 시간(초). mods 특별 규칙(확률 p). shop 장비. reward 금화. colors 구간 색.",
+ "_설명": "꼭대기 탑 설정. player 빠르기·점프·중력. sections 구간 종류(이름). count 탑 하나의 구간 수(처음, 늘어나는 수, 최대). time 탑 하나 제한 시간(초). mods 특별 규칙(확률 p). shop 장비. reward 금화. colors 구간 색. levels 쉬움·보통·어려움: wide 발판 넓이 배수, gap 발판 사이 배수, start·max 구간 수, spin 빙글 막대 빠르기, vanish 사라지기 전 시간 배수, blink 깜빡 주기(초), jump 점프 배수, coyote 발판 끝 여유(초), bot 친구 빠르기, safe(last=바로 전 발판으로, sec=구간 처음으로, none=그대로 떨어짐), mods 특별 규칙 허용. push 밀어내는 길 힘 배수.",
  "player": {
   "speed": 7.2,
   "jump": 11.5,
@@ -125,6 +125,74 @@
    "name": "펭이",
    "c": "#3a4a6a",
    "ear": "none"
+  }
+ ],
+ "levels": [
+  {
+   "id": "easy",
+   "name": "🐣 쉬움",
+   "desc": "넓은 발판 · 떨어지거나 젤리에 닿으면 바로 전 발판으로",
+   "wide": 1.35,
+   "gap": 0.95,
+   "start": 3,
+   "max": 6,
+   "spin": 0.55,
+   "vanish": 2.2,
+   "blink": 3.2,
+   "jump": 1.08,
+   "coyote": 0.25,
+   "bot": 0.75,
+   "safe": "last",
+   "mods": [
+    "lowg"
+   ],
+   "push": 0.55
+  },
+  {
+   "id": "normal",
+   "name": "🙂 보통",
+   "desc": "조금 넓은 발판 · 떨어지면 그 구간 처음으로",
+   "wide": 1.15,
+   "gap": 1,
+   "start": 4,
+   "max": 7,
+   "spin": 0.8,
+   "vanish": 1.5,
+   "blink": 2.4,
+   "jump": 1.04,
+   "coyote": 0.18,
+   "bot": 0.9,
+   "safe": "sec",
+   "mods": [
+    "lowg",
+    "fast",
+    "fog"
+   ],
+   "push": 0.8
+  },
+  {
+   "id": "hard",
+   "name": "🔥 어려움",
+   "desc": "진짜 탑처럼! 떨어지면 아래층부터 다시",
+   "wide": 1,
+   "gap": 1,
+   "start": 5,
+   "max": 9,
+   "spin": 1,
+   "vanish": 1,
+   "blink": 1.8,
+   "jump": 1,
+   "coyote": 0.12,
+   "bot": 1,
+   "safe": "none",
+   "mods": [
+    "lowg",
+    "fast",
+    "ice",
+    "fog",
+    "ghost"
+   ],
+   "push": 1
   }
  ]
 }

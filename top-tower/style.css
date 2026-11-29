@@ -51,3 +51,5 @@ html,body{margin:0;height:100%;overflow:hidden;background:#9fd8ff;font-family:'J
 #bar b{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.5)}
 .shopRow{display:flex;align-items:center;gap:8px;background:#f2f6fb;border-radius:12px;padding:8px;margin:6px 0;text-align:left}.shopRow .nm{flex:1}.shopRow small{display:block;color:#6a7a90}
 .shopRow button{font:inherit;border:0;border-radius:10px;padding:8px 10px;background:#ff9f1c;color:#fff;min-width:74px}.shopRow button.on{background:#3ccf6e}.shopRow button:disabled{background:#c8d2de}
+
+.lvl{display:flex;gap:6px;margin:6px 0 2px}.lvl button{flex:1;font:inherit;font-size:17px;border:0;border-radius:12px;padding:9px 4px;background:#e8eef6;color:#1d2a3a;box-shadow:0 4px 0 #b8c4d4;cursor:pointer}.lvl button.on{background:#5ac85a;color:#fff;box-shadow:0 4px 0 #3a8a3a}
