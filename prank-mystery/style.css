@@ -60,3 +60,5 @@ html,body{margin:0;height:100%;overflow:hidden;background:#9fd8ff;font-family:'J
 @media (pointer:fine){#acts{bottom:24px}}
 #roleOv .card .big{font-size:64px;margin:0}
 #who{font-size:14px;color:#4a5a70}
+
+#zoom{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(64px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;z-index:6}#zoom button{width:46px;height:46px;border:0;border-radius:12px;background:rgba(30,60,110,.6);color:#fff;font:inherit;font-size:24px;line-height:1}#zoom button:active{transform:scale(.92)}

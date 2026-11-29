@@ -36,11 +36,11 @@ function solidCell(r,c,ghost){if(ghost)return r<=0||c<=0||r>=ROWS-1||c>=COLS-1;c
 const walkC=(r,c,ghost)=>!solidCell(r,c,ghost);
 function roomOf(x,z){const [r,c]=cellOf(x,z);for(const m of D.rooms)if(r>=m.r0&&r<=m.r1&&c>=m.c0&&c<=m.c1)return m;return null}
 const roomName=(x,z)=>{const m=roomOf(x,z);return m?m.name:'복도'};
-const walls=[],doorMesh={},stMesh={},ventPos={};let tableX=0,tableZ=0;
+const cellWall={},walls=[],doorMesh={},stMesh={},ventPos={};let tableX=0,tableZ=0;
 {const tints={A1:'#ffe9c8',B1:'#fff4dc',C1:'#dfeeff',A2:'#fff0b8',B2:'#d8f4d0',C2:'#e8f6ff',A3:'#efe0d0',B3:'#f0e8d8',C3:'#e6e0ff'};
   cube(lam('#c8cfe0'),COLS*C,.2,ROWS*C,0,-.1,0);
   for(const m of D.rooms){const w=(m.c1-m.c0+1)*C,d=(m.r1-m.r0+1)*C;cube(lam(tints[m.id]||'#ffffff'),w,.06,d,cx(m.c0)-C/2+w/2,.02,cz(m.r0)-C/2+d/2);const l=label(m.name,'#ffffff',3.4);l.position.set(cx(m.c0)-C/2+w/2,WH+.8,cz(m.r0)+.2);scene.add(l)}
-  for(let r=0;r<ROWS;r++){let c=0;while(c<COLS){if(G[r][c]==='#'){let e=c;while(e<COLS&&G[r][e]==='#')e++;const w=(e-c)*C,x=cx(c)-C/2+w/2,z=cz(r);const wc=(r+c)%2?'#9aa8c8':'#a8b4d2';const m=cube(lam(wc),w,WH,C,x,WH/2,z);cube(lam('#e8eef8'),w,.12,C+.02,x,WH+.06,z);walls.push({x,z,w,d:C,m,base:lam(wc),fade:fade(wc)});c=e;continue}
+  for(let r=0;r<ROWS;r++){let c=0;while(c<COLS){if(G[r][c]==='#'){let e=c;while(e<COLS&&G[r][e]==='#'&&e-c<2)e++;const w=(e-c)*C,x=cx(c)-C/2+w/2,z=cz(r);const wc=(r+c)%2?'#9aa8c8':'#a8b4d2';const m=cube(lam(wc),w,WH,C,x,WH/2,z);const cap=cube(lam('#e8eef8'),w,.12,C+.02,x,WH+.06,z);const wo={x,z,w,d:C,m,cap,base:lam(wc),fade:fade(wc)};walls.push(wo);for(let k=c;k<e;k++)cellWall[r*100+k]=wo;c=e;continue}
     const k=G[r][c];if(k==='f'){const m=cube(lam(pick(['#c8945a','#8ab0d8','#d88a9a'])),C*.8,1,C*.8,cx(c),.5,cz(r));walls.push({x:cx(c),z:cz(r),w:C,d:C,m,low:1})}
     if(k==='D'){const m=cube(lam('#ff9a5a'),C,WH,C*.9,cx(c),WH/2,cz(r));m.visible=false;doorMesh[dk(r,c)]=m;cube(lam('#ffd0a8'),C,.04,C,cx(c),.04,cz(r))}
     if(k==='E'){tableX+=cx(c)/4;tableZ+=cz(r)/4}c++}}
@@ -339,6 +339,8 @@ function taskUI(){if(!me)return;const ul=$('tList');ul.innerHTML='';setT($('tTit
   for(const t of me.tasks){const s=ST(t.st);const li=document.createElement('li');li.textContent=roomName(cx(s.cell[1]),cz(s.cell[0]))+': '+D.tasks[s.game];if(t.done)li.className='done';if(me.imp)li.className='fake';ul.appendChild(li)}
   const [d,a]=totalTasks();$('tFill').style.width=(d/a*100)+'%';
   for(const id in stMesh){const m=stMesh[id];m.ring.visible=me.tasks.some(t=>t.st===id&&!t.done)}}
+$('zIn').onclick=()=>{snd('click');DIST=clamp(DIST-3,7,26)};$('zOut').onclick=()=>{snd('click');DIST=clamp(DIST+3,7,26)};
+cv.addEventListener('wheel',e=>{e.preventDefault();DIST=clamp(DIST+e.deltaY*.012,7,26)},{passive:false});
 $('tFold').onclick=()=>$('tasks').classList.toggle('fold');
 
 // ---------- 갱신
@@ -368,13 +370,13 @@ function hud(){if(!me)return;const rt=$('roleTag');rt.className=!me.alive?'ghost
   setT($('saboTxt'),sabo?(sabo.type==='lights'?'💡 불 꺼짐! 전기실에서 고쳐요':'🚨 엔진 위기 '+Math.ceil(sabo.t)+'초 · 엔진실+조종실 버튼'):'');const [d,a]=totalTasks();$('tFill').style.width=(d/a*100)+'%'}
 
 // ---------- 카메라·시야
-let camD=14;const CAM=Arcade.cam3d({mode:'xray',objects:()=>walls.map(w=>w.m),player:()=>me&&me.mesh.g});const PITCH=1.08,DIST=14;
+let camD=14;const CAM=Arcade.cam3d({mode:'xray',objects:()=>walls.map(w=>w.m),player:()=>me&&me.mesh.g});const PITCH=1.08;let DIST=14;
 function updateCamera(dt){let p=state==='title'?{x:Math.sin(time*.1)*10,z:Math.cos(time*.1)*8}:me;if(state==='title'){camera.position.set(p.x,34,p.z+18);camera.lookAt(p.x,0,p.z);return}
-  const tgt={x:p.x,y:1,z:p.z};let d=DIST;for(let t=1;t<DIST;t+=.4){const y=tgt.y+Math.sin(PITCH)*t,z=tgt.z+Math.cos(PITCH)*t;if(y<WH+.2){const [r,c]=cellOf(tgt.x,z);if(chAt(r,c)==='#'){d=Math.max(5,t-.3);break}}}
-  camD+=(d-camD)*Math.min(1,dt*(d<camD?14:3));camera.position.set(tgt.x,tgt.y+Math.sin(PITCH)*camD,tgt.z+Math.cos(PITCH)*camD);camera.lookAt(tgt.x,tgt.y,tgt.z);
+  const tgt={x:p.x,y:1,z:p.z};camD+=(DIST-camD)*Math.min(1,dt*6);camera.position.set(tgt.x,tgt.y+Math.sin(PITCH)*camD,tgt.z+Math.cos(PITCH)*camD);camera.lookAt(tgt.x,tgt.y,tgt.z);
   if(me.inVent)CAM.xray(false);else CAM.fix(camera,tgt.x,tgt.y,tgt.z);
   // 나보다 아래(화면 앞쪽) 벽은 투명하게
-  for(const w of walls){if(!w.fade)continue;const m=(w.z>p.z+.5&&w.z<p.z+6&&Math.abs(w.x-p.x)<w.w/2+4)?w.fade:w.base;if(w.m.material!==m)w.m.material=m}
+  const faded=new Set();for(const oy of [1.3,.3])for(const ox of [-.5,0,.5]){const ax=p.x+ox,ay=oy,az=p.z,bx=camera.position.x+ox,by=camera.position.y,bz=camera.position.z,L=Math.hypot(bx-ax,by-ay,bz-az);for(let t=.25;t<L;t+=.25){const y=ay+(by-ay)*t/L;if(y>WH+.2)break;const [r,c]=cellOf(ax+(bx-ax)*t/L,az+(bz-az)*t/L);const w=cellWall[r*100+c];if(w)faded.add(w)}}
+  for(const w of walls){if(!w.fade)continue;const f=faded.has(w),m=f?w.fade:w.base;if(w.m.material!==m){w.m.material=m;w.cap.material=f?fade('#e8eef8'):lam('#e8eef8')}}
   // 시야: 내 주변만 밝게
   const vis=$('vision');if(!me.alive){if(vis.style.background)vis.style.background='';return}const R=visR(me);const a=new THREE.Vector3(p.x,0,p.z).project(camera),b=new THREE.Vector3(p.x+R,0,p.z).project(camera);
   const sx=(a.x+1)/2*W(),sy=(1-a.y)/2*H(),rp=Math.abs(b.x-a.x)/2*W();const key=Math.round(sx)+','+Math.round(sy)+','+Math.round(rp);if(vis._k!==key){vis._k=key;vis.style.background=`radial-gradient(circle ${Math.round(rp)}px at ${Math.round(sx)}px ${Math.round(sy)}px, rgba(8,12,30,0) 70%, rgba(8,12,30,.88) 100%)`}}

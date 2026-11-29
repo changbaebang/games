@@ -22,15 +22,15 @@ function label(text,color,size){const c=document.createElement('canvas');c.width
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(size||2,(size||2)/4,1);return s}
 
 // ---------- 지도
-let MAP,G,ROWS,COLS,OX,OZ,walls=[],candySpots=[];
+let MAP,G,ROWS,COLS,OX,OZ,walls=[],candySpots=[],cellWall={};
 const cx=c=>c*C-OX+C/2,cz=r=>r*C-OZ+C/2;
 const cellOf=(x,z)=>[Math.floor((z+OZ)/C),Math.floor((x+OX)/C)];
 const chAt=(r,c)=>r<0||c<0||r>=ROWS||c>=COLS?'#':G[r][c];
 function solidAt(x,y,z){const [r,c]=cellOf(x,z);const ch=chAt(r,c);if(ch==='#')return y<WH;if(ch==='f')return y<1;return y<0}
 const walk=(r,c)=>{const ch=chAt(r,c);return ch!=='#'&&ch!=='f'};
-function buildMap(i){scene.remove(world);world=new THREE.Group();scene.add(world);MAP=D.maps[i];G=MAP.grid;ROWS=G.length;COLS=G[0].length;OX=COLS*C/2;OZ=ROWS*C/2;walls=[];candySpots=[];
+function buildMap(i){scene.remove(world);world=new THREE.Group();scene.add(world);MAP=D.maps[i];G=MAP.grid;ROWS=G.length;COLS=G[0].length;OX=COLS*C/2;OZ=ROWS*C/2;walls=[];candySpots=[];cellWall={};
   const fl=cube(lam('#f6e4c8'),COLS*C,.2,ROWS*C,0,-.1,0);const tints=['#ffe0e8','#e0f0ff','#e8ffe0','#fff4d0','#f0e0ff'];
-  for(let r=0;r<ROWS;r++){let c=0;while(c<COLS){if(G[r][c]==='#'){let e=c;while(e<COLS&&G[r][e]==='#')e++;const w=(e-c)*C;const wc=r%5===0||r===ROWS-1?'#c89ad8':'#e8b8f0';const m=cube(lam(wc),w,WH,C,cx(c)-C/2+w/2,WH/2,cz(r));walls.push({x:cx(c)-C/2+w/2,y:WH,z:cz(r),w,h:WH,d:C,m,base:lam(wc),fade:fade(wc)});cube(lam('#ffffff'),w,.15,C+.02,cx(c)-C/2+w/2,WH+.05,cz(r));c=e}else{if(G[r][c]==='f'){const k=cube(lam(pick(['#ffb84d','#7ac8ff','#ff8ab0','#8ad86a'])),C*.85,1,C*.85,cx(c),.5,cz(r));walls.push({x:cx(c),y:1,z:cz(r),w:C*.85,h:1,d:C*.85,m:k})}
+  for(let r=0;r<ROWS;r++){let c=0;while(c<COLS){if(G[r][c]==='#'){let e=c;while(e<COLS&&G[r][e]==='#'&&e-c<2)e++;const w=(e-c)*C;const wc=r%5===0||r===ROWS-1?'#c89ad8':'#e8b8f0';const m=cube(lam(wc),w,WH,C,cx(c)-C/2+w/2,WH/2,cz(r));const wo={x:cx(c)-C/2+w/2,y:WH,z:cz(r),w,h:WH,d:C,m,base:lam(wc),fade:fade(wc)};walls.push(wo);for(let k=c;k<e;k++)cellWall[r*100+k]=wo;wo.cap=cube(lam('#ffffff'),w,.15,C+.02,cx(c)-C/2+w/2,WH+.05,cz(r));c=e}else{if(G[r][c]==='f'){const k=cube(lam(pick(['#ffb84d','#7ac8ff','#ff8ab0','#8ad86a'])),C*.85,1,C*.85,cx(c),.5,cz(r));walls.push({x:cx(c),y:1,z:cz(r),w:C*.85,h:1,d:C*.85,m:k})}
       if(G[r][c]==='c')candySpots.push([r,c]);if(G[r][c]!=='#'&&Math.random()<.04)cube(lam(pick(tints)),C*.9,.05,C*.9,cx(c),.03,cz(r));c++}}}
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(walk(r,c)&&Math.random()<.18)candySpots.push([r,c])}
 
@@ -121,16 +121,17 @@ function npc(e,dt){const sp=D.speed*.88;const pr=ents.find(o=>o.role==='pr');
   e.think-=dt;if(e.think<=0||!e.path.length){e.think=rand(3,6);const c=candies.length&&Math.random()<.7?pick(candies):null;if(c)goTo(e,c.x,c.z);else{const [x,z]=randCell();goTo(e,x,z)}}follow(e,dt,sp*.85)}
 
 // ---------- 입력
-const keys={},joy={x:0,y:0};let yaw=0,pitch=.78,dist=10,jumpQ=false;
+const keys={},joy={x:0,y:0};let yaw=0,pitch=.98,dist=12,jumpQ=false;
 addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP'){setPause(!paused);return}keys[e.code]=true;if(e.repeat)return;if(e.code==='Space'){e.preventDefault();jumpQ=true}if(e.code==='KeyQ')act('equip');if(e.code==='KeyE')act(me&&me.role==='pr'?'tag':'shoot');if(e.code==='KeyF')act('throw')});
 addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const cv=renderer.domElement,jb=$('joy'),kn=$('knob');let jid=null,jo={x:0,y:0},drag=null,specI=0;
 function joyMove(e){let x=e.clientX-jo.x,y=e.clientY-jo.y;const l=Math.hypot(x,y),mx=50;if(l>mx){x*=mx/l;y*=mx/l}kn.style.transform=`translate(${x}px,${y}px)`;joy.x=x/mx;joy.y=y/mx}
 function joyEnd(){jid=null;joy.x=joy.y=0;kn.style.transform='';jb.classList.remove('on');jb.style.left=jb.style.top=''}
 cv.addEventListener('pointerdown',e=>{if(paused||state==='title')return;if(me&&!me.alive&&state==='play'){specI++;return}if(e.pointerType==='touch'&&jid===null&&e.clientX<innerWidth*.5){jid=e.pointerId;jo={x:e.clientX,y:e.clientY};jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.classList.add('on');cv.setPointerCapture(e.pointerId);joyMove(e);return}if(drag)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,.2,1.35);drag.x=e.clientX;drag.y=e.clientY});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===jid){joyMove(e);return}if(!drag||drag.id!==e.pointerId)return;const k=e.pointerType==='touch'?.009:.006;yaw-=(e.clientX-drag.x)*k;pitch=clamp(pitch+(e.clientY-drag.y)*k*.7,.5,1.4);drag.x=e.clientX;drag.y=e.clientY});
 const pEnd=e=>{if(e.pointerId===jid){joyEnd();return}if(drag&&drag.id===e.pointerId)drag=null};cv.addEventListener('pointerup',pEnd);cv.addEventListener('pointercancel',pEnd);
-cv.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist+e.deltaY*.01,5,16)},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist+e.deltaY*.01,5,22)},{passive:false});
+$('zIn').onclick=()=>{snd('click');dist=clamp(dist-2.5,5,22)};$('zOut').onclick=()=>{snd('click');dist=clamp(dist+2.5,5,22)};
 const tj=$('tJump');tj.addEventListener('pointerdown',e=>{e.preventDefault();jumpQ=true});
 for(const [id,a] of [['bEquip','equip'],['bTag','tag'],['bThrow','throw'],['bShoot','shoot']]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');act(a)});for(const ev of ['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>b.classList.remove('on'))}
 function act(a){if(state!=='play'||paused||!me||!me.alive)return;
@@ -175,10 +176,11 @@ function camHit(from,to){const dx=to.x-from.x,dy=to.y-from.y,dz=to.z-from.z,L=Ma
 let camD=10;const CAM=Arcade.cam3d({mode:'xray',objects:()=>[world],player:ME.g});
 function updateCamera(dt){let p;if(state==='title'||!me)p={x:0,y:0,z:0};else if(me.alive)p=me;else{const al=ents.filter(e=>e.alive);p=al.length?al[specI%al.length]:me}
   if(state==='title')yaw+=dt*.12;const cp=Math.cos(pitch),want=state==='title'?28:dist;const tgt={x:p.x,y:p.y+1.2,z:p.z};const cam={x:tgt.x-Math.sin(yaw)*cp*want,y:tgt.y+Math.sin(pitch)*want,z:tgt.z-Math.cos(yaw)*cp*want};
-  let d=want;if(state!=='title'){d=Math.max(1.4,Math.min(want,camHit(tgt,cam)-.3))}camD+=(d-camD)*Math.min(1,dt*(d<camD?20:4));
+  const d=want;camD+=(d-camD)*Math.min(1,dt*6);
   camera.position.set(tgt.x-Math.sin(yaw)*cp*camD,tgt.y+Math.sin(pitch)*camD,tgt.z-Math.cos(yaw)*cp*camD);camera.lookAt(tgt.x,tgt.y,tgt.z);if(state!=='title'&&me&&me.alive)CAM.fix(camera,tgt.x,tgt.y,tgt.z);else CAM.xray(false);
-  // 나와 카메라 사이 벽은 살짝 투명하게
-  for(const w of walls){const near=Math.abs(w.x-p.x)<w.w/2+3&&Math.abs(w.z-p.z)<w.d/2+3;const between=near&&((w.z-p.z)*(camera.position.z-p.z)+(w.x-p.x)*(camera.position.x-p.x))>0;if(w.fade){const m=between?w.fade:w.base;if(w.m.material!==m)w.m.material=m}}}
+  // 나와 카메라 사이를 가리는 벽만 투명하게 (카메라는 당기지 않아요)
+  const faded=new Set();if(state!=='title')for(const oy of [1.3,.3]){const ax=p.x,ay=p.y+oy,az=p.z,bx=camera.position.x,by=camera.position.y,bz=camera.position.z,L=Math.hypot(bx-ax,by-ay,bz-az);for(let t=.25;t<L;t+=.25){const y=ay+(by-ay)*t/L;if(y>WH+.2)break;const [r,c]=cellOf(ax+(bx-ax)*t/L,az+(bz-az)*t/L);const w=cellWall[r*100+c];if(w)faded.add(w)}}
+  for(const w of walls){if(!w.fade)continue;const f=faded.has(w),m=f?w.fade:w.base;if(w.m.material!==m){w.m.material=m;if(w.cap)w.cap.material=f?fade('#ffffff'):lam('#ffffff')}}}
 
 // ---------- 상점·흐름
 function openShop(){const box=$('shopList');box.innerHTML='';setT($('shopCoins'),'가진 금화 🪙 '+save.coins);for(const it of D.shop){const r=document.createElement('div');r.className='shopRow';r.innerHTML='<div class="nm"><b></b></div><button></button>';r.querySelector('b').textContent=it.name;const bt=r.querySelector('button');const slot=it.hat?'hat':it.bub?'bub':'fea',val=it.hat?it.id:it.bub||it.fea;
