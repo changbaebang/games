@@ -338,6 +338,16 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>자연재해 살아남기</h2><p>섬 마을에 재난이 찾아와요! 홍수·쓰나미·지진·별똥별·회오리·불·따끔 비·모래바람·눈보라·화산·번개 중 무엇이 올지 몰라요. 경고를 보고 높은 곳, 지붕 아래, 먼 곳으로 피해서 동물 친구들과 끝까지 살아남아요.</p>
       <div class="tags"><span>생존</span><span>재난 11가지</span><span>동물 친구들</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./top-tower/" style="--c:#ff6bc1">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#bfe6ff"/><rect x="110" y="20" width="100" height="180" fill="rgba(255,255,255,.35)" stroke="#ffffff" stroke-width="3"/>
+      <rect x="120" y="170" width="30" height="8" fill="#ff6b6b"/><rect x="160" y="150" width="30" height="8" fill="#ffd23f"/><rect x="125" y="128" width="30" height="8" fill="#5ad86a"/><rect x="165" y="106" width="30" height="8" fill="#4ab0ff"/><rect x="128" y="84" width="30" height="8" fill="#b06aff"/><rect x="160" y="62" width="36" height="8" fill="#ff3a5a"/><rect x="130" y="40" width="30" height="8" fill="#ffcc33"/>
+      <rect x="144" y="14" width="3" height="26" fill="#ffffff"/><path d="M147 14 L164 20 L147 26z" fill="#ff4a6a"/>
+      <g transform="translate(176,100)"><rect x="-5" y="-6" width="10" height="8" fill="#ff6b6b"/><rect x="-4" y="-14" width="8" height="8" fill="#ffd23f"/><rect x="-2" y="-12" width="1.5" height="2" fill="#111"/><rect x="1" y="-12" width="1.5" height="2" fill="#111"/></g>
+    </svg>
+    <div class="info"><h2>꼭대기 탑</h2><p>체크포인트 없는 무지개 탑을 꼭대기까지! 빙글 막대, 사라지는 발판, 빨간 젤리, 사다리, 통통 발판… 구간이 매번 섞여서 새 탑이 나와요. 시간이 끝나면 탑이 바뀌고, 동물 친구들과 누가 먼저 오르는지 겨뤄요.</p>
+      <div class="tags"><span>3D</span><span>점프</span><span>매번 새 탑</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -918,7 +928,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 71개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 72개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -949,6 +959,7 @@ const REC={
   'mono-escape':()=>{const v=B('monoWins');return v?`탈출 ${n(v)}번`:null},
   'tsunami-run':()=>{const v=B('tsunamiInc');return v?`매초 🪙${n(v)}`:null},
   'disaster-survival':()=>{const v=B('disasterWins');return v?`${n(v)}판 살아남음`:null},
+  'top-tower':()=>{const v=B('topTowerWins');return v?`${n(v)}번 꼭대기`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},

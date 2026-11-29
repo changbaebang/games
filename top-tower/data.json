@@ -1,0 +1,130 @@
+{
+ "_설명": "꼭대기 탑 설정. player 빠르기·점프·중력. sections 구간 종류(이름). count 탑 하나의 구간 수(처음, 늘어나는 수, 최대). time 탑 하나 제한 시간(초). mods 특별 규칙(확률 p). shop 장비. reward 금화. colors 구간 색.",
+ "player": {
+  "speed": 7.2,
+  "jump": 11.5,
+  "gravity": 30,
+  "bounce": 20
+ },
+ "sections": {
+  "steps": "알록 계단",
+  "vanish": "사라지는 발판",
+  "killfloor": "빨간 젤리 징검다리",
+  "movers": "움직이는 발판",
+  "spinner": "빙글 막대",
+  "truss": "사다리 오르기",
+  "bounce": "통통 점프대",
+  "beam": "좁은 다리",
+  "conveyor": "밀어내는 길",
+  "blink": "깜빡 발판",
+  "pillars": "들쭉날쭉 기둥",
+  "bars": "빨간 막대 넘기"
+ },
+ "count": {
+  "start": 5,
+  "step": 1,
+  "max": 9
+ },
+ "time": 360,
+ "mods": [
+  {
+   "id": "lowg",
+   "name": "🪶 둥실 중력",
+   "desc": "높이 뛰어요",
+   "p": 0.12
+  },
+  {
+   "id": "fast",
+   "name": "⚡ 빨리빨리",
+   "desc": "모두 빨라요",
+   "p": 0.12
+  },
+  {
+   "id": "ice",
+   "name": "🧊 미끌미끌",
+   "desc": "발이 미끄러워요",
+   "p": 0.08
+  },
+  {
+   "id": "fog",
+   "name": "🌫️ 안개",
+   "desc": "멀리 안 보여요",
+   "p": 0.08
+  },
+  {
+   "id": "ghost",
+   "name": "👻 투명 발판",
+   "desc": "가까이 가야 발판이 보여요",
+   "p": 0.06
+  }
+ ],
+ "shop": [
+  {
+   "id": "spring",
+   "name": "🌸 스프링 신발",
+   "desc": "점프가 20% 높아져요",
+   "price": 120
+  },
+  {
+   "id": "bolt",
+   "name": "⚡ 번개 신발",
+   "desc": "20% 빨라져요",
+   "price": 150
+  },
+  {
+   "id": "float",
+   "name": "🎈 둥실 풍선",
+   "desc": "점프를 누르고 있으면 천천히 떨어져요",
+   "price": 220
+  },
+  {
+   "id": "trail",
+   "name": "🌈 무지개 꼬리",
+   "desc": "지나간 자리에 무지개가 남아요",
+   "price": 80
+  }
+ ],
+ "reward": {
+  "finish": 40,
+  "perSection": 6,
+  "fast": 20
+ },
+ "colors": [
+  "#ff8ab0",
+  "#ffb84d",
+  "#ffd93d",
+  "#6bdc7a",
+  "#4dc9ff",
+  "#7a8cff",
+  "#c77dff",
+  "#ff7ac6",
+  "#5ad8c8"
+ ],
+ "bots": [
+  {
+   "name": "토토",
+   "c": "#f4ecec",
+   "ear": "long"
+  },
+  {
+   "name": "뭉치",
+   "c": "#a8744a",
+   "ear": "round"
+  },
+  {
+   "name": "콩이",
+   "c": "#ffd23f",
+   "ear": "none"
+  },
+  {
+   "name": "냥냥",
+   "c": "#ff9a5a",
+   "ear": "cat"
+  },
+  {
+   "name": "펭이",
+   "c": "#3a4a6a",
+   "ear": "none"
+  }
+ ]
+}
