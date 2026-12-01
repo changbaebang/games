@@ -226,10 +226,22 @@
   // 화면 멈추기: 멈춘 동안 들어온 그리기 요청은 모아 뒀다가 다시 시작할 때 이어서 돌려요
   var rawRAF = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = function (cb) { if (paused) { queue.push(cb); return 0; } return rawRAF(cb); };
-  // 입력 막기
-  ['keydown', 'keyup', 'keypress', 'pointerdown', 'pointerup', 'pointermove', 'touchstart', 'touchmove', 'mousedown', 'mouseup', 'click', 'wheel'].forEach(function (ev) {
+  // 입력 막기: 누르기·움직이기만 막아요. 손을 떼는 신호(pointerup·keyup 등)는 게임에 그대로 보내야
+  // 알림이 뜰 때 누르고 있던 조이스틱·키가 '계속 눌린 채'로 남지 않아요.
+  var held = {};
+  window.addEventListener('pointerdown', function (e) { held[e.pointerId] = e.target; }, true);
+  ['pointerup', 'pointercancel'].forEach(function (ev) { window.addEventListener(ev, function (e) { delete held[e.pointerId]; }, true); });
+  ['keydown', 'keypress', 'pointerdown', 'pointermove', 'touchstart', 'touchmove', 'mousedown', 'click', 'wheel', 'contextmenu'].forEach(function (ev) {
     window.addEventListener(ev, function (e) { if (paused && !(box && box.contains(e.target))) { e.stopImmediatePropagation(); if (ev !== 'pointermove' && ev !== 'touchmove' && e.cancelable) e.preventDefault(); } }, true);
   });
+  // 알림이 뜰 때 눌려 있던 손가락·마우스는 '취소'로 알려 줘요 (조이스틱이 풀려요)
+  function releaseAll() {
+    Object.keys(held).forEach(function (id) {
+      var t = held[id]; delete held[id];
+      try { var ev = new PointerEvent('pointercancel', { pointerId: +id, bubbles: true, cancelable: false }); (t && t.isConnected ? t : window).dispatchEvent(ev); } catch (e) {}
+      try { if (t && t.releasePointerCapture && t.hasPointerCapture && t.hasPointerCapture(+id)) t.releasePointerCapture(+id); } catch (e) {}
+    });
+  }
   function tick() {
     if (document.hidden || paused) return;
     var now = Date.now(), c = load();
@@ -246,6 +258,8 @@
     return ['⏰ ' + min + '분이나 놀았어요!', '🌙 오늘은 여기까지 하는 건 어때요? 내일 또 재미있게 놀아요.'];
   }
   function show(min) {
+    if (box) return;
+    releaseAll();
     paused = true; queue = [];
     try { window.dispatchEvent(new Event('blur')); } catch (e) {}
     if (window.Arcade && Arcade.pauseSound) Arcade.pauseSound(true);
@@ -273,7 +287,11 @@
     (document.body || document.documentElement).appendChild(box);
   }
   function resume() {
+    var active = document.activeElement;
     if (box) { box.remove(); box = null; }
+    if (active && active.blur) active.blur();           // 알림 버튼에 남은 포커스를 풀어요
+    try { window.focus(); } catch (e) {}
+    held = {};
     paused = false;
     if (window.Arcade && Arcade.pauseSound) Arcade.pauseSound(false);
     var q = queue; queue = [];
