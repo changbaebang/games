@@ -1,0 +1,55 @@
+/* VOICE: 딸깍딸깍 신나는 과자 키보드 달리기
+   IDEA: 거대한 사탕·초콜릿 키보드 위를 점점 빨라지며 달려요
+   PICTURE: 3D 키보드 코스, 가운데 위 큰 스피드 숫자
+   COLOUR and TYPE: 하늘 분홍, 키 색은 구간마다, 스피드 노랑, 트로피 금색 / Jua
+   LAYOUT: 가운데 위 스피드, 왼쪽 위 구간, 오른쪽 가게·구간 버튼, 휴대폰은 왼쪽 조이스틱 오른쪽 점프 */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffd6ec;font-family:'Jua',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+#game{position:fixed;inset:0}#game canvas{display:block}
+#fade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}
+.hud{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));display:grid;gap:6px;z-index:5;pointer-events:none}
+.panel{background:rgba(30,60,110,.62);border-radius:12px;padding:6px 12px;font-size:16px}
+.panel.row{display:flex;gap:12px;flex-wrap:wrap}.panel b{font-weight:400;color:#ffe066}
+#pauseBtn{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:46px;height:46px;border:0;border-radius:12px;background:rgba(30,60,110,.55);color:#fff;font:inherit;font-size:16px;z-index:6}
+#toast{position:fixed;top:30%;left:50%;transform:translateX(-50%);font-size:clamp(26px,6vw,44px);color:#fff;-webkit-text-stroke:2px #2a5a9a;paint-order:stroke;pointer-events:none;z-index:6;opacity:0;white-space:nowrap}
+#toast.on{animation:tst 1.4s ease-out}
+@keyframes tst{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+.help{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);font-size:13px;background:rgba(30,60,110,.55);padding:6px 14px;border-radius:10px;pointer-events:none;z-index:5;white-space:nowrap}
+#touch{display:none}
+@media (pointer:coarse){#touch{display:block}.help{display:none}}
+#joy{position:fixed;left:calc(84px + env(safe-area-inset-left));top:calc(100% - 90px - env(safe-area-inset-bottom));width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.6);z-index:6;pointer-events:none;opacity:.6}
+#joy.on{opacity:1}
+#knob{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.85)}
+#tJump{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:104px;height:104px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ffe27a,#ff9f1c);color:#5a2a00;font:inherit;font-size:22px;z-index:6;touch-action:none;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#tJump:active,#tJump.on{transform:translateY(4px) scale(.95);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(40,90,160,.45);z-index:10;padding:14px}
+.overlay[hidden]{display:none}
+.card{background:#fff;color:#1d2a3a;border-radius:20px;padding:22px 24px;max-width:460px;width:100%;max-height:calc(100dvh - 20px);overflow:auto;text-align:center;box-shadow:0 8px 0 #2a6ac0}
+.card h1{font-size:44px;line-height:1.05;margin:0 0 6px;color:#2a7de1;font-weight:400}
+.card h2{font-size:32px;margin:0 0 12px;color:#2a7de1;font-weight:400}
+
+.card p{margin:4px 0 12px;font-size:16px;color:#4a5a70}.card .small{font-size:14px}.card.wide{max-width:520px}
+.card h3{margin:12px 0 6px;font-weight:400;color:#2a4a7a;font-size:20px;text-align:left}.card h3 small{font-size:13px;color:#7a8aa0}
+.btns{display:grid;gap:10px;margin-top:10px}
+.btn{font:inherit;font-size:21px;border:0;border-radius:14px;padding:12px 22px;background:#ff9f1c;color:#fff;box-shadow:0 5px 0 #c46d00;cursor:pointer;min-height:50px;width:100%}
+.btn.soft{background:#e8eef6;box-shadow:0 5px 0 #b8c4d4;color:#1d2a3a}.btn:disabled{opacity:.5}.btn:active{transform:translateY(3px)}
+.back a{color:#6a7a90;font-size:15px}.mob{display:none}@media (pointer:coarse){.mob{display:block}}
+.list{display:grid;gap:6px}
+.row{display:flex;align-items:center;gap:8px;background:#f2f6fb;border-radius:12px;padding:8px 10px;text-align:left;font-size:16px}
+.row span{flex:1}.row small{color:#7a8aa0;font-size:13px}
+.row button{font:inherit;font-size:15px;border:0;border-radius:10px;padding:8px 10px;background:#ff9f1c;color:#fff;min-width:86px;min-height:40px}
+.row button.on{background:#3ccf6e}.row button:disabled{background:#c8d2de}
+#speedBox{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:5;pointer-events:none}
+#speedBox b{font-weight:400;font-size:clamp(34px,8vw,54px);line-height:1;color:#ffe066;-webkit-text-stroke:3px #7a3a8a;paint-order:stroke}
+#speedBox span{font-size:15px;-webkit-text-stroke:1px #7a3a8a;paint-order:stroke}
+#speedBox.pop b{animation:pp .18s}@keyframes pp{50%{transform:scale(1.12)}}
+#plus{position:absolute;right:-46px;top:4px;font-style:normal;font-size:20px;color:#7aff9a;-webkit-text-stroke:1px #2a6a3a;paint-order:stroke}
+#winsBox{position:fixed;top:calc(52px + env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));background:rgba(30,60,110,.62);border-radius:12px;padding:5px 10px;z-index:5;font-size:17px}
+#winsBox b{font-weight:400;color:#ffe066}
+#treadTxt{position:fixed;top:30%;left:50%;transform:translateX(-50%);font-size:20px;color:#fff;-webkit-text-stroke:1px #2a5a9a;paint-order:stroke;pointer-events:none;z-index:5}
+#side{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(96px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;z-index:6}
+#side button{width:62px;min-height:58px;border:0;border-radius:14px;background:rgba(30,60,110,.62);color:#fff;font:inherit;font-size:14px;line-height:1.2;padding:4px}
+#side button[hidden]{display:none}#bReb{background:#ff5aa0!important;font-size:12px!important}
+@media (max-height:520px){#side{flex-direction:row;top:auto;bottom:calc(150px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){#toast.on,#speedBox.pop b{animation-duration:.01s}}
