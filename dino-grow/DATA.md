@@ -8,6 +8,8 @@
 
 공룡 진화 설정. world 세계(size 한 변 길이, food 먹이 수, bots 컴퓨터 공룡 수). forms 진화 단계(at 이 크기가 되면 진화, kind 모양, spd 빠르기 배율, c 몸 색, c2 무늬 색). foods 먹이(v 크기가 늘어나는 양, w 나오는 비중). biomes 지역(mul 먹이 값 배율, 바깥일수록 커요). rules 규칙(bump 몇 배 더 크면 밀어낼 수 있는지, drop 밀려나면 떨어뜨리는 비율, dash 달리기 빠르기·시간·쿨타임). shop 성장 물약.
 
+3D 게임이에요. `view3d` 는 공통 3D 설정이에요. 자세한 뜻은 [3D 공통 설명](../docs/3D.md#datajson-의-view3d)에 있어요.
+
 ## 항목
 
 | 항목 | 종류 | 예시 | 뜻 |
@@ -61,5 +63,18 @@
 | &nbsp;&nbsp;`shop[].size` | 숫자 | `25` | 시작할 때 더해지는 크기 |
 | &nbsp;&nbsp;`shop[].price` | 숫자 | `20` | 값(금화) |
 | `botNames` | 목록 (20개) | `["쿵쿵이", "말랑이", "콩떡이", "뭉치", "초코", "호두", …` | 컴퓨터 친구 이름 |
+| `view3d` | 묶음 (3개 항목) |  | 3D 화면 설정 (docs/3D.md) |
+| &nbsp;&nbsp;`view3d.fov` | 묶음 (2개 항목) |  | 시야각(도). land 가로 화면, port 세로 화면 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.fov.land` | 숫자 | `60` | 가로 화면 시야각(도) |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.fov.port` | 숫자 | `76` | 세로 화면 시야각(도) |
+| &nbsp;&nbsp;`view3d.far` | 숫자 | `700` | 카메라가 그리는 가장 먼 거리 |
+| &nbsp;&nbsp;`view3d.camera` | 묶음 (7개 항목) |  | 카메라 거리·높이각과 확대·축소 범위 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.dist` | 숫자 | `13` | 처음 카메라 거리 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.pitch` | 숫자 | `0.82` | 처음 카메라 높이각(라디안, 클수록 위에서 내려다봐요) |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.distMin` | 숫자 | `7` | 가장 가까이 확대할 때 거리 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.distMax` | 숫자 | `30` | 가장 멀리 축소할 때 거리 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.pitchMin` | 숫자 | `0.3` | 화면을 끌어 내릴 수 있는 가장 낮은 높이각 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.pitchMax` | 숫자 | `1.35` | 가장 높은 높이각 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.zoomTop` | 숫자 | `230` | ＋/－ 버튼 위치(화면 위에서 px) |
 
-항목 49개 · 뜻이 적힌 항목 49개
+항목 62개 · 뜻이 적힌 항목 62개

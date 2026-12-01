@@ -259,5 +259,22 @@
   "몽글이",
   "도토리",
   "꿀떡"
- ]
+ ],
+ "view3d": {
+  "_설명": "3D 화면 설정 (docs/3D.md). fov 시야각(가로·세로 화면), camera 처음 거리·높이각과 확대·축소 범위, occlusion 벽 가림 처리.",
+  "fov": {
+   "land": 60,
+   "port": 76
+  },
+  "far": 700,
+  "camera": {
+   "dist": 13,
+   "pitch": 0.82,
+   "distMin": 7,
+   "distMax": 30,
+   "pitchMin": 0.3,
+   "pitchMax": 1.35,
+   "zoomTop": 230
+  }
+ }
 }

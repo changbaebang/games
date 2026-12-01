@@ -288,5 +288,22 @@
   "speed": 3,
   "push": 14
  },
- "letters": "QWERTYUIOPASDFGHJKLZXCVBNM"
+ "letters": "QWERTYUIOPASDFGHJKLZXCVBNM",
+ "view3d": {
+  "_설명": "3D 화면 설정 (docs/3D.md). fov 시야각(가로·세로 화면), camera 처음 거리·높이각과 확대·축소 범위, occlusion 벽 가림 처리.",
+  "fov": {
+   "land": 64,
+   "port": 80
+  },
+  "far": 600,
+  "camera": {
+   "dist": 9,
+   "pitch": 0.42,
+   "distMin": 5,
+   "distMax": 16,
+   "pitchMin": 0.05,
+   "pitchMax": 1.25,
+   "zoomButtons": false
+  }
+ }
 }
