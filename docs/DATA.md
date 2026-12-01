@@ -62,6 +62,7 @@ DATA.md 는 손으로 고치지 않아요. 뜻은 아래 순서로 찾아요.
 | 동전 가게 | 학습 | [`coin-shop/DATA.md`](../coin-shop/DATA.md) |
 | 데이터 탐정단 | 학습 | [`data-detective/DATA.md`](../data-detective/DATA.md) |
 | 파고파고 고릴라 | 3D | [`dig-kong/DATA.md`](../dig-kong/DATA.md) |
+| 공룡 진화 | 3D | [`dino-grow/DATA.md`](../dino-grow/DATA.md) |
 | 자연재해 살아남기 | 3D | [`disaster-survival/DATA.md`](../disaster-survival/DATA.md) |
 | 나눗셈 사탕 | 학습 | [`division-candy/DATA.md`](../division-candy/DATA.md) |
 | 100개의 문 | 놀이 | [`door-100/DATA.md`](../door-100/DATA.md) |
@@ -82,6 +83,7 @@ DATA.md 는 손으로 고치지 않아요. 뜻은 아래 순서로 찾아요.
 | 폴짝 건너기 | 3D | [`hop-road/DATA.md`](../hop-road/DATA.md) |
 | 잉크 땅따먹기 | 놀이 | [`ink-turf/DATA.md`](../ink-turf/DATA.md) |
 | 아이템 카트 | 3D | [`item-kart/DATA.md`](../item-kart/DATA.md) |
+| 키보드 달리기 탈출 | 3D | [`key-escape/DATA.md`](../key-escape/DATA.md) |
 | 흑백 저택 탈출 | 놀이 | [`mono-escape/DATA.md`](../mono-escape/DATA.md) |
 | 몬스터 친구들 | 놀이 | [`monster-pals/DATA.md`](../monster-pals/DATA.md) |
 | 곱셈 공장 | 학습 | [`multiply-factory/DATA.md`](../multiply-factory/DATA.md) |

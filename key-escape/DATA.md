@@ -49,9 +49,9 @@
 | &nbsp;&nbsp;`rebirth.need` | 숫자 | `3000` | 처음 다시 태어나기에 필요한 스피드 |
 | &nbsp;&nbsp;`rebirth.grow` | 숫자 | `2.5` | 횟수마다 필요한 스피드가 몇 배씩 늘어요 |
 | &nbsp;&nbsp;`rebirth.mult` | 숫자 | `1` | 한 번 할 때마다 늘어나는 배율 |
-| `dust` | 묶음 (2개 항목) |  |  |
+| `dust` | 묶음 (2개 항목) |  | 먼지 뭉치 (구간에 따라 키 위를 좌우로 굴러요) |
 | &nbsp;&nbsp;`dust.speed` | 숫자 | `3` | 처음 빠르기 |
-| &nbsp;&nbsp;`dust.push` | 숫자 | `14` |  |
+| &nbsp;&nbsp;`dust.push` | 숫자 | `14` | 먼지 뭉치에 닿으면 뒤로 밀리는 힘 |
 | `letters` | 글 | `"QWERTYUIOPASDFGHJKLZXCVBNM"` | 글자 목록 |
 
-항목 41개 · 뜻이 적힌 항목 39개
+항목 41개 · 뜻이 적힌 항목 41개

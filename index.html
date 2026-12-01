@@ -383,6 +383,17 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>키보드 달리기 탈출</h2><p>거대한 과자 키보드 위를 딸깍딸깍 달려요! 한 걸음마다 스피드 +1, 빨라질수록 멀리 뛰어 다음 구간 문이 열려요. 러닝머신으로 스피드를 모으고 승리 발판 트로피로 꼬리빛·오라를 사요.</p>
       <div class="tags"><span>3D</span><span>달릴수록 빨라짐</span><span>10구간</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./dino-grow/" style="--c:#5ab84a">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#9ad8ff"/><ellipse cx="160" cy="170" rx="170" ry="50" fill="#8fd46a"/><ellipse cx="270" cy="160" rx="60" ry="20" fill="#e8f4ff"/>
+      <circle cx="60" cy="120" r="20" fill="#3aa84a"/><rect x="56" y="130" width="8" height="24" fill="#8a5a3a"/>
+      <g transform="translate(150,130)"><ellipse cx="0" cy="0" rx="34" ry="24" fill="#ffb84d"/><ellipse cx="30" cy="-8" rx="18" ry="15" fill="#ffb84d"/><ellipse cx="22" cy="-16" rx="14" ry="10" fill="#fff0c8"/><path d="M36 -20 L48 -34 L42 -18 Z M26 -22 L32 -38 L30 -20 Z" fill="#fffaf0"/><circle cx="38" cy="-10" r="3" fill="#222"/><path d="M-32 0 L-58 8 L-30 8 Z" fill="#ffb84d"/><rect x="-20" y="16" width="10" height="14" fill="#ffb84d"/><rect x="10" y="16" width="10" height="14" fill="#ffb84d"/></g>
+      <g transform="translate(240,140)"><ellipse cx="0" cy="0" rx="12" ry="11" fill="#8ad86a"/><circle cx="6" cy="-12" r="8" fill="#8ad86a"/><circle cx="9" cy="-13" r="2" fill="#222"/></g>
+      <circle cx="200" cy="150" r="6" fill="#ff4a6a"/><circle cx="90" cy="160" r="8" fill="#3aa84a"/><path d="M210 100 l4 8 8 2 -6 6 2 8 -8 -4 -8 4 2 -8 -6 -6 8 -2z" fill="#ffd23f"/>
+    </svg>
+    <div class="info"><h2>공룡 진화</h2><p>열매를 먹고 쑥쑥 커서 랩터·트리케라·스테고·티라노·무지개 용까지 진화해요! 나보다 작은 공룡에게 콩 부딪히면 별사탕이 와르르, 큰 공룡에게 밀리면 깜짝 놀라 둥지로 돌아가요. 눈밭·화산 열매는 더 커요.</p>
+      <div class="tags"><span>3D</span><span>먹고 크기</span><span>진화 9단계</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -963,7 +974,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 75개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 76개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -998,6 +1009,7 @@ const REC={
   'prank-mystery':()=>{const v=B('prankWins');return v?`${n(v)}판 이김`:null},
   'sky-crew':()=>{const v=B('skyCrewWins');return v?`${n(v)}판 이김`:null},
   'key-escape':()=>{const v=B('keyEscapes');return v?`${n(v)}번 탈출`:null},
+  'dino-grow':()=>{const v=B('dinoBest');return v?`최고 크기 ${n(v)}`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},
