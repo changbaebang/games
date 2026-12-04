@@ -1,5 +1,5 @@
 {
- "_설명": "공룡 진화 설정. world 세계(size 한 변 길이, food 먹이 수, bots 컴퓨터 공룡 수). forms 진화 단계(at 이 크기가 되면 진화, kind 모양, spd 빠르기 배율, c 몸 색, c2 무늬 색). foods 먹이(v 크기가 늘어나는 양, w 나오는 비중). biomes 지역(mul 먹이 값 배율, 바깥일수록 커요). rules 규칙(bump 몇 배 더 크면 밀어낼 수 있는지, drop 밀려나면 떨어뜨리는 비율, dash 달리기 빠르기·시간·쿨타임). shop 성장 물약.",
+ "_설명": "공룡 진화 설정. world 세계(size 한 변 길이, food 먹이 수, bots 컴퓨터 공룡 수). forms 진화 단계(at 이 크기가 되면 진화, kind 모양, spd 빠르기 배율, c 몸 색, c2 무늬 색). foods 먹이(v 크기가 늘어나는 양, w 나오는 비중). biomes 지역(mul 먹이 값 배율, 바깥일수록 커요). rules 규칙(atk 박치기 힘, hpK 체력 크기, 체력이 0 이 되면 어질어질 둥지로 돌아가요, drop 밀려나면 떨어뜨리는 비율, dash 달리기 빠르기·시간·쿨타임). shop 성장 물약.",
  "_필드": {
   "world.size": "세계 한 변 길이",
   "world.food": "먹이 최대 수",
@@ -20,16 +20,27 @@
   "biomes[].mul": "그곳 먹이 값 배율",
   "biomes[].ground": "땅 색",
   "biomes[].tree": "나무 [줄기, 잎] 색",
-  "rules.bump": "상대보다 몇 배 커야 밀어낼 수 있는지",
-  "rules.drop": "밀려난 공룡이 떨어뜨리는 별사탕 비율",
-  "rules.gainFromBump": "밀어낸 공룡이 바로 얻는 비율",
+  "rules.bump": "상대가 이 배만큼 크거나 같으면 컴퓨터 공룡이 쫓아가요",
+  "rules.gainFromBump": "마지막 박치기를 한 공룡이 바로 얻는 크기 비율",
   "rules.dashMul": "달리기 빠르기 배율",
   "rules.dashTime": "달리기 시간(초)",
   "rules.dashCd": "달리기 다시 쓰기까지(초)",
   "rules.warn": "큰 공룡이 이 거리 안에 오면 빨간 경고",
   "rules.continueCost": "밀려난 뒤 절반 크기로 이어하는 금화",
   "rules.coinPer": "크기 몇마다 금화 1개",
-  "shop[].size": "시작할 때 더해지는 크기"
+  "shop[].size": "시작할 때 더해지는 크기",
+  "rules.atk": "박치기 힘 (크기가 클수록 세져요)",
+  "rules.hpK": "체력 (크기가 클수록 많아요)",
+  "rules.atkCd": "박치기 다시 쓰기까지(초)",
+  "rules.atkRange": "박치기가 닿는 거리 배율",
+  "rules.atkCone": "앞쪽 몇 도(라디안)까지 맞는지",
+  "rules.kb": "맞으면 밀려나는 힘",
+  "rules.regen": "초당 체력 회복 비율",
+  "rules.regenDelay": "맞은 뒤 회복 시작까지(초)",
+  "rules.flee": "상대가 이 배만큼 크면 컴퓨터 공룡이 도망가요",
+  "forms[].atk": "박치기 힘 배율",
+  "forms[].hp": "체력 배율",
+  "rules.drop": "어질어질해진 공룡이 떨어뜨리는 별사탕 비율"
  },
  "world": {
   "size": 260,
@@ -51,7 +62,9 @@
    "spd": 1.0,
    "c": "#8ad86a",
    "c2": "#e8ffb0",
-   "startCost": 0
+   "startCost": 0,
+   "atk": 1,
+   "hp": 1
   },
   {
    "id": "raptor",
@@ -61,7 +74,9 @@
    "spd": 1.15,
    "c": "#5ab0ff",
    "c2": "#d8f0ff",
-   "startCost": 60
+   "startCost": 60,
+   "atk": 1.25,
+   "hp": 0.85
   },
   {
    "id": "tri",
@@ -71,7 +86,9 @@
    "spd": 1.0,
    "c": "#ffb84d",
    "c2": "#fff0c8",
-   "startCost": 200
+   "startCost": 200,
+   "atk": 1,
+   "hp": 1.3
   },
   {
    "id": "stego",
@@ -81,7 +98,9 @@
    "spd": 0.95,
    "c": "#5ad8a0",
    "c2": "#ff8a5a",
-   "startCost": 500
+   "startCost": 500,
+   "atk": 0.9,
+   "hp": 1.5
   },
   {
    "id": "pachy",
@@ -91,7 +110,9 @@
    "spd": 1.05,
    "c": "#c88ae8",
    "c2": "#f8e0ff",
-   "startCost": null
+   "startCost": null,
+   "atk": 1.4,
+   "hp": 1
   },
   {
    "id": "brachio",
@@ -101,7 +122,9 @@
    "spd": 0.9,
    "c": "#6ac8b0",
    "c2": "#e0fff4",
-   "startCost": null
+   "startCost": null,
+   "atk": 0.85,
+   "hp": 1.6
   },
   {
    "id": "ptera",
@@ -111,7 +134,9 @@
    "spd": 1.1,
    "c": "#ff8ab0",
    "c2": "#ffe0ea",
-   "startCost": null
+   "startCost": null,
+   "atk": 1.1,
+   "hp": 0.9
   },
   {
    "id": "rex",
@@ -121,7 +146,9 @@
    "spd": 1.0,
    "c": "#e85a4a",
    "c2": "#ffd8c8",
-   "startCost": null
+   "startCost": null,
+   "atk": 1.5,
+   "hp": 1.15
   },
   {
    "id": "dragon",
@@ -131,7 +158,9 @@
    "spd": 1.1,
    "c": "#8a6aff",
    "c2": "#ffe066",
-   "startCost": null
+   "startCost": null,
+   "atk": 1.4,
+   "hp": 1.3
   }
  ],
  "foods": [
@@ -208,7 +237,7 @@
   }
  ],
  "rules": {
-  "bump": 1.15,
+  "bump": 1.0,
   "drop": 0.6,
   "gainFromBump": 0.25,
   "dashMul": 1.7,
@@ -216,7 +245,16 @@
   "dashCd": 4,
   "warn": 16,
   "continueCost": 50,
-  "coinPer": 8
+  "coinPer": 8,
+  "atk": 10,
+  "hpK": 30,
+  "atkCd": 0.6,
+  "atkRange": 1.25,
+  "atkCone": 1.0,
+  "kb": 9,
+  "regen": 0.07,
+  "regenDelay": 3,
+  "flee": 1.6
  },
  "shop": [
   {
