@@ -166,8 +166,27 @@
     };
   }
 
+  // ---------- 멀리 있는 물체는 그리지 않기 (안개 너머라 어차피 안 보여요. 휴대폰이 덜 버벅여요)
+  // A3D.cull(scene, { range: 200 }) → 매 프레임 .update(x, z). 게임이 스스로 숨긴 물체는 건드리지 않아요. 움직이는 큰 물체는 반지름이 커서 숨겨지지 않아요.
+  function cull(root, o) {
+    o = o || {}; var R = o.range || 200, n = 0, box = null, sph = null;
+    return { update: function (x, z) {
+      if (!window.THREE || (n++ % (o.every || 8))) return;
+      if (!box) { box = new THREE.Box3(); sph = new THREE.Sphere(); }
+      var kids = root.children;
+      for (var i = 0; i < kids.length; i++) {
+        var c = kids[i], u = c.userData;
+        if (c.isLight || c.isCamera || u.noCull) continue;
+        if (u.__cr == null) { try { box.setFromObject(c); box.getBoundingSphere(sph); u.__cr = isFinite(sph.radius) ? sph.radius : 1e9; u.__ox = sph.center.x - c.position.x; u.__oz = sph.center.z - c.position.z; } catch (e) { u.__cr = 1e9; u.__ox = u.__oz = 0; } }
+        var far = Math.hypot(c.position.x + u.__ox - x, c.position.z + u.__oz - z) - u.__cr > R;
+        if (far && c.visible) { c.visible = false; u.__culled = true; }
+        else if (!far && u.__culled) { c.visible = true; u.__culled = false; }
+      }
+    } };
+  }
+
   function occlusion(V, o) { var r = merge(V.occlusion, {}); for (var k in o) r[k] = o[k]; if (r.mode === 'auto') delete r.mode; if (r.xray === false) delete r.player; return r; }
 
-  window.A3D = { MOBILE: MOBILE, DEF: DEF, view: view, merge: merge, setup: setup, lam: lam, fade: fade, cube: cube, label: label, zoom: zoom, cam: make, occlusion: occlusion };
+  window.A3D = { MOBILE: MOBILE, DEF: DEF, view: view, merge: merge, setup: setup, lam: lam, fade: fade, cube: cube, label: label, zoom: zoom, cam: make, occlusion: occlusion, cull: cull };
   if (window.Arcade) window.Arcade.cam3d = make;
 })();

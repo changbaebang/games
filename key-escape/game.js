@@ -33,7 +33,7 @@ function topMat(ch,col,top){const k=ch+col+top;return topC[k]||(topC[k]=new THRE
 
 // ---------- 코스: 진짜 키보드 배열로 만든 키보드 섬
 let world=null,blocks=[],boards=[],dusts=[],gates=[],stInfo=[],trailBits=[],lowest=0;
-const BOX=new THREE.BoxGeometry(1,1,1);
+const BOX=new THREE.BoxGeometry(1,1,1),TOPG=new THREE.PlaneGeometry(1,1);
 function add(o){const b=Object.assign({active:true,t:0,press:0,dx:0,dz:0},o);
   if(!o.noMesh){const mats=o.mats||lam(o.c||'#ffffff');const m=new THREE.Mesh(BOX,mats);m.scale.set(b.w,b.h,b.d);m.position.set(b.x,b.y-b.h/2,b.z);if(!A3D.MOBILE){m.castShadow=true;m.receiveShadow=true}world.add(m);b.mesh=m}
   b.ox=b.x;b.oy=b.y;blocks.push(b);lowest=Math.min(lowest,b.y);return b}
@@ -46,7 +46,9 @@ function makeBoard(rows,x,y,z,S,k,opt){opt=opt||{};const W=Math.max(...rows.map(
   const side=lam(darker(S.key));let ri=0;
   for(const row of rows){let cx=-W/2;const rz=Dp/2-(ri+.5)*U;
     for(const [ch,w] of row){const kw=w*U;const big=w>=2||ch==='SPACE';const bounce=opt.bounce&&ch==='⏎';const col=bounce?'#ffd23f':S.key;const sm=bounce?lam(darker('#ffd23f')):side;
-      const m=new THREE.Mesh(BOX,[sm,sm,topMat(ch,col,bounce?'#7a5a00':S.top),sm,sm,sm]);m.scale.set(kw-.16,.6,U-.16);const lx=cx+kw/2;m.position.set(lx,y-.3,rz);g.add(m);
+      // 키캡 = 몸통 상자(1번 그리기) + 윗면 글자판(1번 그리기). 면마다 재질을 따로 쓰면 6번씩 그려서 무거워요
+      const m=new THREE.Mesh(BOX,sm);m.scale.set(kw-.16,.6,U-.16);const lx=-(cx+kw/2);m.position.set(lx,y-.3,rz);g.add(m);
+      const tp=new THREE.Mesh(TOPG,topMat(ch,col,bounce?'#7a5a00':S.top));tp.rotation.x=-Math.PI/2;tp.rotation.z=Math.PI;tp.position.y=.501;m.add(tp);
       b.keys.push({m,ch,lx,lz:rz,w:kw,d:U,big,bounce,press:0,lit:0,side:sm,hue:0});cx+=kw}
     ri++}
   boards.push(b);return b}
@@ -57,7 +59,7 @@ function build(){if(world)scene.remove(world);world=new THREE.Group();scene.add(
   const NB=D.lobby.boards,LDD=NB*(LD+1.5)+12;const lob=add({type:'safe',x:0,y:0,z:0,w:LW+14,h:2,d:LDD,c:'#ffc8e0',stage:-1});
   for(let i=0;i<NB;i++)makeBoard(D.layout,0,0.01,-LDD/2+8+LD/2+i*(LD+1.5),[S0,D.stages[2],D.stages[1],D.stages[4]][i%4],-1);
   add({type:'tread',x:-(lob.w/2-3),y:.25,z:-LDD/2+4,w:4,h:.25,d:6,c:'#5a3a2a',rate:S0.tread,stage:-1});sign('🍫 러닝머신',-(lob.w/2-3),3,-LDD/2+4,'#ffffff',4);
-  sign('⌨️ 마구 밟기 놀이터',0,5,-LDD/2+5,'#ff5aa0',8);
+  sign('⌨️ 마구 밟기 놀이터',0,9,-LDD/2+20,'#ff5aa0',6);
   stInfo.push({name:'로비 · 마구 밟기',start:lob,z0:-30,z1:lob.d/2,y:0,check:lob});z=lob.d/2;
   D.stages.forEach((S,k)=>{
     const gate=add({type:'gate',x:0,y:y+5,z:z+.35,w:40,h:5,d:.6,c:'#ff7ad0',need:S.need,stage:k});gate.mesh.material=new THREE.MeshLambertMaterial({color:new THREE.Color('#ff7ad0'),transparent:true,opacity:.55});
@@ -88,7 +90,7 @@ const letterMat={};function letterSprite(ch,col){const k=ch+col;if(!letterMat[k]
 const pops=[];let combo=0,comboT=0,hueI=0,keySndT=0;
 function keyAt(b,x,z){const lx=x-b.x,lz=z-b.z;for(const k of b.keys)if(Math.abs(lx-k.lx)<=k.w/2&&Math.abs(lz-k.lz)<=k.d/2)return k;return null}
 function boardUnder(x,y,z){for(const b of boards){if(!b.active)continue;if(Math.abs(x-b.x)<b.w/2&&Math.abs(z-b.z)<b.d/2&&Math.abs(y-b.y)<.08)return b}return null}
-function pressKey(b,k,quiet){k.press=.32;k.lit=1;const mat=RGB[hueI++%RGB.length];k.m.material[0]=k.m.material[1]=k.m.material[4]=k.m.material[5]=mat;
+function pressKey(b,k,quiet){k.press=.32;k.lit=1;k.m.material=RGB[hueI++%RGB.length];
   if(!quiet&&keySndT<=0){snd(k.big?'keyBig':'key',Math.random());keySndT=.035}
   combo++;comboT=1.2;if(state==='play')gain(mult());
   if(Math.random()<.5&&pops.length<24){const sp=letterSprite(k.ch,'#ffffff');sp.position.set(b.x+k.lx,b.y+.8,b.z+k.lz);world.add(sp);pops.push({s:sp,life:.7,v:rand(2.5,4)})}}
@@ -96,10 +98,10 @@ function slamAt(x,y,z){let n=0;for(const b of boards){if(!b.active||Math.abs(b.y
   snd('slam');shake=.35;if(n)gain(mult()*n*PL.slamBonus);toast('쾅! 키 '+n+'개');return n}
 let shake=0;
 function updateKeys(dt){keySndT-=dt;comboT-=dt;if(comboT<=0)combo=0;
-  for(const b of boards){const near=Math.abs(b.z-pl.z)<70;if(b.mx){const px=b.x;b.x=b.ox+Math.sin(time*2*Math.PI/b.per+b.ph)*b.mx;b.dx=b.x-px;b.g.position.x=b.x}
-    if(b.vanish&&b.t>0){b.t-=dt;if(b.t<=0){if(b.active){b.active=false;b.t=3;b.g.visible=false;snd('pop')}else{b.active=true;b.g.visible=true}}else if(b.active)b.g.visible=Math.sin(b.t*30)>-.4}
+  const camZ=state==='title'?0:pl.z;for(const b of boards){const near=b.z-camZ<62&&b.z-camZ>-22;b.g.visible=near&&(b.active||!b.vanish||Math.sin(b.t*30)>-.4);if(b.mx){const px=b.x;b.x=b.ox+Math.sin(time*2*Math.PI/b.per+b.ph)*b.mx;b.dx=b.x-px;b.g.position.x=b.x}
+    if(b.vanish&&b.t>0){b.t-=dt;if(b.t<=0){if(b.active){b.active=false;b.t=3;snd('pop')}else{b.active=true}}}if(b.vanish&&!b.active)b.g.visible=false
     if(!near)continue;for(const k of b.keys){if(k.press>0){k.press=Math.max(0,k.press-dt*1.4);k.m.position.y=b.y-.3-Math.min(.3,k.press)}
-      if(k.lit>0){k.lit-=dt*1.1;if(k.lit<=0){k.m.material[0]=k.m.material[1]=k.m.material[4]=k.m.material[5]=k.side}}}}
+      if(k.lit>0){k.lit-=dt*1.1;if(k.lit<=0){k.m.material=k.side}}}}
   for(const p of pops){p.life-=dt;p.s.position.y+=p.v*dt;p.s.scale.set(1.6*Math.max(.01,p.life/.7),.4*Math.max(.01,p.life/.7),1);if(p.life<=0)world.remove(p.s)}for(let i=pops.length-1;i>=0;i--)if(pops[i].life<=0)pops.splice(i,1)}
 // 진짜 키보드를 치면 가까운 키보드의 같은 글자 키가 눌려요
 const CODE2CH={Enter:'⏎',Backspace:'⌫',ShiftLeft:'⇧',ShiftRight:'⇧',Tab:'⇥',CapsLock:'⇪',Space:'SPACE',ControlLeft:'Ctrl',ControlRight:'Ctrl',AltLeft:'⌥',AltRight:'⌥',MetaLeft:'⌘',MetaRight:'⌘',ArrowLeft:'◀',ArrowRight:'▶',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/'};

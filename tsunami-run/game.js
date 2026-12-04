@@ -199,13 +199,14 @@ function toTitle(){state='title';paused=false;$('titleOv').hidden=false;setT($('
 $('startBtn').onclick=()=>{snd('click');begin()};
 addEventListener('pagehide',store);document.addEventListener('visibilitychange',()=>{if(document.hidden){store();if(state==='play'&&!paused)openMenu()}});
 refreshPads();
+const CULL=A3D.cull(scene,{range:200});// 안개(190) 너머 물체는 그리지 않아요
 let last=performance.now();
 function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;time+=dt;update(dt);
   const p=state==='title'?{x:0,y:0,z:-20}:pl;if(state==='title')yaw+=dt*.12;
   if(state==="play"&&!drag&&jid!==null&&joy.y<-.5&&Math.abs(joy.x)<.6){let d=pl.face-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*dt*1.2}
   const cp=Math.cos(pitch),dd=state==='title'?24:dist;camera.position.set(p.x-Math.sin(yaw)*cp*dd,p.y+1.6+Math.sin(pitch)*dd,p.z-Math.cos(yaw)*cp*dd);camera.lookAt(p.x,p.y+1.4,p.z);if(state!=='title')CAM.fix(camera,p.x,p.y+1.4,p.z);else CAM.reset();
   sun.position.set(p.x+20,p.y+40,p.z+10);sun.target.position.set(p.x,p.y,p.z);sea.position.y=-.6+Math.sin(time)*.1;
-  renderer.render(scene,camera);requestAnimationFrame(frame)}
+  CULL.update(p.x,p.z);renderer.render(scene,camera);requestAnimationFrame(frame)}
 toTitle();requestAnimationFrame(frame);
 window.__ts={begin,pl,S,get crits(){return crits},get waves(){return waves},safes,keys,closePanel,get paused(){return paused},get state(){return state},speed,carryMax,slotMax,totalInc,get pending(){return pending},get nextWave(){return nextWave},setYaw:v=>{yaw=v},joy,BASE_Z,openShop};
 });

@@ -11,7 +11,7 @@ const setT=(el,v)=>{v=String(v);if(el.textContent!==v)el.textContent=v};
 
 // ---------- three.js 기본
 const V3=A3D.view(D,{"fov":{"land":60,"port":78},"far":300,"camera":{"dist":14,"pitch":0.5,"distMin":7,"distMax":26,"pitchMin":0.15,"pitchMax":1.3},"occlusion":{"min":2.2}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
-const {renderer,scene,camera}=A3D.setup(V3,{shadows:'soft'});
+const {renderer,scene,camera}=A3D.setup(V3,{shadows:A3D.MOBILE?false:'soft'});
 const skyCol=new THREE.Color('#87c8f0');scene.background=skyCol;scene.fog=new THREE.Fog(0x87c8f0,55,130);
 scene.add(new THREE.HemisphereLight(0xffffff,0x5a6a4a,.78));
 const sun=new THREE.DirectionalLight(0xffffff,.8);sun.castShadow=true;

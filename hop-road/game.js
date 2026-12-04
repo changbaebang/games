@@ -10,7 +10,7 @@ const save=Object.assign({best:0,coins:0,owned:['chick'],animal:'chick'},(()=>{t
 const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(save))}catch(_){}};
 
 const V3=A3D.view(D,{"fov":{"land":40,"port":52},"far":200,"occlusion":{"mode":"xray","up":0.3}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
-const {renderer,scene,camera}=A3D.setup(V3,{bg:'#8fd16a',shadows:true});
+const {renderer,scene,camera}=A3D.setup(V3,{bg:'#8fd16a',shadows:!A3D.MOBILE});
 scene.add(new THREE.HemisphereLight(0xffffff,0x6a8a5a,.85));
 const sun=new THREE.DirectionalLight(0xffffff,.75);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,far:80});scene.add(sun);scene.add(sun.target);
 

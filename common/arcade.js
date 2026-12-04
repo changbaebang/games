@@ -229,7 +229,20 @@
   var paused = false, queue = [], box = null;
   // 화면 멈추기: 멈춘 동안 들어온 그리기 요청은 모아 뒀다가 다시 시작할 때 이어서 돌려요
   var rawRAF = window.requestAnimationFrame.bind(window);
-  window.requestAnimationFrame = function (cb) { if (paused) { queue.push(cb); return 0; } return rawRAF(cb); };
+  // 한 프레임에서 오류가 나도 게임이 멈추지(먹통) 않게: 그 프레임에서 다음 프레임을 예약하지 못했으면 대신 예약해 줘요
+  var regCount = 0, errShown = 0;
+  function safe(cb) {
+    if (cb.__arcSafe) return cb;
+    var w = function (t) {
+      var before = regCount;
+      try { cb(t); } catch (e) {
+        if (errShown++ < 5) console.error('[arcade] 프레임 오류 (게임은 계속돼요):', e);
+        if (regCount === before) window.requestAnimationFrame(cb);
+      }
+    };
+    w.__arcSafe = true; return w;
+  }
+  window.requestAnimationFrame = function (cb) { regCount++; var w = safe(cb); if (paused) { queue.push(w); return 0; } return rawRAF(w); };
   // 입력 막기: 누르기·움직이기만 막아요. 손을 떼는 신호(pointerup·keyup 등)는 게임에 그대로 보내야
   // 알림이 뜰 때 누르고 있던 조이스틱·키가 '계속 눌린 채'로 남지 않아요.
   var held = {};
