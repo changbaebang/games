@@ -53,3 +53,4 @@ html,body{margin:0;height:100%;overflow:hidden;background:#ffd6ec;font-family:'J
 #side button[hidden]{display:none}#bReb{background:#ff5aa0!important;font-size:12px!important}
 @media (max-height:520px){#side{flex-direction:row;top:auto;bottom:calc(150px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){#toast.on,#speedBox.pop b{animation-duration:.01s}}
+#combo{position:fixed;top:calc(78px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:22px;color:#fff;-webkit-text-stroke:2px #ff5aa0;paint-order:stroke;pointer-events:none;z-index:5}#combo.big{font-size:30px;color:#ffe066}

@@ -100,6 +100,10 @@
     tick: function () { tone({ f: 1500, d: 0.02, v: 0.04, type: 'square' }); },
     whoosh: function () { noise({ d: 0.18, v: 0.12, f: 400, f2: 2400, type: 'bandpass', q: 0.7 }); },
     siren: function () { tone({ f: 640, f2: 980, d: 0.32, v: 0.045, type: 'triangle' }); tone({ f: 980, f2: 640, d: 0.32, v: 0.045, type: 'triangle', delay: 0.34 }); },
+    // 키캡 소리 (k: 0~1 로 조금씩 다른 소리)
+    key: function (k) { k = k == null ? Math.random() : k; noise({ type: 'bandpass', f: 2600 + k * 1800, q: 3, d: 0.035, v: 0.3 }); tone({ f: 230 - k * 70, f2: 110, d: 0.05, v: 0.16, type: 'sine' }); tone({ f: 3400 + k * 600, d: 0.012, v: 0.03, type: 'triangle' }); },
+    keyBig: function () { noise({ type: 'lowpass', f: 1300, d: 0.08, v: 0.34 }); tone({ f: 150, f2: 70, d: 0.12, v: 0.28, type: 'sine' }); noise({ type: 'bandpass', f: 2400, q: 2, d: 0.03, v: 0.2, delay: 0.035 }); },
+    slam: function () { noise({ d: 0.32, v: 0.42, f: 1000, f2: 70 }); tone({ f: 95, f2: 38, d: 0.28, v: 0.3, type: 'sine' }); for (var i = 0; i < 5; i++) noise({ type: 'bandpass', f: 2200 + i * 500, q: 3, d: 0.03, v: 0.16, delay: 0.02 + i * 0.025 }); },
     cluck: function () { tone({ f: 700, f2: 500, d: 0.05, v: 0.06, type: 'square' }); tone({ f: 900, f2: 600, d: 0.05, v: 0.05, type: 'square', delay: 0.06 }); }
   };
 

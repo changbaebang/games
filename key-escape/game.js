@@ -22,65 +22,90 @@ const vOf=s=>Math.min(PL.vmax,PL.speed+PL.speedK*Math.log2(1+Math.max(0,s)/PL.sp
 const air=()=>2*PL.jump/PL.gravity;const jumpDist=s=>vOf(s)*air();
 const rebNeed=()=>D.rebirth.need*Math.pow(D.rebirth.grow,save.reb);
 
-// ---------- 키 모양 (윗면에 글자)
-const texC={};
+// ---------- 키캡 모양 (윗면에 글자, 옆면은 눌리면 무지개빛)
+const texC={},U=PL.unit;
 function keyTex(ch,col,top){const k=ch+col+top;if(texC[k])return texC[k];const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
-  g.fillStyle=col;g.fillRect(0,0,128,128);g.fillStyle='rgba(255,255,255,.28)';g.beginPath();if(g.roundRect)g.roundRect(10,8,108,108,18);else g.rect(10,8,108,108);g.fill();
-  g.fillStyle=top;g.font='64px Jua, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,64,62);const t=new THREE.CanvasTexture(c);return texC[k]=t}
-const darker=c=>{const n=parseInt(c.slice(1),16),f=v=>Math.round(v*.78).toString(16).padStart(2,'0');return '#'+f(n>>16)+f((n>>8)&255)+f(n&255)};
-function keyMats(ch,col,top){const side=lam(darker(col)),tm=new THREE.MeshLambertMaterial({map:keyTex(ch,col,top)});return [side,side,tm,side,side,side]}
+  g.fillStyle=col;g.fillRect(0,0,128,128);g.fillStyle='rgba(255,255,255,.3)';g.beginPath();if(g.roundRect)g.roundRect(8,6,112,112,20);else g.rect(8,6,112,112);g.fill();
+  g.fillStyle=top;g.font=(ch.length>2?34:ch.length>1?48:62)+'px Jua, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,64,60);return texC[k]=new THREE.CanvasTexture(c)}
+const darker=c=>{const n=parseInt(c.slice(1),16),f=v=>Math.round(v*.72).toString(16).padStart(2,'0');return '#'+f(n>>16)+f((n>>8)&255)+f(n&255)};
+const topC={},RGB=['#ff4a6a','#ffb84d','#ffe066','#5ad86a','#4ab0ff','#9a6aff','#ff7ad8'].map(c=>new THREE.MeshLambertMaterial({color:new THREE.Color(c),emissive:new THREE.Color(c),emissiveIntensity:.7}));
+function topMat(ch,col,top){const k=ch+col+top;return topC[k]||(topC[k]=new THREE.MeshLambertMaterial({map:keyTex(ch,col,top)}))}
 
-// ---------- 코스
-let world=null,blocks=[],dusts=[],gates=[],stInfo=[],trailBits=[],lowest=0;
+// ---------- 코스: 진짜 키보드 배열로 만든 키보드 섬
+let world=null,blocks=[],boards=[],dusts=[],gates=[],stInfo=[],trailBits=[],lowest=0;
 const BOX=new THREE.BoxGeometry(1,1,1);
 function add(o){const b=Object.assign({active:true,t:0,press:0,dx:0,dz:0},o);
-  const mats=o.mats||lam(o.c||'#ffffff');const m=new THREE.Mesh(BOX,mats);m.scale.set(b.w,b.h,b.d);m.position.set(b.x,b.y-b.h/2,b.z);if(!A3D.MOBILE){m.castShadow=true;m.receiveShadow=true}world.add(m);b.mesh=m;
+  if(!o.noMesh){const mats=o.mats||lam(o.c||'#ffffff');const m=new THREE.Mesh(BOX,mats);m.scale.set(b.w,b.h,b.d);m.position.set(b.x,b.y-b.h/2,b.z);if(!A3D.MOBILE){m.castShadow=true;m.receiveShadow=true}world.add(m);b.mesh=m}
   b.ox=b.x;b.oy=b.y;blocks.push(b);lowest=Math.min(lowest,b.y);return b}
 function sign(text,x,y,z,color,size){const s=A3D.label(text,color||'#ffffff',size||6,{hi:true});s.position.set(x,y,z);world.add(s);return s}
-function build(){if(world)scene.remove(world);world=new THREE.Group();scene.add(world);blocks=[];dusts=[];gates=[];stInfo=[];lowest=0;
-  // 바닥 구름
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(400,1600),lam('#ffeaf4'));fl.rotation.x=-Math.PI/2;fl.position.set(0,-30,600);world.add(fl);
-  // 로비
-  let z=0,y=0;const lob=add({type:'safe',x:0,y:0,z:0,w:16,h:2,d:16,c:'#ffc8e0',stage:-1});
-  add({type:'tread',x:-4.5,y:.25,z:-2,w:4,h:.25,d:8,c:'#5a3a2a',rate:D.stages[0].tread,stage:-1});sign('🍫 러닝머신',-4.5,3.2,-2,'#ffffff',4);
-  sign('키보드 달리기 탈출',0,6,6,'#ff5aa0',9);
-  stInfo.push({name:'로비',start:lob,z0:-8,z1:8,y:0,check:lob});z=8;
+// 키보드 섬 하나: 덩어리(밟는 땅) + 키캡 하나하나(눌리는 모양)
+function makeBoard(rows,x,y,z,S,k,opt){opt=opt||{};const W=Math.max(...rows.map(r=>r.reduce((a,c)=>a+c[1],0)))*U,Dp=rows.length*U;
+  const g=new THREE.Group();g.position.set(x,0,z);world.add(g);
+  const b=add({type:'board',x,y,z,w:W+.5,h:1.4,d:Dp+.5,noMesh:true,stage:k,keys:[],g});
+  const cs=new THREE.Mesh(BOX,lam(darker(S.key)));cs.scale.set(W+.6,1.2,Dp+.6);cs.position.set(0,y-.85,0);g.add(cs);
+  const side=lam(darker(S.key));let ri=0;
+  for(const row of rows){let cx=-W/2;const rz=Dp/2-(ri+.5)*U;
+    for(const [ch,w] of row){const kw=w*U;const big=w>=2||ch==='SPACE';const bounce=opt.bounce&&ch==='⏎';const col=bounce?'#ffd23f':S.key;const sm=bounce?lam(darker('#ffd23f')):side;
+      const m=new THREE.Mesh(BOX,[sm,sm,topMat(ch,col,bounce?'#7a5a00':S.top),sm,sm,sm]);m.scale.set(kw-.16,.6,U-.16);const lx=cx+kw/2;m.position.set(lx,y-.3,rz);g.add(m);
+      b.keys.push({m,ch,lx,lz:rz,w:kw,d:U,big,bounce,press:0,lit:0,side:sm,hue:0});cx+=kw}
+    ri++}
+  boards.push(b);return b}
+function build(){if(world)scene.remove(world);world=new THREE.Group();scene.add(world);blocks=[];boards=[];dusts=[];gates=[];stInfo=[];lowest=0;
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(500,2400),lam('#ffeaf4'));fl.rotation.x=-Math.PI/2;fl.position.set(0,-30,900);world.add(fl);
+  // 로비: 마구 밟기 놀이터
+  const S0=D.stages[0],LD=D.layout.length*U+.5,LW=15*U+.5;let z=0,y=0;
+  const NB=D.lobby.boards,LDD=NB*(LD+1.5)+12;const lob=add({type:'safe',x:0,y:0,z:0,w:LW+14,h:2,d:LDD,c:'#ffc8e0',stage:-1});
+  for(let i=0;i<NB;i++)makeBoard(D.layout,0,0.01,-LDD/2+8+LD/2+i*(LD+1.5),[S0,D.stages[2],D.stages[1],D.stages[4]][i%4],-1);
+  add({type:'tread',x:-(lob.w/2-3),y:.25,z:-LDD/2+4,w:4,h:.25,d:6,c:'#5a3a2a',rate:S0.tread,stage:-1});sign('🍫 러닝머신',-(lob.w/2-3),3,-LDD/2+4,'#ffffff',4);
+  sign('⌨️ 마구 밟기 놀이터',0,5,-LDD/2+5,'#ff5aa0',8);
+  stInfo.push({name:'로비 · 마구 밟기',start:lob,z0:-30,z1:lob.d/2,y:0,check:lob});z=lob.d/2;
   D.stages.forEach((S,k)=>{
-    // 문: 스피드가 모자라면 막혀 있어요
-    const gate=add({type:'gate',x:0,y:y+5,z:z+.35,w:16,h:5,d:.6,c:'#ff7ad0',need:S.need,stage:k});gate.mesh.material=new THREE.MeshLambertMaterial({color:new THREE.Color('#ff7ad0'),transparent:true,opacity:.55});
+    const gate=add({type:'gate',x:0,y:y+5,z:z+.35,w:40,h:5,d:.6,c:'#ff7ad0',need:S.need,stage:k});gate.mesh.material=new THREE.MeshLambertMaterial({color:new THREE.Color('#ff7ad0'),transparent:true,opacity:.55});
     gate.lab=sign('⚡ '+fmt(S.need),0,y+6,z,'#ffffff',6);gates.push(gate);if(S.need<=0){gate.active=false;gate.mesh.visible=false;gate.lab.visible=false}
-    const start=add({type:'check',x:0,y,z:z+4,w:10,h:1.4,mats:keyMats('ESC',S.key,S.top),d:8,stage:k});sign((k+1)+'. '+S.name,0,y+4.5,z+4,'#ffffff',7);z+=8;
-    const J=jumpDist(S.need),gap=S.gap*J,KD=Math.max(2.4,(PL.jumpCap-S.gap)*J+.8),KW=S.feats.includes('narrow')?Math.max(1.6,KD*.55):Math.max(2.4,KD*.9);
-    let px=0,pz=z-4,pd=8,py=y,prevSpace=false;const letters=D.letters;const bounceFly=2*PL.jump*1.75/PL.gravity*vOf(S.need);
-    for(let i=0;i<S.keys;i++){
-      let kd=KD,kw=KW,type='key',extra={};
-      const dustHere=S.feats.includes('dust')&&i%7===4,spaceHere=S.feats.includes('space')&&i%9===6;
-      if(dustHere){kd=Math.max(KD,6);kw=9}
-      if(spaceHere){type='space';kw=Math.max(KW,6)}
-      const up=prevSpace?0:S.feats.includes('up')&&i%3!==0?(Math.random()<.7?.5:.9):(Math.random()<.5?0:-.3);
-      if(prevSpace)kd*=1.4;
-      const centerDist=prevSpace?bounceFly*.8:pd/2+gap*(spaceHere?.7:1)+kd/2;const lx=dustHere?0:clamp(px+rand(-S.lat,S.lat),-5,5);const dx=lx-px;
-      const dz=Math.sqrt(Math.max(1,centerDist*centerDist-dx*dx*.35));
-      py=Math.max(y-1,py+up);const nx=lx,nz=pz+dz;
-      const ch=letters[(k*7+i)%letters.length];
-      const b=add(Object.assign({type,x:nx,y:py,z:nz,w:kw,h:1,d:kd,stage:k,mats:type==='space'?keyMats('SPACE','#ffd23f','#7a5a00'):keyMats(ch,S.key,S.top)},extra));
-      if(S.feats.includes('vanish')&&i%3===2&&!dustHere&&!spaceHere){b.type='vanish'}
-      if(S.feats.includes('move')&&i%4===1&&!dustHere){b.mx=Math.min(2.6,S.lat);b.per=rand(2.6,3.6);b.ph=rand(0,6)}
-      if(dustHere){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.SphereGeometry(.75,14,10),lam('#9a8aa8'));body.position.y=.75;g.add(body);
-        for(const ex of [-.25,.25]){const e=new THREE.Mesh(new THREE.SphereGeometry(.14,8,6),lam('#ffffff'));e.position.set(ex,.95,.62);g.add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(.07,6,4),lam('#222222'));p.position.set(ex,.95,.74);g.add(p)}
-        world.add(g);dusts.push({b,g,ph:rand(0,6),sp:D.dust.speed*(1+k*.06)})}
-      px=nx;pz=nz;pd=kd;prevSpace=spaceHere}
-    y=py;z=pz+pd/2+gap*.8;
-    // 안전지대
-    const safe=add({type:'safe',x:0,y,z:z+7,w:16,h:2,d:14,c:S.ground,stage:k});
-    add({type:'tread',x:-4.5,y:y+.25,z:z+7,w:4,h:.25,d:8,c:'#5a3a2a',rate:S.tread,stage:k});sign('🏃 러닝머신 +'+S.tread,-4.5,y+3,z+7,'#ffffff',4);
-    const win=add({type:'win',x:4.5,y:y+.2,z:z+7,w:3.4,h:.2,d:3.4,c:'#ffd23f',stage:k,wins:S.wins});sign('🏆 +'+S.wins,4.5,y+2.6,z+7,'#ffe066',4);
-    stInfo.push({name:(k+1)+'. '+S.name,start,z0:start.z-4,z1:z+14,y:start.y,check:start,safe,S,k});z+=14}
-  );
-  // 마지막: 탈출 문
-  const fin=add({type:'escape',x:0,y,z:z+6,w:12,h:2,d:10,c:'#ffffff',stage:D.stages.length});sign('🎉 탈출!',0,y+6,z+6,'#ff5aa0',10);
-  const arch=new THREE.Mesh(new THREE.TorusGeometry(6,.5,10,30,Math.PI),lam('#ff7ad0'));arch.position.set(0,y,z+10);world.add(arch);
-}
+    const start=add({type:'check',x:0,y,z:z+4,w:16,h:1.4,d:8,mats:[lam(darker(S.key)),lam(darker(S.key)),topMat('ESC',S.key,S.top),lam(darker(S.key)),lam(darker(S.key)),lam(darker(S.key))],stage:k});
+    sign((k+1)+'. '+S.name,0,y+4.5,z+4,'#ffffff',7);z+=8;
+    const J=jumpDist(S.need),gap=Math.max(1.2,S.gap*J);let px=0;
+    for(let i=0;i<S.boards;i++){const small=S.feats.includes('small')&&i%2===1||S.feats.includes('vanish')&&i%3===2;const rows=small?D.numpad:D.layout;
+      const Wb=Math.max(...rows.map(r=>r.reduce((a,c)=>a+c[1],0)))*U,Db=rows.length*U;
+      y+=S.feats.length&&i%2?rand(-.3,.6):rand(0,.4);const bx=clamp(px+rand(-6,6),-10,10)*(small?.6:1);const bz=z+gap+Db/2+.25;
+      const b=makeBoard(rows,bx,y,bz,S,k,{bounce:S.feats.includes('bounce')});
+      if(small&&S.feats.includes('vanish')){b.vanish=true}
+      if(S.feats.includes('move')&&i%2===0&&!small){b.mx=Math.min(6,4+k*.2);b.per=rand(3.2,4.4);b.ph=rand(0,6)}
+      if(S.feats.includes('dust')&&!small){for(let q=0;q<2;q++){const gg=new THREE.Group();const body=new THREE.Mesh(new THREE.SphereGeometry(.75,14,10),lam('#9a8aa8'));body.position.y=.75;gg.add(body);
+        for(const ex of [-.25,.25]){const e=new THREE.Mesh(new THREE.SphereGeometry(.14,8,6),lam('#ffffff'));e.position.set(ex,.95,.62);gg.add(e);const pp=new THREE.Mesh(new THREE.SphereGeometry(.07,6,4),lam('#222222'));pp.position.set(ex,.95,.74);gg.add(pp)}
+        world.add(gg);dusts.push({b,g:gg,ph:rand(0,6),sp:D.dust.speed*(1+k*.06),row:(q?-1:1)*Db*.22})}}
+      px=bx;z=bz+Db/2+.25}
+    z+=gap*.8;
+    const safe=add({type:'safe',x:0,y,z:z+7,w:20,h:2,d:14,c:S.ground,stage:k});
+    add({type:'tread',x:-6,y:y+.25,z:z+7,w:4,h:.25,d:8,c:'#5a3a2a',rate:S.tread,stage:k});sign('🏃 러닝머신 +'+S.tread,-6,y+3,z+7,'#ffffff',4);
+    add({type:'win',x:6,y:y+.2,z:z+7,w:3.4,h:.2,d:3.4,c:'#ffd23f',stage:k,wins:S.wins});sign('🏆 +'+S.wins,6,y+2.6,z+7,'#ffe066',4);
+    stInfo.push({name:(k+1)+'. '+S.name,start,z0:start.z-4,z1:z+14,y:start.y,check:start,safe,S,k});z+=14});
+  add({type:'escape',x:0,y,z:z+6,w:14,h:2,d:10,c:'#ffffff',stage:D.stages.length});sign('🎉 탈출!',0,y+6,z+6,'#ff5aa0',10);
+  const arch=new THREE.Mesh(new THREE.TorusGeometry(7,.5,10,30,Math.PI),lam('#ff7ad0'));arch.position.set(0,y,z+10);world.add(arch)}
+
+// ---------- 키 누르기
+const letterMat={};function letterSprite(ch,col){const k=ch+col;if(!letterMat[k]){const s=A3D.label(ch,col,1.6);letterMat[k]=s.material}const sp=new THREE.Sprite(letterMat[k]);sp.scale.set(1.6,.4,1);return sp}
+const pops=[];let combo=0,comboT=0,hueI=0,keySndT=0;
+function keyAt(b,x,z){const lx=x-b.x,lz=z-b.z;for(const k of b.keys)if(Math.abs(lx-k.lx)<=k.w/2&&Math.abs(lz-k.lz)<=k.d/2)return k;return null}
+function boardUnder(x,y,z){for(const b of boards){if(!b.active)continue;if(Math.abs(x-b.x)<b.w/2&&Math.abs(z-b.z)<b.d/2&&Math.abs(y-b.y)<.08)return b}return null}
+function pressKey(b,k,quiet){k.press=.32;k.lit=1;const mat=RGB[hueI++%RGB.length];k.m.material[0]=k.m.material[1]=k.m.material[4]=k.m.material[5]=mat;
+  if(!quiet&&keySndT<=0){snd(k.big?'keyBig':'key',Math.random());keySndT=.035}
+  combo++;comboT=1.2;if(state==='play')gain(mult());
+  if(Math.random()<.5&&pops.length<24){const sp=letterSprite(k.ch,'#ffffff');sp.position.set(b.x+k.lx,b.y+.8,b.z+k.lz);world.add(sp);pops.push({s:sp,life:.7,v:rand(2.5,4)})}}
+function slamAt(x,y,z){let n=0;for(const b of boards){if(!b.active||Math.abs(b.y-y)>1)continue;for(const k of b.keys){const d=Math.hypot(b.x+k.lx-x,b.z+k.lz-z);if(d<PL.slam){pressKey(b,k,true);n++}}}
+  snd('slam');shake=.35;if(n)gain(mult()*n*PL.slamBonus);toast('쾅! 키 '+n+'개');return n}
+let shake=0;
+function updateKeys(dt){keySndT-=dt;comboT-=dt;if(comboT<=0)combo=0;
+  for(const b of boards){const near=Math.abs(b.z-pl.z)<70;if(b.mx){const px=b.x;b.x=b.ox+Math.sin(time*2*Math.PI/b.per+b.ph)*b.mx;b.dx=b.x-px;b.g.position.x=b.x}
+    if(b.vanish&&b.t>0){b.t-=dt;if(b.t<=0){if(b.active){b.active=false;b.t=3;b.g.visible=false;snd('pop')}else{b.active=true;b.g.visible=true}}else if(b.active)b.g.visible=Math.sin(b.t*30)>-.4}
+    if(!near)continue;for(const k of b.keys){if(k.press>0){k.press=Math.max(0,k.press-dt*1.4);k.m.position.y=b.y-.3-Math.min(.3,k.press)}
+      if(k.lit>0){k.lit-=dt*1.1;if(k.lit<=0){k.m.material[0]=k.m.material[1]=k.m.material[4]=k.m.material[5]=k.side}}}}
+  for(const p of pops){p.life-=dt;p.s.position.y+=p.v*dt;p.s.scale.set(1.6*Math.max(.01,p.life/.7),.4*Math.max(.01,p.life/.7),1);if(p.life<=0)world.remove(p.s)}for(let i=pops.length-1;i>=0;i--)if(pops[i].life<=0)pops.splice(i,1)}
+// 진짜 키보드를 치면 가까운 키보드의 같은 글자 키가 눌려요
+const CODE2CH={Enter:'⏎',Backspace:'⌫',ShiftLeft:'⇧',ShiftRight:'⇧',Tab:'⇥',CapsLock:'⇪',Space:'SPACE',ControlLeft:'Ctrl',ControlRight:'Ctrl',AltLeft:'⌥',AltRight:'⌥',MetaLeft:'⌘',MetaRight:'⌘',ArrowLeft:'◀',ArrowRight:'▶',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/'};
+function typeKey(e){if(state!=='play'||paused)return;let ch=CODE2CH[e.code];if(!ch&&/^Key[A-Z]$/.test(e.code))ch=e.code.slice(3);if(!ch&&/^Digit\d$/.test(e.code))ch=e.code.slice(5);if(!ch&&/^Numpad\d$/.test(e.code))ch=e.code.slice(6);if(!ch)return;
+  let best=null,bd=1e9;for(const b of boards){if(!b.active)continue;const d=Math.hypot(b.x-pl.x,b.z-pl.z);if(d<bd){bd=d;best=b}}if(!best||bd>60)return;
+  const ks=best.keys.filter(k=>k.ch===ch);if(!ks.length)return;const k=ks.reduce((a,c)=>Math.hypot(best.x+c.lx-pl.x,best.z+c.lz-pl.z)<Math.hypot(best.x+a.lx-pl.x,best.z+a.lz-pl.z)?c:a);pressKey(best,k)}
 
 // ---------- 캐릭터
 function limb(w,h,d,c,x,y,par){const p=new THREE.Group();p.position.set(x,y,0);A3D.cube(lam(c),w,h,d,0,-h/2,0,p);par.add(p);return p}
@@ -91,15 +116,16 @@ function makeChar(){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.sca
   const aura=new THREE.Mesh(new THREE.TorusGeometry(1.1,.08,8,30),new THREE.MeshBasicMaterial({color:0xffe066,transparent:true,opacity:.8}));aura.rotation.x=Math.PI/2;aura.position.y=.2;aura.visible=false;g.add(aura);
   scene.add(g);return {g,b,legL,legR,armL,armR,aura}}
 const P=makeChar();
-const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>world?[world]:[],ignore:()=>dusts.map(d=>d.g),player:P.g}));
+const CAM=A3D.cam(A3D.occlusion(V3,{objects:()=>blocks.filter(b=>b.mesh&&b.mesh.visible&&Math.abs(b.z-pl.z)<40).map(b=>b.mesh),player:P.g}));
 const pl={x:0,y:0,z:0,vx:0,vy:0,vz:0,face:0,ground:null,coyote:0,buf:0,phase:0,R:.38,HT:1.15,stepAcc:0,cap:99,lastKey:null,airborne:false};
 let state='title',paused=false,yaw=0,pitch=V3.camera.pitch,dist=V3.camera.dist,time=0,check=null,curSt=0,dragT=0,plusAcc=0,plusT=0,treadOn=0;
 
 // ---------- 입력
 const keys={},joy={x:0,y:0};
 addEventListener('keydown',e=>{if(e.code==='KeyP'||e.code==='Escape'){if(!$('shopOv').hidden||!$('tpOv').hidden){closePanels();return}setPause(!paused);return}keys[e.code]=true;
-  if(e.code==='Space'){e.preventDefault();if(!e.repeat)pl.buf=.15}if(state!=='play'||e.repeat)return;if(e.code==='KeyR')respawn(true);if(e.code==='KeyB')openShop();if(e.code==='KeyT')openTp()});
-addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joyEnd()});
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat)pl.buf=.15}if(state!=='play'||e.repeat)return;typeKey(e);if(e.code==='KeyR')respawn(true);if(e.code==='KeyB')openShop();if(e.code==='KeyT')openTp()});
+addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joyEnd()});
 const cv=renderer.domElement,jb=$('joy'),kn=$('knob');let jid=null,jO={x:0,y:0},drag=null;
 function joyMove(e){let x=e.clientX-jO.x,y=e.clientY-jO.y;const l=Math.hypot(x,y),mx=50;if(l>mx){x*=mx/l;y*=mx/l}kn.style.transform=`translate(${x}px,${y}px)`;joy.x=x/mx;joy.y=y/mx}
 function joyEnd(){jid=null;joy.x=joy.y=0;kn.style.transform='';jb.classList.remove('on');jb.style.left=jb.style.top=''}
@@ -115,13 +141,10 @@ const tj=$('tJump');tj.addEventListener('pointerdown',e=>{e.preventDefault();pl.
 // ---------- 물리
 const overlapXZ=(b,x,z,r)=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r;
 function blockAt(x,y,z,r){for(const b of blocks){if(!b.active)continue;if(overlapXZ(b,x,z,r)&&y<b.y-.02&&y+pl.HT>b.y-b.h)return b}return null}
-function updateBlocks(dt){for(const b of blocks){const px=b.x;
-    if(b.mx){b.x=b.ox+Math.sin(time*2*Math.PI/b.per+b.ph)*b.mx}b.dx=b.x-px;
-    if(b.press>0)b.press=Math.max(0,b.press-dt*1.6);
-    if(b.type==='vanish'&&b.t>0){b.t-=dt;if(b.t<=0){if(b.active){b.active=false;b.t=2.8;b.mesh.visible=false;snd('pop')}else{b.active=true;b.mesh.visible=true}}else if(b.active)b.mesh.visible=Math.sin(b.t*30)>-.3}
-    if(b.dx||b.press||b.type==='vanish')b.mesh.position.set(b.x,b.y-b.h/2-Math.min(.16,b.press),b.z)}
+function updateBlocks(dt){updateKeys(dt);for(const b of blocks){if(!b.mesh)continue;
+    if(b.press>0){b.press=Math.max(0,b.press-dt*1.6);b.mesh.position.set(b.x,b.y-b.h/2-Math.min(.16,b.press),b.z)}}
   for(const g of gates){const open=save.speed>=g.need;if(open===g.active){g.active=!open;g.mesh.visible=!open;g.lab.visible=!open;if(open&&state==='play'&&Math.abs(pl.z-g.z)<60){toast('🚪 문이 열렸어요!');snd('level')}}}
-  for(const d of dusts){const b=d.b,x=b.x+Math.sin(time*d.sp*.5+d.ph)*(b.w/2-1);d.x=x;d.z=b.z;d.g.position.set(x,b.y,b.z);d.g.rotation.y=Math.cos(time*d.sp*.5+d.ph)>0?Math.PI/2:-Math.PI/2;d.g.children[0].scale.y=1+Math.sin(time*10)*.06}}
+  for(const d of dusts){const b=d.b,x=b.x+Math.sin(time*d.sp*.5+d.ph)*(b.w/2-1.5);d.x=x;d.z=b.z+d.row;d.g.visible=b.active;d.g.position.set(x,b.y,d.z);d.g.rotation.y=Math.cos(time*d.sp*.5+d.ph)>0?Math.PI/2:-Math.PI/2;d.g.children[0].scale.y=1+Math.sin(time*10)*.06}}
 function stageAt(z){let k=0;for(let i=0;i<stInfo.length;i++)if(z>=stInfo[i].z0-2)k=i;return k}
 function gain(n){save.speed+=n;plusAcc+=n;plusT=.6}
 function respawn(manual){const c=check||stInfo[0].check;pl.x=c.x;pl.y=c.y;pl.z=c.z-(c.d/2-1.2);pl.vx=pl.vy=pl.vz=0;pl.ground=null;yaw=0;
@@ -138,6 +161,7 @@ function updatePlayer(dt){
   if(ml>.1)pl.face=Math.atan2(mx,mz);
   if(pl.ground&&pl.ground.dx)pl.x+=pl.ground.dx;
   pl.coyote=pl.ground?.14:pl.coyote-dt;pl.buf-=dt;
+  if(pl.buf>0&&!pl.ground&&pl.coyote<=0&&!pl.slam&&pl.vy<9){pl.buf=0;pl.slam=true;pl.vy=-26;snd('whoosh')}
   if(pl.buf>0&&pl.coyote>0){pl.vy=PL.jump;pl.coyote=0;pl.buf=0;pl.ground=null;snd('jump');
     const st=stInfo[stageAt(pl.z)];const need=st&&st.S?Math.max(st.S.need,0):0;pl.cap=Math.max(PL.speed,vOf(need)*PL.jumpCap,Math.min(V,vOf(need)*PL.jumpCap))}
   pl.vy-=PL.gravity*dt;const r=pl.R;
@@ -148,15 +172,15 @@ function updatePlayer(dt){
     if(pl.vy<=0&&py>=q.y-.3&&pl.y<=q.y){pl.y=q.y;pl.vy=0;pl.ground=q}
     else if(pl.vy>0&&py+pl.HT<=q.y-q.h+.05&&pl.y+pl.HT>q.y-q.h){pl.y=q.y-q.h-pl.HT;pl.vy=0}}
   const g=pl.ground;
-  if(g){pl.lastG=g;if(g!==was){g.press=.3;if(g.type==='key'||g.type==='vanish'||g.type==='check'||g.type==='space')snd('click');if(!was)pl.cap=99}
-    if(g.type==='space'){pl.vy=PL.jump*1.75;pl.ground=null;const st2=stInfo[stageAt(pl.z)];pl.cap=Math.max(PL.speed,vOf(st2&&st2.S?st2.S.need:0));snd('bounce',2)}
-    else if(g.type==='vanish'&&g.t<=0&&g.active)g.t=.9;
-    else if(g.type==='check'&&check!==g){check=g;const k=g.stage+1;if(k>save.reached){save.reached=k;store()}toast('🚩 '+stInfo[k].name)}
+  if(g){pl.lastG=g;if(g!==was){g.press=.3;if(g.type==='check')snd('keyBig');if(!was)pl.cap=99;if(pl.slam){pl.slam=false;slamAt(pl.x,pl.y,pl.z)}}
+    if(g.type==='board'&&g.vanish&&g.t<=0&&g.active)g.t=1.1;
+    if(g.type==='check'&&check!==g){check=g;const k=g.stage+1;if(k>save.reached){save.reached=k;store()}toast('🚩 '+stInfo[k].name)}
     else if(g.type==='safe'&&check!==g&&g.stage>=0){check=g}
     else if(g.type==='win'&&!pl.winLock){pl.winLock=true;save.wins+=g.wins;store();snd('win');toast('🏆 +'+g.wins+' · 로비로!');later(.9,()=>{pl.winLock=false;goLobby()})}
     else if(g.type==='escape'&&state==='play')escaped();
-    // 걸음마다 스피드
-    const sp=Math.hypot(pl.vx,pl.vz);if(!onT&&sp>.6){pl.stepAcc+=sp*dt;while(pl.stepAcc>=PL.stepLen){pl.stepAcc-=PL.stepLen;gain(mult())}}}
+  }
+  // 키캡 밟기: 새 키에 올라설 때마다 딸깍! 스피드 +1
+  const bu=boardUnder(pl.x,pl.y,pl.z);if(bu){const k=keyAt(bu,pl.x,pl.z);if(k&&k!==pl.lastKey){pressKey(bu,k);if(k.bounce&&pl.ground){pl.vy=PL.jump*1.7;pl.ground=null;const st2=stInfo[stageAt(pl.z)];pl.cap=Math.max(PL.speed,vOf(st2&&st2.S?st2.S.need:0));snd('bounce',2)}}pl.lastKey=k}else pl.lastKey=null;
   // 러닝머신
   if(onT){const rate=pl.ground.rate*mult();gain(rate*dt);treadOn=.2;pl.phase+=dt*14}
   // 먼지 뭉치에 닿으면 뒤로 통!
@@ -214,13 +238,13 @@ let last=performance.now(),saveT=0;
 function hud(dt){setT($('speed'),fmt(save.speed));setT($('wins'),fmt(save.wins));setT($('multTxt'),'x'+(+mult().toFixed(2))+' 배율 · 빠르기 '+vOf(save.speed).toFixed(1));setT($('stName'),stInfo[curSt]?stInfo[curSt].name:'');
   plusT-=dt;if(plusT<=0&&plusAcc){plusAcc=0}setT($('plus'),plusAcc>0?'+'+fmt(plusAcc):'');if(plusT<=0)plusAcc=0;
   treadOn-=dt;setT($('treadTxt'),treadOn>0&&pl.ground&&pl.ground.type==='tread'?'🏃 러닝머신 +'+fmt(pl.ground.rate*mult())+'/초':'');
-  $('bReb').hidden=save.speed<rebNeed();gateT-=dt}
+  $('bReb').hidden=save.speed<rebNeed();gateT-=dt;const cb=$('combo');setT(cb,combo>=5?'딸깍 x'+combo:'');cb.className=combo>=30?'big':''}
 function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;
   for(let i=timers.length-1;i>=0;i--){timers[i].t-=dt;if(timers[i].t<=0){const fn=timers[i].fn;timers.splice(i,1);fn()}}
   if(!paused){time+=dt;updateBlocks(dt);if(state==='play'){updatePlayer(dt);hud(dt);saveT-=dt;if(saveT<=0){saveT=5;store()}}else if(state==='title')yaw+=dt*.12}
   const p=state==='title'?{x:0,y:0,z:6}:pl,cp=Math.cos(pitch),dd=state==='title'?22:dist;
   dragT-=dt;if(state==='play'&&!drag&&dragT<=0){let d=0-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*Math.min(1,dt*1.5)}
-  camera.position.set(p.x-Math.sin(yaw)*cp*dd,p.y+1.4+Math.sin(pitch)*dd,p.z-Math.cos(yaw)*cp*dd);camera.lookAt(p.x,p.y+1.1,p.z);if(state==='play')CAM.fix(camera,p.x,p.y+1.1,p.z);else CAM.reset();
+  camera.position.set(p.x-Math.sin(yaw)*cp*dd,p.y+1.4+Math.sin(pitch)*dd,p.z-Math.cos(yaw)*cp*dd);camera.lookAt(p.x,p.y+1.1,p.z);if(shake>0){shake-=dt;camera.position.x+=rand(-1,1)*shake;camera.position.y+=rand(-1,1)*shake}if(state==='play')CAM.fix(camera,p.x,p.y+1.1,p.z);else CAM.reset();
   sun.position.set(p.x+20,p.y+40,p.z+10);sun.target.position.set(p.x,p.y,p.z);
   renderer.render(scene,camera);requestAnimationFrame(frame)}
 build();toTitle();requestAnimationFrame(frame);
