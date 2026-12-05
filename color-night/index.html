@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>알록달록 밤친구들</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<script src="../common/arcade3d.js"></script>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="game"></div>
+<div id="vision"></div>
+<div id="alarm"></div>
+<div id="hud" class="panel">
+  <div id="nightName"></div>
+  <div id="goal"></div>
+  <div id="bar"><i id="barFill"></i></div>
+  <div class="row2"><span id="hearts"></span><span id="bag"></span></div>
+</div>
+<div id="topMid"><div id="roomName"></div><div id="modeTag"></div></div>
+<button id="pauseBtn" aria-label="일시정지">II</button>
+<div id="toast"></div>
+<div class="help">WASD 이동 · Shift 달리기 · C 살금 · Space 상자 숨기 · 휠·＋－ 확대</div>
+<div id="touch"><div id="joy"><div id="knob"></div></div></div>
+<div id="acts">
+  <button id="bBox">📦<br><span id="boxTxt">숨기</span></button>
+  <button id="bRun">🏃<br>달리기</button>
+  <button id="bSneak">🤫<br>살금</button>
+</div>
+<div id="struggle" hidden><b>버둥버둥!</b><div id="strBar"><i id="strFill"></i></div><span id="strTip"></span></div>
+
+<div class="overlay dark" id="titleOv"><div class="card">
+  <h1>알록달록 밤친구들</h1>
+  <p>밤이 되면 장난감 친구들이 깨어나요! 들키지 않게 <b>살금살금</b> 물건을 모으고, 위험하면 <b>📦 상자</b>에 쏙 숨어요.</p>
+  <div id="chapters"></div>
+  <div class="btns"><button class="btn soft" id="dexBtn">📖 밤친구 도감</button></div>
+  <p class="small"><a href="../" style="color:#8a9ab8">← 게임 목록으로</a></p>
+</div></div>
+<div class="overlay dark" id="dexOv" hidden><div class="card"><h2>📖 밤친구 도감</h2><div id="dexList"></div><div class="btns"><button class="btn soft" id="dexClose">닫기</button></div></div></div>
+<div class="overlay black" id="introOv" hidden><div class="card radio">
+  <p class="small" id="inChap"></p><h2 id="inNight"></h2>
+  <div class="say"><span class="ico">📻</span><p><b>라디오 박사</b><br><span id="inSay"></span></p></div>
+  <div id="inFriends"></div>
+  <div class="btns"><button class="btn" id="goBtn">시작!</button></div>
+</div></div>
+<div class="overlay black" id="caughtOv" hidden><div class="roleBox"><div id="cFace"></div><p class="bigT" id="cTitle">깜짝!</p><p id="cTxt"></p></div></div>
+<div class="overlay sun" id="mornOv" hidden><div class="card">
+  <p class="huge">☀️</p><h2 id="mTitle">아침이 왔어요!</h2><p id="mTxt"></p><p class="stars" id="mStars"></p>
+  <div class="btns"><button class="btn" id="nextBtn">다음 밤</button><button class="btn soft" id="mQuit">처음 화면</button></div>
+</div></div>
+<div class="overlay dark" id="failOv" hidden><div class="card">
+  <p class="huge">💤</p><h2>하트가 다 떨어졌어요</h2><p>괜찮아요! 이번 밤을 다시 해 봐요. 친구들이 어디로 다니는지 이제 알잖아요.</p>
+  <div class="btns"><button class="btn" id="retryBtn">다시 하기</button><button class="btn soft" id="fQuit">처음 화면</button></div>
+</div></div>
+<div class="overlay dark" id="pauseOv" hidden><div class="card"><h2>잠깐 쉬기</h2><div class="btns"><button class="btn" id="resumeBtn">계속하기</button><button class="btn soft" id="restartBtn">이번 밤 다시</button><button class="btn soft" id="quitBtn">처음 화면</button></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body></html>

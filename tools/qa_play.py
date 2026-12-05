@@ -15,7 +15,7 @@ PROBE="""(()=>{window.__draws=0;for(const C of [WebGLRenderingContext,window.Web
  (function tick(){const n=performance.now();const g=n-__qa.last;if(g>__qa.maxGap)__qa.maxGap=g;__qa.last=n;__qa.frames++;raf(tick)})();
  addEventListener('error',e=>__qa.errs.push(String(e.message)+' @'+(e.filename||'').split('/').pop()+':'+e.lineno));
  addEventListener('unhandledrejection',e=>__qa.errs.push('reject '+String(e.reason)));})();"""
-SEQ={'dig-kong':['text=지하 1층'],'night-rush':['text=네온 시티'],'item-kart':['text=사탕 마을'],'tsunami-run':['#startBtn'],'top-tower':['#startBtn'],'prank-mystery':['#startBtn'],'sky-crew':['#startBtn'],'key-escape':['#startBtn'],'dino-grow':['#startBtn'],'sky-obby':['#stageList button >> nth=0'],'disaster-survival':['#startBtn'],'hop-road':['#startBtn'],'rail-dash':['#startBtn'],'block-craft':['#playBtn']}
+SEQ={'dig-kong':['text=지하 1층'],'night-rush':['text=네온 시티'],'item-kart':['text=사탕 마을'],'tsunami-run':['#startBtn'],'top-tower':['#startBtn'],'prank-mystery':['#startBtn'],'sky-crew':['#startBtn'],'key-escape':['#startBtn'],'dino-grow':['#startBtn'],'sky-obby':['#stageList button >> nth=0'],'disaster-survival':['#startBtn'],'hop-road':['#startBtn'],'rail-dash':['#startBtn'],'block-craft':['#playBtn'],'color-night':['.chap .nights button >> nth=0','#goBtn']}
 async def play(page, g, secs):
     clicked=[]
     if g in SEQ:
