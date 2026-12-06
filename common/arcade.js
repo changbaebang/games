@@ -124,7 +124,7 @@
     if (!muted) play('click');
   }
   function addButtons() {
-    var cards = document.querySelectorAll('.card');
+    var cards = document.querySelectorAll('.card, #ptTitle .ptCard, #titleOv .ptCard');
     for (var i = 0; i < cards.length; i++) {
       if (cards[i].querySelector('.arcade-mute')) continue;
       var b = document.createElement('button');
@@ -207,7 +207,7 @@
   }
 
   window.Arcade = {
-    play: play, record: record, best: best, boot: boot, base: base.href,
+    play: play, record: record, best: best, boot: boot, base: base.href, muteButtons: addButtons,
     pauseSound: function (on) { try { if (ac) { if (on) ac.suspend(); else ac.resume(); } } catch (e) {} },
     get muted() { return muted; }, setMuted: setMuted, toggleMute: function () { setMuted(!muted); }
   };

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>무지개 카드놀이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<script src="../common/party.js"></script>
+<link rel="stylesheet" href="../common/party.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="opps"></div>
+<div id="mid">
+  <div id="drawPile" class="kc back">🌈<span id="drawN"></span></div>
+  <div id="discard"></div>
+  <div id="dir">🔁</div>
+</div>
+<div id="curColor"></div>
+<div id="handBox"><div id="hand"></div></div>
+<button id="oneBtn" hidden>하나!</button>
+<div class="ptOv" id="pickOv" hidden><div class="ptCard"><h2>무슨 색으로 할까요?</h2><div id="pickC"></div></div></div>
+<script src="game.js"></script>
+</body></html>

@@ -106,6 +106,7 @@
     var ruleTxt = function () { setT($('ptRule'), (rule === 'lose' ? '😵 ' : '🏆 ') + D.rules[rule]); };
     if (D.rules) { ruleTxt(); $('ptRule').onclick = function () { rule = rule === 'lose' ? 'win' : 'lose'; try { localStorage.setItem(RK, rule); } catch (_) {} snd('click'); ruleTxt(); }; }
     else $('ptRuleRow').hidden = true;
+    if (window.Arcade && Arcade.muteButtons) Arcade.muteButtons();
     return P;
   };
 })();
