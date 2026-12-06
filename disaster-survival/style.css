@@ -65,3 +65,5 @@ html,body{margin:0;height:100%;overflow:hidden;background:#8ad0ff;font-family:'J
 #safe{position:fixed;left:50%;bottom:max(130px,calc(env(safe-area-inset-bottom) + 130px));transform:translateX(-50%);padding:6px 16px;border-radius:14px;font-size:18px;z-index:5;pointer-events:none;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 #safe[hidden]{display:none}#safe.ok{background:#5ac85a;color:#fff}#safe.bad{background:#ff5a4a;color:#fff;animation:sb .5s infinite alternate}
 @keyframes sb{to{transform:translateX(-50%) scale(1.07)}}
+#threat{position:fixed;left:50%;top:max(88px,calc(env(safe-area-inset-top) + 88px));transform:translateX(-50%);background:rgba(255,80,60,.88);color:#fff;padding:4px 14px;border-radius:14px;font-size:17px;z-index:5;pointer-events:none;white-space:nowrap;display:flex;gap:8px;align-items:center}
+#threat[hidden]{display:none}#threat i{font-style:normal;display:inline-block;font-size:20px;transition:transform .15s}

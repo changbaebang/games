@@ -65,13 +65,13 @@
 | &nbsp;&nbsp;&nbsp;&nbsp;`view3d.fov.port` | 숫자 | `78` | 세로 화면 시야각(도) |
 | &nbsp;&nbsp;`view3d.far` | 숫자 | `400` | 카메라가 그리는 가장 먼 거리 |
 | &nbsp;&nbsp;`view3d.camera` | 묶음 (6개 항목) |  | 카메라 거리·높이각과 확대·축소 범위 |
-| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.dist` | 숫자 | `12` | 처음 카메라 거리 |
-| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.pitch` | 숫자 | `0.5` | 처음 카메라 높이각(라디안, 클수록 위에서 내려다봐요) |
-| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.distMin` | 숫자 | `6` | 가장 가까이 확대할 때 거리 |
-| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.distMax` | 숫자 | `22` | 가장 멀리 축소할 때 거리 |
-| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.pitchMin` | 숫자 | `0.1` | 화면을 끌어 내릴 수 있는 가장 낮은 높이각 |
-| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.pitchMax` | 숫자 | `1.3` | 가장 높은 높이각 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.dist` | 숫자 | `17` | 처음 카메라 거리 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.pitch` | 숫자 | `0.82` | 처음 카메라 높이각(라디안, 클수록 위에서 내려다봐요) |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.distMin` | 숫자 | `9` | 가장 가까이 확대할 때 거리 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.distMax` | 숫자 | `30` | 가장 멀리 축소할 때 거리 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.pitchMin` | 숫자 | `0.35` | 화면을 끌어 내릴 수 있는 가장 낮은 높이각 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.pitchMax` | 숫자 | `1.35` | 가장 높은 높이각 |
 | &nbsp;&nbsp;`view3d.occlusion` | 묶음 (1개 항목) |  | 벽 가림 처리 |
-| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.occlusion.min` | 숫자 | `1.6` | 벽 때문에 카메라를 당길 때 가장 가까운 거리 |
+| &nbsp;&nbsp;&nbsp;&nbsp;`view3d.occlusion.min` | 숫자 | `7` | 벽 때문에 카메라를 당길 때 가장 가까운 거리 |
 
 항목 59개 · 뜻이 적힌 항목 59개

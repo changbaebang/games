@@ -590,22 +590,22 @@
  ],
  "size": 44,
  "view3d": {
-  "_설명": "3D 화면 설정 (docs/3D.md). fov 시야각(가로·세로 화면), camera 처음 거리·높이각과 확대·축소 범위, occlusion 벽 가림 처리.",
+  "_설명": "3D 화면 설정 (docs/3D.md). fov 시야각(가로·세로 화면), camera 처음 거리·높이각과 확대·축소 범위, occlusion 벽 가림 처리. 재난이 잘 보이게 위에서 멀리 내려다봐요. 벽에 가려도 7보다 가까이 당기지 않고, 지붕 아래에서는 머리 위 블록을 잘라서 보여줘요.",
   "fov": {
    "land": 62,
    "port": 78
   },
   "far": 400,
   "camera": {
-   "dist": 12,
-   "pitch": 0.5,
-   "distMin": 6,
-   "distMax": 22,
-   "pitchMin": 0.1,
-   "pitchMax": 1.3
+   "dist": 17,
+   "pitch": 0.82,
+   "distMin": 9,
+   "distMax": 30,
+   "pitchMin": 0.35,
+   "pitchMax": 1.35
   },
   "occlusion": {
-   "min": 1.6
+   "min": 7
   }
  },
  "_필드": {

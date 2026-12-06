@@ -11,7 +11,7 @@ function store(){try{const s=JSON.stringify(S);localStorage.setItem(SAVE,s);loca
 const DIS={};for(const d of D.disasters)DIS[d.id]=d;
 
 // ---------- three.js
-const V3=A3D.view(D,{"fov":{"land":62,"port":78},"far":400,"camera":{"dist":12,"pitch":0.5,"distMin":6,"distMax":22,"pitchMin":0.1,"pitchMax":1.3},"occlusion":{"min":1.6}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
+const V3=A3D.view(D,{"fov":{"land":62,"port":78},"far":400,"camera":{"dist":17,"pitch":0.82,"distMin":9,"distMax":30,"pitchMin":0.35,"pitchMax":1.35},"occlusion":{"min":7}});// 3D 설정: data.json 의 view3d 가 있으면 그 값을 써요 (docs/3D.md)
 const {renderer,scene,camera}=A3D.setup(V3,{bg:'#8ad0ff',fog:[45,120]});scene.add(new THREE.HemisphereLight(0xffffff,0x88aa88,.95));const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(20,40,10);scene.add(sun);
 
 const BOX=new THREE.BoxGeometry(1,1,1),SPH=new THREE.SphereGeometry(.5,12,8),mc={};const lam=A3D.lam;/* 색 이름 → 공통 재질 */
@@ -32,9 +32,27 @@ let dirty=true;
 function setV(x,y,z,t){if(!inB(x,y,z))return;const i=idx(x,y,z);grid[i]=t?CI[t]:0;hpG[i]=t==='B'?3:1;burn[i]=0;dirty=true}
 const inst={};for(const k of code){const cap=k==='W'||k==='B'?9000:4000;const m=new THREE.InstancedMesh(BOX,new THREE.MeshLambertMaterial({color:new THREE.Color(TYPES[k]),transparent:k==='G',opacity:k==='G'?.55:1}),cap);m.userData.cap=cap;m.count=0;scene.add(m);inst[k]=m}
 const M4=new THREE.Matrix4();
-function rebuild(){const cnt={};for(const k of code)cnt[k]=0;for(let y=0;y<YM;y++)for(let z=-HN;z<HN;z++)for(let x=-HN;x<HN;x++){const v=grid[idx(x,y,z)];if(!v)continue;const k=code[v-1];const m=inst[k];if(cnt[k]>=m.userData.cap)continue;M4.makeTranslation(x+.5,y+.5,z+.5);m.setMatrixAt(cnt[k]++,M4)}for(const k of code){inst[k].count=cnt[k];inst[k].instanceMatrix.needsUpdate=true}dirty=false}
-function buildMap(i){grid.fill(0);burn.fill(0);
-  for(const b of D.maps[i].build){const [k,x,z]=b;
+let cut=null;// 지붕 아래에 들어가면 머리 위 블록을 잘라서 보여줘요
+function rebuild(){const cnt={};for(const k of code)cnt[k]=0;for(let y=0;y<YM;y++)for(let z=-HN;z<HN;z++)for(let x=-HN;x<HN;x++){const v=grid[idx(x,y,z)];if(!v)continue;if(cut&&y>=cut.y&&(x+.5-cut.x)**2+(z+.5-cut.z)**2<30)continue;const k=code[v-1];const m=inst[k];if(cnt[k]>=m.userData.cap)continue;M4.makeTranslation(x+.5,y+.5,z+.5);m.setMatrixAt(cnt[k]++,M4)}for(const k of code){inst[k].count=cnt[k];inst[k].instanceMatrix.needsUpdate=true}dirty=false}
+const KLABEL={bunker:'🪨 돌 대피소',cave:'🕳️ 동굴',tower:'🗼 전망탑',treehouse:'🌳 나무 위 집',bridge:'🌉 다리',wall:'🧱 돌담',house:'🏠 집',trailer:'🚐 캠핑카'};
+let spots=[];
+function addSpot(b){const [k,x,z]=b;let tx=x,tz=z,top=4,cx=x,cz=z;
+  if(k==='bunker'){const w=b[3],d=b[4];tx=x+Math.floor(w/2);tz=z+d+1.5;cx=x+w/2;cz=z+d/2;top=6}
+  else if(k==='cave'){const w=b[3],d=b[4];tx=x+Math.floor(w/2);tz=z-1;cx=x+w/2;cz=z+d/2;top=b[5]+1}
+  else if(k==='tower'||k==='treehouse'){tx=x-1.5;tz=z-1.5;cx=x+1;cz=z+1;top=b[3]+6}
+  else if(k==='bridge'){const len=b[3],h=b[4];if(b[5]==='z'){tx=x+1.5;tz=z-h-1;cx=x+1.5;cz=z+len/2}else{tx=x-h-1;tz=z+1.5;cx=x+len/2;cz=z+1.5}top=h+3}
+  else if(k==='wall'){const len=b[3];if(b[4]==='z'){tx=x+2.5;tz=z+len/2;cx=x;cz=z+len/2}else{tx=x+len/2;tz=z+2;cx=x+len/2;cz=z}top=(b[5]||3)+2}
+  else if(k==='house'){const w=b[3],d=b[4];tx=x+Math.floor(w/2);tz=z-1.5;cx=x+w/2;cz=z+d/2;top=b[5]*5+2}
+  else if(k==='trailer'){tx=x-1;tz=z+2;cx=x+3;cz=z+2;top=5}else return;
+  const lb=A3D.label(KLABEL[k]+' ⬇','#ffffff',4);lb.position.set(tx,3.4,tz);lb.visible=false;scene.add(lb);spots.push({k,b,tx,tz,cx,cz,top,lb})}
+function goodKinds(){const s=new Set();const add=(...a)=>a.forEach(k=>s.add(k));for(const id of dis.size?dis:new Set(curDis)){
+  if(id==='flood'||id==='volcano')add('tower','treehouse','bridge','house+');if(id==='tsunami')add('tower','treehouse','house++','seawall');
+  if(id==='acid'||id==='snow'||id==='thunder')add('bunker','cave','house','trailer','bridge');if(id==='tornado'||id==='meteor'||id==='quake')add('bunker','cave');
+  if(id==='sand')add('wallz','cave','bunker','house');if(id==='fire')add('bunker','cave','tower')}return s}
+function spotOk(sp,G){const k=sp.k,b=sp.b;if(G.has(k))return true;if(k==='house'&&G.has('house+')&&b[5]>=2)return true;if(k==='house'&&G.has('house++')&&b[5]>=3)return true;
+  if(k==='wall'&&b[4]==='z'&&(G.has('wallz')||G.has('seawall')&&(b[5]||3)>=5))return true;return false}
+function buildMap(i){grid.fill(0);burn.fill(0);for(const s of spots)scene.remove(s.lb);spots=[];
+  for(const b of D.maps[i].build){addSpot(b);const [k,x,z]=b;
     if(k==='tree'){for(let y=0;y<4;y++)setV(x,y,z,'T');for(let y=4;y<6;y++)for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)setV(x+dx,y,z+dz,'L');setV(x,6,z,'L')}
     else if(k==='hill'){const w=b[3],d=b[4],h=b[5];for(let l=0;l<h;l++)for(let xx=x+l;xx<x+w-l;xx++)for(let zz=z+l;zz<z+d-l;zz++)setV(xx,l,zz,'d')}
     else if(k==='trailer'){for(let y=0;y<3;y++)for(let xx=x;xx<x+6;xx++)for(let zz=z;zz<z+4;zz++){const edge=xx===x||xx===x+5||zz===z||zz===z+3;if(edge)setV(xx,y,zz,y===1&&zz===z+3&&xx>x&&xx<x+5?'G':'W')}for(const zz of [z+1,z+2])for(const y of [0,1])setV(x,y,zz,0);for(let xx=x;xx<x+6;xx++)for(let zz=z;zz<z+4;zz++)setV(xx,3,zz,'W');setV(x+6,0,z+1,'W');setV(x+6,0,z+2,'W');setV(x+7,0,z+1,0)}
@@ -237,7 +255,23 @@ function hud(){$('hpFill').style.width=Math.max(0,P.hp)+'%';setT($('ptTxt'),S.pt
   $('appleBtn').hidden=!(S.items.apple>0)||appleUsed||P.dead||state==='lobby';const sc=$('safe');if(state==='play'&&!P.dead){const [ok,why]=safeNow(P);setT(sc,ok?'✅ 지금은 안전해요':'⚠️ '+why);sc.className=ok?'ok':'bad';sc.hidden=false}else sc.hidden=true;$('fx').style.boxShadow=dotT>0?'inset 0 0 120px rgba(255,40,40,.6)':''}
 function skyFor(){if(dis.has('acid'))return '#b8d890';if(dis.has('sand'))return '#e8c080';if(dis.has('snow'))return '#d8e4f0';if(dis.has('volcano'))return '#c87a5a';if(dis.has('thunder')||dis.has('tornado'))return '#7a8aa0';if(dis.has('meteor'))return '#5a4a8a';return '#8ad0ff'}
 const skyC=new THREE.Color();
-function render(dt){if(dirty)rebuild();skyC.set(skyFor());scene.background.lerp(skyC,Math.min(1,dt*2));scene.fog.color.copy(scene.background);
+const guide=new THREE.Group();{const c=new THREE.Mesh(new THREE.ConeGeometry(.35,.9,12),new THREE.MeshBasicMaterial({color:0xffe066}));c.rotation.x=Math.PI/2;guide.add(c);const r=new THREE.Mesh(new THREE.TorusGeometry(.5,.07,6,20),new THREE.MeshBasicMaterial({color:0xffe066}));r.rotation.x=Math.PI/2;r.position.z=-.9;guide.add(r)}guide.visible=false;scene.add(guide);
+function nearestSpot(G){let best=null,bd=1e9;for(const s of spots){if(!spotOk(s,G))continue;const d=Math.hypot(s.tx-P.x,s.tz-P.z);if(d<bd){bd=d;best=s}}return best}
+function guideUpd(){const playing=(state==='warn'||state==='play')&&!P.dead;const G=playing?goodKinds():new Set();
+  for(const s of spots){const on=playing&&spotOk(s,G);s.lb.visible=on;if(on){s.lb.position.y=3.4+Math.sin(time*2.5+s.cx)*.3}}
+  let showG=false;if(playing){const safe=state==='play'?safeNow(P)[0]:false;const sp=nearestSpot(G);if(sp&&!safe){const dx=sp.tx-P.x,dz=sp.tz-P.z,d=Math.hypot(dx,dz);if(d>1.5){showG=true;const a=Math.atan2(dx,dz);guide.position.set(P.x+Math.sin(a)*1.6,P.y+.35+Math.sin(time*6)*.1,P.z+Math.cos(a)*1.6);guide.rotation.y=a}}}
+  guide.visible=showG;
+  // 다가오는 재난 방향
+  const th=$('threat');let txt='',ang=null;
+  if(state==='play'&&tornado){const dx=tornado.x-P.x,dz=tornado.z-P.z;ang=Math.atan2(dx,dz);txt='🌪️ 회오리 '+Math.round(Math.hypot(dx,dz))+'m'}
+  else if(state==='play'&&wave){const dx=wave.x-P.x;ang=Math.atan2(dx,0);txt='🌊 파도 '+Math.round(Math.abs(dx))+'m'}
+  else if(state==='play'&&lavaY!=null){txt='🌋 용암 높이 '+Math.max(0,lavaY).toFixed(1)+' · 내 높이 '+P.y.toFixed(1)}
+  else if(state==='play'&&waterT!=null&&waterY!=null){txt='🌊 물 높이 '+Math.max(0,waterY).toFixed(1)+' · 내 높이 '+P.y.toFixed(1)}
+  if(txt){th.hidden=false;const ar=th.querySelector('i'),tt=th.querySelector('span');tt.textContent=txt;if(ang!=null){ar.style.display='';ar.style.transform='rotate('+(-(ang-yaw)*180/Math.PI)+'deg)'}else ar.style.display='none'}else th.hidden=true}
+function lowRoof(e){const vx=Math.floor(e.x),vz=Math.floor(e.z),y0=Math.floor(e.y+1.8);for(let y=y0;y<y0+5;y++){const t=getT(vx,y,vz);if(t&&t!=='L')return true}return false}
+function cutUpd(){let want=null;if(state!=='title'&&state!=='lobby'&&!P.dead&&lowRoof(P))want={x:P.x,z:P.z,y:Math.floor(P.y)+3};
+  if(!want&&cut){cut=null;dirty=true}else if(want&&(!cut||cut.y!==want.y||Math.hypot(cut.x-want.x,cut.z-want.z)>1.2)){cut=want;dirty=true}}
+function render(dt){cutUpd();guideUpd();if(dirty)rebuild();skyC.set(skyFor());scene.background.lerp(skyC,Math.min(1,dt*2));scene.fog.color.copy(scene.background);
   const set=(m,e)=>{m.g.position.set(e.x,e.y,e.z);let d=e.face-m.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));m.g.rotation.y+=d*Math.min(1,dt*12)};
   set(ME,P);ME.g.visible=state!=='title'&&state!=='lobby'&&(!P.dead||Math.floor(time*4)%2===0);if(P.dead)ME.g.position.y=P.y+Math.sin(time*3)*.2;const w=P.on?Math.sin(P.walk):0;ME.legL.rotation.x=w*.8;ME.legR.rotation.x=-w*.8;ME.armL.rotation.x=P.on?-w*.7:-2.4;ME.armR.rotation.x=P.on?w*.7:-2.4;
   npcMesh.forEach((m,i)=>{const e=npcs[i];if(!e||state==='title'||state==='lobby'){m.g.visible=false;return}set(m,e);m.g.visible=!e.dead;m.g.position.y=e.y+Math.abs(Math.sin(e.walk*1.5))*.15});
