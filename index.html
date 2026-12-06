@@ -539,6 +539,20 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>꼬꼬 달리기</h2><p>가운데 뒤집힌 타일 중에서 내 닭 앞 칸과 같은 그림을 찾아요. 맞으면 한 칸 앞으로 가고 또! 다른 닭을 뛰어넘으면 꼬리 깃털을 가져와요. 깃털을 모두 모으면 이겨요.</p>
       <div class="tags"><span>기억력</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./four-drop/" style="--c:#3a6ae8">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#d4ecff"/><rect x="70" y="30" width="180" height="156" rx="14" fill="#3a6ae8"/>
+      <g fill="#eaf4ff"><circle cx="95" cy="55" r="10"/><circle cx="120" cy="55" r="10"/><circle cx="145" cy="55" r="10"/><circle cx="170" cy="55" r="10"/><circle cx="195" cy="55" r="10"/><circle cx="220" cy="55" r="10"/>
+      <circle cx="95" cy="80" r="10"/><circle cx="120" cy="80" r="10"/><circle cx="145" cy="80" r="10"/><circle cx="170" cy="80" r="10"/><circle cx="195" cy="80" r="10"/><circle cx="220" cy="80" r="10"/>
+      <circle cx="95" cy="105" r="10"/><circle cx="120" cy="105" r="10"/><circle cx="145" cy="105" r="10"/><circle cx="195" cy="105" r="10"/><circle cx="220" cy="105" r="10"/></g>
+      <g fill="#ff5a5a"><circle cx="170" cy="105" r="10"/><circle cx="145" cy="130" r="10"/><circle cx="120" cy="155" r="10"/><circle cx="195" cy="80" r="10"/></g>
+      <g fill="#ffc82a"><circle cx="95" cy="130" r="10"/><circle cx="95" cy="155" r="10"/><circle cx="170" cy="130" r="10"/><circle cx="170" cy="155" r="10"/><circle cx="195" cy="155" r="10"/></g>
+      <g fill="#ff5a5a"><circle cx="145" cy="155" r="10"/><circle cx="195" cy="130" r="10"/></g><g fill="#eaf4ff"><circle cx="120" cy="130" r="10"/><circle cx="220" cy="130" r="10"/><circle cx="220" cy="155" r="10"/></g>
+      <circle cx="270" cy="16" r="10" fill="#ff5a5a"/><path d="M270 30 L270 44" stroke="#3a6ae8" stroke-width="3"/>
+    </svg>
+    <div class="info"><h2>사목 떨어뜨리기</h2><p>돌아가며 위에서 동전을 톡! 가로·세로·대각선으로 4개를 먼저 이으면 이겨요. 부엉이 컴퓨터 친구는 쉬움·보통·어려움이 있어요.</p>
+      <div class="tags"><span>보드게임</span><span>수 읽기</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1119,7 +1133,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 88개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 89개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1167,6 +1181,7 @@ const REC={
   'memory-pair':()=>{const v=B('memoryGames');return v?`${n(v)}판 놀았어요`:null},
   'old-maid':()=>{const v=B('oldMaidGames');return v?`${n(v)}판 놀았어요`:null},
   'chicken-race':()=>{const v=B('chickenGames');return v?`${n(v)}판 놀았어요`:null},
+  'four-drop':()=>{const v=B('fourDropGames');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},

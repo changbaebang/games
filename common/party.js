@@ -43,7 +43,7 @@
       });
     };
     P.start = function (m) {
-      P.ps = [];
+      P.mode = m; P.ps = [];
       for (var i = 0; i < m.humans; i++) { var q = D.players[i]; P.ps.push({ name: m.humans === 1 ? '나' : q.name, c: q.c, bot: false, score: 0, e: '🙂' }); }
       for (var j = 0; j < m.bots; j++) { var b = D.bots[j]; P.ps.push({ name: b.name, c: b.c, e: b.e, bot: true, score: 0 }); }
       P.starter = 0; P.round();
