@@ -1,0 +1,30 @@
+/* VOICE: 꼬꼬댁! 뛰어넘었다! 깃털 내 거!
+   IDEA: 기억해서 같은 그림 뒤집고 닭 달리기, 앞지르면 깃털 뺏기
+   PICTURE: 풀밭 마당, 둘레 길 타일, 가운데 짚더미 위 뒤집힌 타일
+   COLOUR and TYPE: 연두 풀밭, 나무색 타일, 짚 노랑 / Jua
+   LAYOUT: 가운데 정사각 말판, 위 사람들 줄과 안내 (공통 Party 화면) */
+:root{--pt-ac:#e8903a;--pt-ac2:#a8601a;--pt-ink:#3a2a10;--pt-soft:#fff4e0;--pt-soft2:#f0d0a0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#a8e07a;font-family:'Jua',system-ui,sans-serif;color:#3a2a10;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#board{position:fixed;left:50%;top:calc(50% + 30px);transform:translate(-50%,-50%);width:var(--bs);height:var(--bs);--bs:min(94vw,calc(100dvh - 150px));--cs:calc(var(--bs)/7)}
+.tl{position:absolute;width:calc(var(--cs)*.92);height:calc(var(--cs)*.92);border-radius:12px;display:grid;place-items:center;font-size:calc(var(--cs)*.55);line-height:1}
+.tl.track{background:#f4dca8;border:3px solid #c8945a;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.tl.track.goal{box-shadow:0 0 0 4px #ffe066,0 3px 0 rgba(0,0,0,.15)}
+#hay{position:absolute;left:calc(var(--cs)*1.2);top:calc(var(--cs)*1.2);width:calc(var(--cs)*4.6);height:calc(var(--cs)*4.6);border-radius:30%;background:radial-gradient(circle,#ffe28a,#f0c050 70%,#d8a030);box-shadow:inset 0 0 0 4px rgba(160,110,20,.3)}
+.ct{perspective:500px;cursor:pointer;border:0;padding:0;background:none}
+.ct .in{position:relative;width:100%;height:100%;transition:transform .3s;transform-style:preserve-3d}
+.ct.up .in{transform:rotateY(180deg)}
+.ct .f,.ct .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.ct .b{background:repeating-linear-gradient(45deg,#c8945a 0 6px,#b07a40 6px 12px);border:3px solid #fff}
+.ct .f{background:#fff;border:3px solid #c8945a;transform:rotateY(180deg)}
+.ct.ok .f{border-color:#2ab87a;box-shadow:0 0 0 3px #2ab87a}.ct.no .f{border-color:#ff5a5a;box-shadow:0 0 0 3px #ff5a5a}
+.chk{position:absolute;width:calc(var(--cs)*.8);height:calc(var(--cs)*.8);transition:left .45s,top .45s;pointer-events:none;z-index:3}
+.chk .bd{position:absolute;inset:0;border-radius:50%;background:#fff;border:4px solid var(--c);display:grid;place-items:center;font-size:calc(var(--cs)*.46);box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.chk.turn .bd{animation:hop .6s infinite}
+@keyframes hop{50%{transform:translateY(-6px)}}
+.chk .fe{position:absolute;right:-6px;top:-8px;display:flex;flex-direction:column;gap:1px}
+.chk .fe i{display:block;width:10px;height:18px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:var(--fc);border:1.5px solid #fff;transform:rotate(25deg)}
+#board{top:calc(50% + 12px);--bs:min(94vw,calc(100dvh - 180px))}
+#ptLeft{bottom:calc(6px + env(safe-area-inset-bottom))}
+.tl.track.goal{box-shadow:0 0 0 5px #ffe066,0 3px 0 rgba(0,0,0,.15);animation:gl 1s infinite}
+@keyframes gl{50%{box-shadow:0 0 0 8px #fff2a0,0 3px 0 rgba(0,0,0,.15)}}
