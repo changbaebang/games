@@ -575,6 +575,18 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>길 막기</h2><p>내 말을 맞은편 끝 줄까지 먼저 보내요! 차례마다 한 칸 가거나 벽을 세워 상대를 돌아가게 해요. 길을 완전히 막을 수는 없어요. 곰돌이 컴퓨터 친구는 쉬움·보통·어려움.</p>
       <div class="tags"><span>보드게임</span><span>수 읽기</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./stick-drop/" style="--c:#8a5ae8">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#e8e0ff"/><ellipse cx="160" cy="186" rx="90" ry="14" fill="#ffb84a"/>
+      <rect x="110" y="20" width="100" height="166" rx="10" fill="#ddeeff" opacity=".6" stroke="#8a6ae8" stroke-width="4"/>
+      <g stroke-width="5" stroke-linecap="round"><line x1="96" y1="100" x2="224" y2="120" stroke="#ff5a5a"/><line x1="96" y1="124" x2="224" y2="96" stroke="#3a8aff"/><line x1="100" y1="112" x2="220" y2="112" stroke="#2ab87a"/><line x1="98" y1="88" x2="222" y2="130" stroke="#ff5a5a"/></g>
+      <g><circle cx="130" cy="80" r="10" fill="#ffd23f"/><circle cx="152" cy="74" r="10" fill="#ff8ac8"/><circle cx="174" cy="80" r="10" fill="#7ad0ff"/><circle cx="194" cy="84" r="10" fill="#a8e06a"/><circle cx="142" cy="58" r="10" fill="#fff"/><circle cx="164" cy="56" r="10" fill="#ffd23f"/><circle cx="184" cy="62" r="10" fill="#ff8ac8"/></g>
+      <circle cx="150" cy="172" r="9" fill="#7ad0ff"/><circle cx="170" cy="174" r="9" fill="#ffd23f"/>
+      <line x1="226" y1="118" x2="270" y2="126" stroke="#ff5a5a" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div class="info"><h2>구슬 쏙 막대 빼기</h2><p>투명한 통에 막대가 엇갈려 꽂혀 있고 위에 구슬이 가득! 돌아가며 막대를 하나씩 쏙 빼요. 떨어진 구슬은 뺀 사람 거예요. 구슬이 가장 적은 사람이 이겨요.</p>
+      <div class="tags"><span>3D</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1155,7 +1167,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 91개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 92개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1206,6 +1218,7 @@ const REC={
   'four-drop':()=>{const v=B('fourDropGames');return v?`${n(v)}판 놀았어요`:null},
   'code-tiles':()=>{const v=B('codeTileGames');return v?`${n(v)}판 놀았어요`:null},
   'wall-block':()=>{const v=B('wallBlockGames');return v?`${n(v)}판 놀았어요`:null},
+  'stick-drop':()=>{const v=B('stickDropGames');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},
