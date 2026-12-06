@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>뻥뻥 승부차기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<script src="../common/arcade3d.js"></script>
+<link rel="stylesheet" href="../common/party.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="game"></div>
+<div id="board"><div class="team" id="t0"><b></b><span></span></div><div class="team" id="t1"><b></b><span></span></div></div>
+<div id="msg"></div>
+<div id="toast"></div>
+<div class="help" id="help"></div>
+<button id="homeBtn2" aria-label="처음 화면">✕</button>
+<div class="ptOv" id="titleOv"><div class="ptCard">
+  <h1>뻥뻥 승부차기</h1>
+  <p>번갈아 5번씩 차요! <b>찰 때</b>는 공에서 골대의 원하는 곳까지 쓱 밀어요. <b>막을 때</b>는 공이 날아오는 쪽을 눌러 골키퍼를 날려요.</p>
+  <div class="ptBtns" id="modes"></div>
+  <p class="ptSmall"><a href="../">← 게임 목록으로</a></p>
+</div></div>
+<div class="ptOv" id="endOv" hidden><div class="ptCard"><p class="ptHuge" id="endE">🏆</p><h2 id="endT"></h2><p id="endS"></p><div class="ptBtns"><button class="ptBtn" id="againBtn">한 판 더!</button><button class="ptBtn soft" id="homeBtn">처음 화면</button></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body></html>

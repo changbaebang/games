@@ -1,0 +1,134 @@
+{
+ "_설명": "뻥뻥 승부차기 설정. 번갈아 kicks 번씩 차요. 찰 때는 골대 안 원하는 곳을 밀어 차고(세기·방향), 막을 때는 공이 오는 쪽으로 골키퍼를 날려요. 골이 더 많으면 이겨요. 같으면 한 번씩 더 차요(서든데스). 길이 단위는 미터.",
+ "_필드": {
+  "kicks": "한 사람이 차는 횟수",
+  "goal": "골대",
+  "goal.w": "골대 너비",
+  "goal.h": "골대 높이",
+  "goal.dist": "공에서 골대까지 거리",
+  "ball": "공",
+  "ball.r": "공 반지름",
+  "ball.speed": "가장 센 슛 빠르기",
+  "keeper": "골키퍼",
+  "keeper.reach": "팔을 뻗어 막는 거리",
+  "keeper.dive": "몸을 날리는 빠르기",
+  "keeper.react": "컴퓨터 골키퍼가 늦게 반응하는 초 [빠르게, 느리게]",
+  "keeper.guess": "컴퓨터 골키퍼가 방향을 맞히는 확률",
+  "kicker": "컴퓨터 키커",
+  "kicker.miss": "컴퓨터가 골대 밖으로 찰 확률",
+  "kicker.corner": "컴퓨터가 구석을 노리는 정도 (0 가운데 ~ 1 구석)",
+  "saveWin": "내가 막을 때 공을 보는 시간 늘이기 (느린 화면 배수)",
+  "levels": "컴퓨터 친구 실력",
+  "levels[].name": "이름",
+  "levels[].guess": "골키퍼 방향 맞히기",
+  "levels[].react": "골키퍼 반응 [빠르게, 느리게]",
+  "levels[].miss": "키커 실수",
+  "levels[].corner": "키커 구석 노리기",
+  "modes": "놀이 방법",
+  "modes[].name": "버튼 이름",
+  "modes[].humans": "사람 수",
+  "modes[].level": "컴퓨터 친구 실력 번호",
+  "players": "사람 이름과 색",
+  "players[].name": "이름",
+  "players[].c": "색",
+  "bot": "컴퓨터 친구",
+  "bot.name": "이름",
+  "bot.c": "색",
+  "bot.e": "이모지"
+ },
+ "kicks": 5,
+ "goal": {
+  "w": 7.32,
+  "h": 2.44,
+  "dist": 11
+ },
+ "ball": {
+  "r": 0.11,
+  "speed": 26
+ },
+ "keeper": {
+  "reach": 1.25,
+  "dive": 7.5
+ },
+ "saveWin": 0.55,
+ "levels": [
+  {
+   "name": "🐣 쉬움",
+   "guess": 0.25,
+   "react": [
+    0.45,
+    0.6
+   ],
+   "miss": 0.25,
+   "corner": 0.4
+  },
+  {
+   "name": "🐥 보통",
+   "guess": 0.4,
+   "react": [
+    0.3,
+    0.45
+   ],
+   "miss": 0.12,
+   "corner": 0.65
+  },
+  {
+   "name": "🦅 어려움",
+   "guess": 0.55,
+   "react": [
+    0.18,
+    0.3
+   ],
+   "miss": 0.06,
+   "corner": 0.85
+  }
+ ],
+ "modes": [
+  {
+   "name": "🤖 컴퓨터 친구와 (쉬움)",
+   "humans": 1,
+   "level": 0
+  },
+  {
+   "name": "🤖 컴퓨터 친구와 (보통)",
+   "humans": 1,
+   "level": 1
+  },
+  {
+   "name": "🤖 컴퓨터 친구와 (어려움)",
+   "humans": 1,
+   "level": 2
+  },
+  {
+   "name": "👫 둘이서 (번갈아)",
+   "humans": 2
+  }
+ ],
+ "players": [
+  {
+   "name": "1번",
+   "c": "#ff5a5a"
+  },
+  {
+   "name": "2번",
+   "c": "#3a8aff"
+  }
+ ],
+ "bot": {
+  "name": "펭귄",
+  "c": "#3a8aff",
+  "e": "🐧"
+ },
+ "view3d": {
+  "_설명": "3D 화면 설정 (docs/3D.md).",
+  "fov": {
+   "land": 52,
+   "port": 70
+  },
+  "far": 300,
+  "camera": {
+   "dist": 0,
+   "pitch": 0
+  }
+ }
+}

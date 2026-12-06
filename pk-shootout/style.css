@@ -1,0 +1,21 @@
+/* VOICE: 두근두근… 뻥! 골~! 막았다!
+   IDEA: 번갈아 차고 막는 승부차기
+   PICTURE: 밤 경기장 조명 아래 초록 잔디와 하얀 골대
+   COLOUR and TYPE: 초록 잔디, 남색 하늘, 하얀 골대, 노랑 강조 / Jua
+   LAYOUT: 위 점수판(동그라미 5개씩), 가운데 골대, 아래 안내 */
+:root{--pt-ac:#2a9a5a;--pt-ac2:#1a6a3a;--pt-ink:#1a3a2a;--pt-soft:#e8f8ee;--pt-soft2:#b8e0c8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a2a4a;font-family:'Jua',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+#game{position:fixed;inset:0}#game canvas{display:block}
+#board{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:grid;gap:4px;z-index:5;pointer-events:none}
+.team{display:flex;gap:8px;align-items:center;background:rgba(10,20,40,.7);border-radius:12px;padding:3px 10px;font-size:16px;border:2px solid transparent}
+.team.on{border-color:#ffe066}.team b{font-weight:400;min-width:4.2em;white-space:nowrap}.team span{letter-spacing:2px;font-size:16px;white-space:nowrap}
+#msg{position:fixed;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 72px);transform:translateX(-50%);background:rgba(255,255,255,.9);color:#1a3a2a;border-radius:14px;padding:4px 14px;font-size:clamp(16px,4.4vw,22px);z-index:5;pointer-events:none;white-space:nowrap}
+#msg:empty{display:none}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(34px,11vw,70px);color:#fff;-webkit-text-stroke:5px #1a6a3a;paint-order:stroke;pointer-events:none;z-index:7;opacity:0;white-space:nowrap}
+#toast.on{animation:tst 1.4s ease-out}
+@keyframes tst{0%{opacity:0;scale:.5}15%{opacity:1;scale:1.2}75%{opacity:1;scale:1}100%{opacity:0}}
+.help{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:14px;background:rgba(10,20,40,.6);padding:5px 14px;border-radius:12px;pointer-events:none;white-space:nowrap;z-index:5}
+.help:empty{display:none}
+#homeBtn2{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:18px;z-index:8}
+@media (max-width:600px){.help{white-space:normal;width:92vw;text-align:center}}

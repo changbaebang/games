@@ -623,6 +623,17 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>슛슛 농구</h2><p>화면을 밑에서 위로 쓱 밀어 공을 던져요! 60초 동안 골을 많이 넣어요. 3골 연속이면 🔥 불꽃 모드로 2배, 시간이 지나면 골대가 움직여요.</p>
       <div class="tags"><span>3D</span><span>스포츠</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./pk-shootout/" style="--c:#2a9a5a">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#1a2a4a"/><rect y="120" width="320" height="80" fill="#58c868"/><rect y="150" width="320" height="16" fill="#4ab85a"/>
+      <rect x="80" y="54" width="160" height="70" fill="none" stroke="#fff" stroke-width="6"/><g stroke="#fff" stroke-width="1" opacity=".5"><path d="M100 54 V124 M120 54 V124 M140 54 V124 M160 54 V124 M180 54 V124 M200 54 V124 M220 54 V124 M80 74 H240 M80 94 H240 M80 114 H240"/></g>
+      <g transform="rotate(-25 175 100)"><ellipse cx="175" cy="100" rx="12" ry="20" fill="#3a8aff"/><circle cx="175" cy="74" r="10" fill="#ffe0c8"/><circle cx="196" cy="84" r="6" fill="#ffe066"/></g>
+      <circle cx="110" cy="72" r="9" fill="#fff" stroke="#222" stroke-width="2"/><path d="M160 180 Q130 110 112 76" stroke="#fff" stroke-dasharray="5 5" stroke-width="2" fill="none"/>
+      <text x="22" y="50" font-size="26" font-family="sans-serif" fill="#ffe066">골~!</text>
+    </svg>
+    <div class="info"><h2>뻥뻥 승부차기</h2><p>번갈아 5번씩 차고 막는 승부차기! 찰 때는 공에서 골대 안 원하는 곳까지 쓱 밀고, 막을 때는 공이 오는 쪽을 눌러 골키퍼를 날려요. 같으면 서든데스!</p>
+      <div class="tags"><span>3D</span><span>스포츠</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1203,7 +1214,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 95개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 96개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1258,6 +1269,7 @@ const REC={
   'piece-race':()=>{const v=B('pieceRaceGames');return v?`${n(v)}게임 했어요`:null},
   'volley-jump':()=>{const v=B('volleyWins');return v?`${n(v)}번 이겼어요`:null},
   'hoop-shot':()=>{const v=B('hoopBest');return v?`최고 ${n(v)}점`:null},
+  'pk-shootout':()=>{const v=B('pkWins');return v?`${n(v)}번 이겼어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},
