@@ -1,0 +1,32 @@
+/* VOICE: 이걸 돌리면… 쏙! 다 했다! 💎
+   IDEA: 조각을 돌리고 뒤집어 모양 판 빈틈없이 채우기 경주
+   PICTURE: 하늘색 책상, 점선 모양 판, 알록달록 조각
+   COLOUR and TYPE: 하늘 바탕, 판은 하양 점선, 조각은 빨강·주황·초록·파랑·보라 / Jua
+   LAYOUT: 위 경주 줄과 시계, 가운데 모양 판, 아래 조각 놓는 곳과 돌리기·뒤집기 */
+:root{--pt-ac:#3a9ae8;--pt-ac2:#1a6ab0;--pt-ink:#1a3050;--pt-soft:#e8f4ff;--pt-soft2:#b8d8f0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe9ff;font-family:'Jua',system-ui,sans-serif;color:#1a3050;user-select:none;-webkit-user-select:none;touch-action:none}
+#top{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 70px));display:flex;flex-direction:column;align-items:center;gap:4px;z-index:5}
+#who{font-size:18px}#racers{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#racers span{font-size:14px;background:#fff;border-radius:10px;padding:2px 8px;border:2px solid var(--c)}#racers span.done{background:var(--c);color:#fff}
+#timeBar{width:100%;height:10px;border-radius:5px;background:#fff;overflow:hidden}#timeFill{display:block;height:100%;width:100%;background:#3a9ae8}
+#play{position:fixed;inset:0;touch-action:none}
+.bcell{position:absolute;background:#fff;border:2px dashed #8ab8e0;border-radius:6px}
+.pc{position:absolute;touch-action:none;cursor:grab;z-index:2}
+.pc i{position:absolute;border-radius:7px;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 0 0 2px rgba(255,255,255,.35)}
+.pc.sel{z-index:4;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #ffe066)}
+.pc.drag{z-index:5;cursor:grabbing;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.pc.on i{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),inset 0 0 0 2px rgba(255,255,255,.6)}
+#tools{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;z-index:6}
+#tools button{font:inherit;font-size:18px;border:0;border-radius:14px;padding:10px 16px;min-height:52px;background:#fff;color:#1a3050;box-shadow:0 4px 0 #8ab8e0}
+#tools button:disabled{opacity:.4}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(26px,8vw,48px);color:#fff;-webkit-text-stroke:4px #1a6ab0;paint-order:stroke;pointer-events:none;z-index:7;opacity:0;white-space:nowrap}
+#toast.on{animation:tst 1.3s ease-out}
+@keyframes tst{0%{opacity:0;scale:.6}15%{opacity:1;scale:1.1}80%{opacity:1;scale:1}100%{opacity:0}}
+#homeBtn2{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.15);color:#fff;font:inherit;font-size:18px;z-index:8}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}
+.lv button{font:inherit;font-size:14px;border:3px solid #3a9ae8;border-radius:12px;background:#fff;color:#1a3050;min-height:44px;padding:4px}
+.lv button.on{background:#3a9ae8;color:#fff}
+#rank{display:grid;gap:6px;margin:8px 0}
+#rank div{display:flex;justify-content:space-between;background:#e8f4ff;border-radius:10px;padding:6px 12px;font-size:17px}
+#tools button{white-space:nowrap}

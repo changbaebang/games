@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>조각 퍼즐 경주</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<link rel="stylesheet" href="../common/party.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="top"><div id="who"></div><div id="racers"></div><div id="timeBar"><i id="timeFill"></i></div></div>
+<div id="play"></div>
+<div id="tools"><button id="rotB">🔄 돌리기</button><button id="flipB">↔️ 뒤집기</button></div>
+<div id="toast"></div>
+<button id="homeBtn2" aria-label="처음 화면">✕</button>
+<div class="ptOv" id="titleOv"><div class="ptCard">
+  <h1>조각 퍼즐 경주</h1>
+  <p>조각을 끌어다 모양 판을 빈틈없이 채워요! 조각을 누르면 고르고, <b>🔄 돌리기 · ↔️ 뒤집기</b>로 모양을 바꿔요. 먼저 채우면 💎 보석을 많이 받아요.</p>
+  <div class="lv" id="levels"></div>
+  <div class="ptBtns" id="modes"></div>
+  <p class="ptSmall"><a href="../">← 게임 목록으로</a></p>
+</div></div>
+<div class="ptOv" id="passOv" hidden><div class="ptCard"><p class="ptHuge">🧩</p><h2 id="passT"></h2><p>기기를 넘겨 주세요! 시작을 누르면 시계가 가요.</p><div class="ptBtns"><button class="ptBtn" id="passBtn">시작!</button></div></div></div>
+<div class="ptOv" id="roundOv" hidden><div class="ptCard"><p class="ptHuge" id="rE">💎</p><h2 id="rT"></h2><div id="rank"></div><div class="ptBtns"><button class="ptBtn" id="nextBtn">다음 판</button><button class="ptBtn soft" id="homeBtn">처음 화면</button></div></div></div>
+<script src="game.js"></script>
+</body></html>
