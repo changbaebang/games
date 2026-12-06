@@ -1,0 +1,52 @@
+/* VOICE: 팔락… 팔락… 딩동! 누가 먼저?
+   IDEA: 카드 뒤집다 같은 과일 5개면 먼저 종 치기
+   PICTURE: 초록 펠트 탁자 위 가운데 금색 종, 둘레에 사람 자리
+   COLOUR and TYPE: 초록 탁자, 하얀 카드, 과일 빨강·노랑·보라·연두 / Jua
+   LAYOUT: 가운데 종과 시계, 아래·위·왼쪽·오른쪽에 자리 (여럿이면 자리마다 종) */
+:root{--pt-ac:#2ab87a;--pt-ac2:#1a8050;--pt-ink:#1a3a2a;--pt-soft:#e8f8ee;--pt-soft2:#b8e0c8;--cw:clamp(52px,13vmin,92px);--ch:calc(var(--cw)*1.38)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#2a8a5a;font-family:'Jua',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#table{position:fixed;inset:0;background:radial-gradient(circle at 50% 50%,#3aa86a,#1e7a4a 70%)}
+#center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2}
+#timer{font-size:18px;background:rgba(0,0,0,.25);border-radius:10px;padding:2px 10px}
+#bigBell{width:calc(var(--cw)*1.6);height:calc(var(--cw)*1.6);border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,#fff6b0,#ffc82a 55%,#d8961a);box-shadow:0 8px 0 #9a6a10,0 10px 20px rgba(0,0,0,.3);font-size:calc(var(--cw)*.8);line-height:1;cursor:pointer}
+#bigBell:active,#bigBell.hit{transform:translateY(6px);box-shadow:0 2px 0 #9a6a10}
+#bigBell.shake{animation:shk .35s}
+#bigBell[hidden]{display:none}
+@keyframes shk{0%,100%{rotate:0}25%{rotate:-14deg}75%{rotate:14deg}}
+#hint{font-size:13px;opacity:.85;white-space:nowrap}
+#toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(22px,6vw,40px);-webkit-text-stroke:3px #1a3a2a;paint-order:stroke;pointer-events:none;z-index:6;opacity:0;white-space:nowrap}
+#toast.on{animation:tst 1.3s ease-out}
+@keyframes tst{0%{opacity:0;scale:.6}15%{opacity:1;scale:1.1}80%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+#homeBtn2{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:18px;z-index:8}
+.seat{position:absolute;z-index:3;display:flex;justify-content:center;align-items:center}
+.seat.b{left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%)}
+.seat.t{left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%)}
+.seat.l{left:max(4px,env(safe-area-inset-left));top:50%;transform:translateY(-50%)}
+.seat.r{right:max(4px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
+.seatIn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px;border-radius:16px;background:rgba(0,0,0,.14);border:3px solid transparent;transition:border-color .2s,background .2s}
+.seat.turn .seatIn{border-color:#ffe066;background:rgba(255,230,100,.18)}
+.seat.out .seatIn{opacity:.45}
+.seat.ringing .seatIn{animation:rg .4s}
+@keyframes rg{50%{background:rgba(255,230,100,.6)}}
+.seat.rot180 .seatIn{transform:rotate(180deg)}.seat.rot90 .seatIn{transform:rotate(90deg)}.seat.rotm90 .seatIn{transform:rotate(-90deg)}
+.nm{font-size:15px;padding:1px 10px;border-radius:10px;background:var(--c);white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center}
+.deck,.pile{width:var(--cw);height:var(--ch);border-radius:10px;position:relative}
+.deck{background:repeating-linear-gradient(45deg,#ff8a5a 0 8px,#ffb08a 8px 16px);border:3px solid #fff;box-shadow:3px 3px 0 #c86a3a,6px 6px 0 rgba(0,0,0,.15);display:grid;place-items:center;font-size:18px;color:#fff;-webkit-text-stroke:3px #a84a2a;paint-order:stroke;cursor:pointer}
+.deck.empty{background:rgba(255,255,255,.12);box-shadow:none;border:2px dashed rgba(255,255,255,.4);-webkit-text-stroke:0}
+.deck.mine{animation:bob 1s infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.pile{border:2px dashed rgba(255,255,255,.35)}
+.card{position:absolute;inset:0;border-radius:10px;background:#fff;border:4px solid var(--fc);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;font-size:calc(var(--cw)*.31);line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.card.new{animation:flip .3s ease-out}
+@keyframes flip{0%{transform:rotateY(90deg) scale(.8)}100%{transform:none}}
+.card i{font-style:normal}
+.cnt{font-size:12px;opacity:.9}
+.bell{width:calc(var(--cw)*.95);height:calc(var(--cw)*.95);border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,#fff6b0,#ffc82a 55%,#d8961a);box-shadow:0 5px 0 #9a6a10;font-size:calc(var(--cw)*.45);cursor:pointer;touch-action:manipulation}
+.bell:active{transform:translateY(4px);box-shadow:0 1px 0 #9a6a10}
+#rank{display:grid;gap:6px;margin:8px 0}
+#rank div{display:flex;justify-content:space-between;background:#f0faf4;border-radius:10px;padding:6px 12px;font-size:18px;color:#1a3a2a}
+#rank div:first-child{background:#fff2b0}
+body.many{--cw:clamp(42px,10.5vmin,92px)}
+body.many .cnt{display:none}

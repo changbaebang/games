@@ -461,6 +461,17 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>펭귄 얼음 톡톡</h2><p>얼음 위에 펭귄 뒤뚱이가 서 있어요. 돌아가며 망치로 얼음을 하나씩 톡! 틀에 이어지지 않은 얼음은 같이 떨어져요. 뒤뚱이가 풍덩 빠지면 걸려요.</p>
       <div class="tags"><span>3D</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./fruit-bell/" style="--c:#2ab87a">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#2a8a5a"/><circle cx="160" cy="100" r="80" fill="#3aa86a"/>
+      <g stroke-width="4"><rect x="60" y="40" width="46" height="64" rx="7" fill="#fff" stroke="#ff5a6a"/><rect x="214" y="40" width="46" height="64" rx="7" fill="#fff" stroke="#ffd23f"/><rect x="60" y="116" width="46" height="64" rx="7" fill="#fff" stroke="#ff5a6a"/><rect x="214" y="116" width="46" height="64" rx="7" fill="#fff" stroke="#9a6ae0"/></g>
+      <g font-size="16" font-family="sans-serif"><text x="66" y="62">🍓</text><text x="84" y="96">🍓</text><text x="220" y="62">🍌</text><text x="66" y="138">🍓</text><text x="84" y="156">🍓</text><text x="75" y="176">🍓</text><text x="228" y="155">🍇</text></g>
+      <circle cx="160" cy="108" r="34" fill="#ffc82a"/><circle cx="152" cy="98" r="12" fill="#fff6b0"/><text x="140" y="120" font-size="34" font-family="sans-serif">🔔</text>
+      <text x="196" y="30" font-size="22" font-family="sans-serif" fill="#ffe066" stroke="#1a3a2a" stroke-width="3" paint-order="stroke">딩동!</text>
+    </svg>
+    <div class="info"><h2>딩동 과일 종</h2><p>차례대로 과일 카드를 뒤집다가 같은 과일이 딱 5개가 되면 누구보다 먼저 딩동! 맞으면 카드를 다 가져가고 틀리면 한 장씩 나눠 줘요. 여럿이면 기기를 가운데 두고 각자 자기 종을 쳐요.</p>
+      <div class="tags"><span>카드</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1041,7 +1052,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 81개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 82개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1082,6 +1093,7 @@ const REC={
   'hippo-teeth':()=>{const v=B('hippoRounds');return v?`${n(v)}판 놀았어요`:null},
   'wobble-tower':()=>{const v=B('wobbleRounds');return v?`${n(v)}판 놀았어요`:null},
   'penguin-ice':()=>{const v=B('penguinRounds');return v?`${n(v)}판 놀았어요`:null},
+  'fruit-bell':()=>{const v=B('fruitBellGames');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},

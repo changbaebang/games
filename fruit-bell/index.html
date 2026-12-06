@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>딩동 과일 종</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<link rel="stylesheet" href="../common/party.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="table">
+  <div id="seats"></div>
+  <div id="center">
+    <div id="timer"></div>
+    <button id="bigBell" aria-label="종 치기">🔔</button>
+    <div id="hint">같은 과일이 딱 5개면 딩동!</div>
+  </div>
+  <div id="toast"></div>
+</div>
+<button id="homeBtn2" aria-label="처음 화면">✕</button>
+<div class="ptOv" id="titleOv"><div class="ptCard">
+  <h1>딩동 과일 종</h1>
+  <p>차례대로 카드를 한 장씩 뒤집어요. 보이는 카드에서 <b>같은 과일이 딱 5개</b>가 되면 누구보다 먼저 🔔 종을 쳐요! 맞으면 보이는 카드를 모두 가져가고, 틀리면 한 장씩 나눠 줘요.</p>
+  <div class="ptBtns" id="modes"></div>
+  <p class="ptSmall">여럿이 할 때는 기기를 가운데 두고 둘러앉아요. 사람마다 자기 종이 있어요.</p>
+  <p class="ptSmall"><a href="../">← 게임 목록으로</a></p>
+</div></div>
+<div class="ptOv" id="endOv" hidden><div class="ptCard">
+  <p class="ptHuge" id="endE">🏆</p><h2 id="endT"></h2><div id="rank"></div>
+  <div class="ptBtns"><button class="ptBtn" id="againBtn">한 판 더!</button><button class="ptBtn soft" id="homeBtn">처음 화면</button></div>
+</div></div>
+<script src="game.js"></script>
+</body></html>

@@ -83,7 +83,7 @@ function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;T+=dt;
   else{pen.rotation.z=Math.sin(T*3)*.08;pen.rotation.y=Math.sin(T*.8)*.6;
     const c=at(MID,MID);let wob=0;if(c.on){const n=holds(c,y=>y.on);wob=n<=1?.5:n<=2?.2:0}pen.position.x=Math.sin(T*20)*wob*.04}
   if(PT.state==='title')camA+=dt*.25;
-  camera.position.set(Math.sin(camA)*Math.cos(V3.camera.pitch)*dist,Math.sin(V3.camera.pitch)*dist,Math.cos(camA)*Math.cos(V3.camera.pitch)*dist);camera.lookAt(0,penFall?-1:0,0);
+  const dd=dist*(innerWidth<innerHeight?1.5:1);camera.position.set(Math.sin(camA)*Math.cos(V3.camera.pitch)*dd,Math.sin(V3.camera.pitch)*dd,Math.cos(camA)*Math.cos(V3.camera.pitch)*dd);camera.lookAt(0,penFall?-1:0,0);
   renderer.render(scene,camera);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 window.__pi={PT,get cells(){return cells},knock,simulate,get pen(){return pen}};
