@@ -90,7 +90,7 @@
       try { var k = o.key + '.total', t = (+localStorage.getItem(k) || 0) + 1; localStorage.setItem(k, t); if (o.recKey && Arcade.record) Arcade.record(o.recKey, t); } catch (_) {}
       setTimeout(function () {
         P.chips(); var solo = P.humans() === 1, happy = !(solo && p.bot);
-        setT($('ptEndT'), solo && !p.bot ? '내가 이겼어요!' : (p.bot ? p.e + ' ' : '') + p.name + ' 승리!');
+        setT($('ptEndT'), P.ps.length === 1 ? (o.soloTitle || '다 했어요!') : solo && !p.bot ? '내가 이겼어요!' : (p.bot ? p.e + ' ' : '') + p.name + ' 승리!');
         setT($('ptEndS'), sub || (happy ? '⭐1개! 축하해요.' : '아깝다! 한 판 더 해 봐요.'));
         $('ptEndE').textContent = happy ? '🏆' : '😆'; $('ptEnd').hidden = false; snd(happy ? 'win' : 'lose');
       }, delay == null ? 1200 : delay);
