@@ -495,6 +495,17 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>무지개 카드놀이</h2><p>맨 위 카드와 색이나 숫자가 같은 카드를 내요. 건너뛰기·방향 바꾸기·+2·무지개 카드! 한 장 남으면 '하나!'를 눌러요. 먼저 다 내면 이겨요.</p>
       <div class="tags"><span>카드</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./twin-spot/" style="--c:#ff8a3a">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#ffe89a"/>
+      <circle cx="105" cy="100" r="70" fill="#fff" stroke="#ffb84a" stroke-width="6"/><circle cx="225" cy="100" r="70" fill="#fff" stroke="#ff5a5a" stroke-width="6"/>
+      <g font-family="sans-serif" font-size="30"><text x="70" y="80">🐶</text><text x="110" y="70">🍓</text><text x="72" y="130">⭐</text><text x="112" y="140">🚀</text><text x="90" y="108">🦊</text>
+      <text x="190" y="80">🌈</text><text x="232" y="70">🐢</text><text x="192" y="135">🍩</text><text x="236" y="140">🎈</text><text x="212" y="108">🦊</text></g>
+      <circle cx="107" cy="98" r="22" fill="none" stroke="#ff3a3a" stroke-width="3"/><circle cx="229" cy="98" r="22" fill="none" stroke="#ff3a3a" stroke-width="3"/>
+    </svg>
+    <div class="info"><h2>쌍둥이 그림 찾기</h2><p>어느 두 카드든 똑같은 그림이 딱 하나! 가운데 카드와 내 카드에 같이 있는 그림을 먼저 찾아 누르면 카드를 가져가요. 여럿이면 기기를 가운데 두고 각자 자기 카드에서 눌러요.</p>
+      <div class="tags"><span>카드</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1075,7 +1086,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 84개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 85개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1119,6 +1130,7 @@ const REC={
   'fruit-bell':()=>{const v=B('fruitBellGames');return v?`${n(v)}판 놀았어요`:null},
   'yut-play':()=>{const v=B('yutGames');return v?`${n(v)}판 놀았어요`:null},
   'color-cards':()=>{const v=B('colorCardGames');return v?`${n(v)}판 놀았어요`:null},
+  'twin-spot':()=>{const v=B('twinSpotGames');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},
