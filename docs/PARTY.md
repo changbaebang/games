@@ -22,6 +22,7 @@ const PT = Party(D, {
   onHuman(p) {}, // 사람 차례 시작 (선택)
   onTitle() {},  // 처음 화면으로 돌아갈 때
   endTitle: (p, rule) => '…', // 결과 제목 (선택)
+  noPass: true,  // 숨길 카드가 없으면 "기기를 넘겨 주세요" 화면 없이 바로 (선택)
 });
 ```
 
@@ -30,6 +31,7 @@ const PT = Party(D, {
 | `PT.canAct()` | 지금 사람이 눌러도 되는지 (컴퓨터 차례·기기 넘기기 중이면 false) |
 | `PT.next()` | 다음 사람 차례 |
 | `PT.finish(i, ms)` | i번 사람이 "걸렸어요". 규칙이 lose 면 나머지가 ⭐1, win 이면 i 가 ⭐1. ms 뒤 결과 화면 |
+| `PT.win(i, ms, 글)` | i번이 이겼어요 (윷놀이·카드처럼 먼저 끝내는 게임). 이긴 사람이 ⭐1, 다음 판은 그다음 사람부터 |
 | `PT.say(t)` · `PT.left(t)` · `PT.big(t, 색)` | 위 안내 · 아래 글 · 가운데 큰 글 |
 | `PT.cur()` · `PT.ps` · `PT.turn` · `PT.state` | 지금 사람 · 사람 목록 · 차례 번호 · 상태(title, play, pass, over) |
 

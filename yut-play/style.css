@@ -1,0 +1,36 @@
+/* VOICE: 윷이야! 모야! 잡았다! 왁자지껄 명절 마루
+   IDEA: 윷을 던져 말을 옮기고 업고 잡는 윷놀이
+   PICTURE: 한지 빛 말판 위 동그란 자리, 동물 말들
+   COLOUR and TYPE: 한지 크림, 먹색 선, 단청 빨강·파랑·초록·노랑 / Jua
+   LAYOUT: 가운데 말판, 옆(세로 화면은 아래)에 윷·결과·던지기 버튼·대기 말 */
+:root{--pt-ac:#d8503a;--pt-ac2:#9a3020;--pt-ink:#3a2a1a;--pt-soft:#fff4e0;--pt-soft2:#e8d0a8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#f6ead0;font-family:'Jua',system-ui,sans-serif;color:#3a2a1a;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:calc(max(8px,env(safe-area-inset-top)) + 84px) 10px calc(10px + env(safe-area-inset-bottom))}
+#boardBox{width:min(62vw,calc(100dvh - 110px));aspect-ratio:1}
+#board{width:100%;height:100%;display:block}
+#side{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(300px,34vw)}
+@media (max-aspect-ratio:1/1){#wrap{flex-direction:column;gap:8px;padding-top:calc(max(8px,env(safe-area-inset-top)) + 76px)}#boardBox{width:min(94vw,calc(100dvh - 370px))}#side{width:min(94vw,440px);display:grid;grid-template-columns:auto 1fr;grid-template-areas:"st re" "qu qu" "bt bt" "ho ho";gap:6px 10px}#sticks{grid-area:st}#result{grid-area:re}#queue{grid-area:qu}#throwBtn{grid-area:bt}#homes{grid-area:ho}}
+#sticks{display:flex;gap:6px;height:74px;align-items:center}
+#sticks i{display:block;width:16px;height:70px;border-radius:8px;background:#e8c48a;border:2px solid #8a5a2a;position:relative}
+#sticks i.flat{background:#fff4dc}
+#sticks i.flat::after{content:'';position:absolute;left:3px;right:3px;top:12px;bottom:12px;border-top:2px solid #8a5a2a;border-bottom:2px solid #8a5a2a}
+#sticks i.mark.flat::before{content:'✕';position:absolute;left:0;right:0;top:26px;text-align:center;font-size:11px;color:#d8503a}
+#sticks.spin i{animation:spin .5s ease-out}
+#sticks.spin i:nth-child(2){animation-duration:.6s}#sticks.spin i:nth-child(3){animation-duration:.45s}#sticks.spin i:nth-child(4){animation-duration:.55s}
+@keyframes spin{0%{transform:translateY(-30px) rotate(0)}60%{transform:translateY(-40px) rotate(540deg)}100%{transform:translateY(0) rotate(720deg)}}
+#result{font-size:40px;color:#d8503a;-webkit-text-stroke:2px #fff;paint-order:stroke;min-height:48px;text-align:center}
+#queue{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:42px}
+#queue button{font:inherit;font-size:19px;border:3px solid #d8503a;border-radius:12px;background:#fff;color:#3a2a1a;padding:4px 12px;min-height:40px}
+#queue button.on{background:#d8503a;color:#fff}
+#throwBtn{font:inherit;font-size:22px;border:0;border-radius:16px;padding:12px 18px;background:#d8503a;color:#fff;box-shadow:0 5px 0 #9a3020;width:100%;min-height:56px}
+#throwBtn:disabled{opacity:.4}#throwBtn:not(:disabled){animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+#homes{display:grid;gap:4px;width:100%}
+.home{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.6);border-radius:12px;padding:2px 8px;font-size:15px;border:3px solid transparent}
+.home.can{border-color:var(--c);background:#fff;cursor:pointer;animation:pulse 1s infinite}
+.home b{color:var(--c);font-weight:400;min-width:3.2em;white-space:nowrap}.home .tk,.home .dn{white-space:nowrap}.home .tk{font-size:20px;letter-spacing:2px}.home .dn{margin-left:auto;font-size:14px}
+svg text{font-family:'Jua',sans-serif}
+.tok{cursor:pointer}.tok.can circle.ring{animation:ring 1s infinite}
+@keyframes ring{50%{stroke-width:2.6}}
+@media (max-aspect-ratio:1/1){#sticks{height:52px}#sticks i{height:48px;width:13px}#sticks i.mark.flat::before{top:16px}#result{font-size:32px;min-height:38px}#queue{min-height:0}#throwBtn{min-height:48px;padding:8px}#homes{grid-template-columns:1fr 1fr}.home{font-size:13px}.home .tk{font-size:15px;letter-spacing:0}.home b{min-width:0}}

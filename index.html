@@ -472,6 +472,19 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>딩동 과일 종</h2><p>차례대로 과일 카드를 뒤집다가 같은 과일이 딱 5개가 되면 누구보다 먼저 딩동! 맞으면 카드를 다 가져가고 틀리면 한 장씩 나눠 줘요. 여럿이면 기기를 가운데 두고 각자 자기 종을 쳐요.</p>
       <div class="tags"><span>카드</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./yut-play/" style="--c:#d8503a">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#f6ead0"/><rect x="20" y="20" width="160" height="160" rx="10" fill="#fff8e8" stroke="#c8a878" stroke-width="3"/>
+      <g stroke="#a8845a" stroke-width="2.5" fill="none"><rect x="36" y="36" width="128" height="128"/><line x1="36" y1="36" x2="164" y2="164"/><line x1="164" y1="36" x2="36" y2="164"/></g>
+      <g fill="#ffe6b0" stroke="#8a5a2a" stroke-width="2"><circle cx="36" cy="36" r="9"/><circle cx="164" cy="36" r="9"/><circle cx="36" cy="164" r="9"/><circle cx="164" cy="164" r="9"/><circle cx="100" cy="100" r="9"/></g>
+      <g fill="#fff" stroke="#8a5a2a" stroke-width="1.5"><circle cx="62" cy="36" r="6"/><circle cx="88" cy="36" r="6"/><circle cx="112" cy="36" r="6"/><circle cx="138" cy="36" r="6"/><circle cx="164" cy="62" r="6"/><circle cx="164" cy="88" r="6"/><circle cx="164" cy="112" r="6"/><circle cx="164" cy="138" r="6"/><circle cx="62" cy="164" r="6"/><circle cx="88" cy="164" r="6"/><circle cx="112" cy="164" r="6"/><circle cx="138" cy="164" r="6"/><circle cx="36" cy="62" r="6"/><circle cx="36" cy="88" r="6"/><circle cx="36" cy="112" r="6"/><circle cx="36" cy="138" r="6"/></g>
+      <circle cx="164" cy="112" r="9" fill="#ff5a5a"/><circle cx="62" cy="36" r="9" fill="#3a8aff"/>
+      <g transform="rotate(-12 250 100)"><rect x="210" y="50" width="14" height="96" rx="7" fill="#fff4dc" stroke="#8a5a2a" stroke-width="2"/><rect x="232" y="50" width="14" height="96" rx="7" fill="#fff4dc" stroke="#8a5a2a" stroke-width="2"/><rect x="254" y="50" width="14" height="96" rx="7" fill="#e8c48a" stroke="#8a5a2a" stroke-width="2"/><rect x="276" y="50" width="14" height="96" rx="7" fill="#fff4dc" stroke="#8a5a2a" stroke-width="2"/></g>
+      <text x="230" y="182" font-size="26" font-family="sans-serif" fill="#d8503a">걸!</text>
+    </svg>
+    <div class="info"><h2>알콩달콩 윷놀이</h2><p>윷을 던져 말을 옮겨요. 윷·모가 나오거나 잡으면 한 번 더! 내 말끼리 업고, 모서리에서는 지름길로. 말을 모두 먼저 내보내면 이겨요.</p>
+      <div class="tags"><span>보드게임</span><span>같이 하기</span><span>전통놀이</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1052,7 +1065,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 82개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 83개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1094,6 +1107,7 @@ const REC={
   'wobble-tower':()=>{const v=B('wobbleRounds');return v?`${n(v)}판 놀았어요`:null},
   'penguin-ice':()=>{const v=B('penguinRounds');return v?`${n(v)}판 놀았어요`:null},
   'fruit-bell':()=>{const v=B('fruitBellGames');return v?`${n(v)}판 놀았어요`:null},
+  'yut-play':()=>{const v=B('yutGames');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},

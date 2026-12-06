@@ -3,6 +3,8 @@
  *   const PT = Party(D, { key:'hippo', recKey:'hippoRounds',
  *     onRound(){ 판 새로 깔기 }, onBot(p){ 컴퓨터 친구 차례: 생각한 뒤 직접 수를 두고 PT.next() 또는 PT.finish(i) },
  *     onTitle(){ 처음 화면으로 돌아갈 때 }, endTitle(p,rule){ 결과 제목 }, myTurn:'내 차례! …', theirTurn:n=>n+' 차례!' });
+ *   noPass:true  여럿이 해도 "기기를 넘겨 주세요" 화면을 안 띄워요 (숨길 카드가 없는 게임)
+ *   PT.win(i)  i번이 이겼어요 (먼저 끝내면 이기는 게임)
  *   PT.canAct()  사람이 지금 눌러도 되는지 / PT.next() 다음 사람 / PT.finish(i) i번이 걸렸어요(규칙에 따라 점수)
  *   PT.say(t) 안내 글 / PT.left(t) 아래 글 / PT.big(t) 가운데 큰 글 / PT.cur() 지금 사람
  * data.json 에서 쓰는 것: title, intro, modes[{name,humans,bots}], players[{name,c}], bots[{name,c,e}], rules{lose,win}(없으면 규칙 버튼 없음) */
@@ -53,7 +55,7 @@
     P.turnStart = function () {
       var p = P.cur(); P.chips();
       if (p.bot) { P.say(p.e + ' ' + p.name + ' 생각 중…'); o.onBot && o.onBot(p); return; }
-      if (P.humans() > 1 && P.lastHuman !== -1 && P.lastHuman !== P.turn) {
+      if (!o.noPass && P.humans() > 1 && P.lastHuman !== -1 && P.lastHuman !== P.turn) {
         P.say(''); setT($('ptPassT'), p.name + ' 차례!'); $('ptPassT').style.color = p.c; $('ptPass').hidden = false; P.state = 'pass'; return;
       }
       P.lastHuman = P.turn; P.say(P.humans() > 1 ? (o.theirTurn ? o.theirTurn(p.name) : p.name + ' 차례!') : (o.myTurn || '내 차례!')); snd('select');
@@ -80,6 +82,18 @@
         $('ptEndE').textContent = happy ? '🎉' : '😆';
         $('ptEnd').hidden = false; snd(happy ? 'win' : 'lose');
       }, delay == null ? 2000 : delay);
+    };
+    // i 번이 이겼어요 (윷놀이·카드처럼 먼저 끝내면 이기는 게임). 이긴 사람이 ⭐1.
+    P.win = function (i, delay, sub) {
+      if (P.state === 'over' || P.state === 'title') return;
+      P.state = 'over'; P.say(''); var p = P.ps[i]; p.score++; P.starter = (i + 1) % P.ps.length; P.rounds++;
+      try { var k = o.key + '.total', t = (+localStorage.getItem(k) || 0) + 1; localStorage.setItem(k, t); if (o.recKey && Arcade.record) Arcade.record(o.recKey, t); } catch (_) {}
+      setTimeout(function () {
+        P.chips(); var solo = P.humans() === 1, happy = !(solo && p.bot);
+        setT($('ptEndT'), solo && !p.bot ? '내가 이겼어요!' : (p.bot ? p.e + ' ' : '') + p.name + ' 승리!');
+        setT($('ptEndS'), sub || (happy ? '⭐1개! 축하해요.' : '아깝다! 한 판 더 해 봐요.'));
+        $('ptEndE').textContent = happy ? '🏆' : '😆'; $('ptEnd').hidden = false; snd(happy ? 'win' : 'lose');
+      }, delay == null ? 1200 : delay);
     };
     P.title = function () {
       P.state = 'title'; P.ps = []; $('ptPlayers').innerHTML = ''; P.say(''); P.left('');
