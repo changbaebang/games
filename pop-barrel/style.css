@@ -1,0 +1,32 @@
+/* VOICE: 두근두근 조마조마, 그러다 뿅! 하고 웃음
+   IDEA: 통에 장난감 칼을 꽂다가 숨은 구멍에서 뽁이가 튀어나와요
+   PICTURE: 따뜻한 방 탁자 위 나무 통 하나, 가운데 크게
+   COLOUR and TYPE: 크림·살구 바탕, 나무 갈색, 칼 손잡이는 알록달록 / Jua
+   LAYOUT: 위 사람들 줄, 가운데 통, 아래 안내 */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffe8cc;font-family:'Jua',system-ui,sans-serif;color:#4a3020;user-select:none;-webkit-user-select:none;touch-action:none}
+#game{position:fixed;inset:0}#game canvas{display:block}
+#players{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center}
+.pl{background:#fff;border-radius:14px;padding:4px 10px;font-size:16px;border:3px solid var(--c);display:flex;gap:6px;align-items:center;transition:transform .2s;white-space:nowrap}
+.pl.on{transform:scale(1.12);background:var(--c);color:#fff}
+.pl.out{opacity:.4}
+#msg{position:fixed;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 46px);transform:translateX(-50%);font-size:clamp(18px,4.6vw,26px);background:rgba(255,255,255,.85);border-radius:14px;padding:4px 14px;z-index:5;white-space:nowrap;pointer-events:none}
+#msg:empty{display:none}
+#left{position:fixed;left:50%;bottom:calc(44px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:17px;background:rgba(255,255,255,.75);border-radius:12px;padding:3px 12px;z-index:5;pointer-events:none}
+#left:empty{display:none}
+#big{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(0);font-size:clamp(60px,18vw,120px);color:#ff5a8a;-webkit-text-stroke:5px #fff;paint-order:stroke;z-index:7;pointer-events:none}
+#big.on{animation:big 1.6s ease-out forwards}
+@keyframes big{0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg)}20%{transform:translate(-50%,-50%) scale(1.25) rotate(8deg)}35%{transform:translate(-50%,-50%) scale(1) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+.help{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:13px;background:rgba(255,255,255,.6);padding:4px 12px;border-radius:10px;pointer-events:none;z-index:5;white-space:nowrap}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;z-index:10;padding:12px;background:rgba(90,50,20,.35)}
+.overlay[hidden]{display:none}
+.card{background:#fff;border-radius:22px;padding:18px 20px;max-width:440px;width:100%;max-height:calc(100dvh - 20px);overflow:auto;text-align:center;box-shadow:0 8px 0 #d88a4a}
+.card h1{font-size:42px;margin:0 0 6px;color:#e8703a;font-weight:400}
+.card h2{font-size:30px;margin:0 0 6px;color:#e8703a;font-weight:400}
+.card p{margin:4px 0 10px;font-size:16px;color:#6a5040}.small{font-size:13px}
+.huge{font-size:56px;margin:0!important;line-height:1.1}
+.btn{font:inherit;font-size:19px;border:0;border-radius:14px;padding:11px 18px;background:#ff8a4a;color:#fff;box-shadow:0 5px 0 #c85a2a;cursor:pointer;min-height:50px;width:100%}
+.btn.soft{background:#fff0e0;box-shadow:0 5px 0 #e8c4a0;color:#4a3020}.btn:active{transform:translateY(3px)}
+.btns{display:grid;gap:10px;margin-top:8px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:14px}.rule span{font-size:16px}.rule .btn{font-size:15px;min-height:44px;padding:8px 10px}
+@media (max-width:520px){#players{flex-wrap:nowrap;gap:4px}.pl{font-size:13px;padding:3px 6px;border-width:2px}.pl.on{transform:scale(1.06)}#msg{font-size:17px;top:calc(max(8px,env(safe-area-inset-top)) + 38px)}}

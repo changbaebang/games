@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>통통 뽁이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<script src="../common/arcade3d.js"></script>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="game"></div>
+<div id="players"></div>
+<div id="msg"></div>
+<div id="left"></div>
+<div id="big"></div>
+<div class="help">구멍을 눌러 칼 꽂기 · 끌어서 통 돌리기</div>
+<div class="overlay" id="titleOv"><div class="card">
+  <h1>통통 뽁이</h1>
+  <p>통 속에서 뽁이가 쿨쿨 자요. 돌아가며 구멍에 장난감 칼을 꽂아요. 어느 구멍에서 <b>뿅!</b> 하고 튀어나올지 몰라요!</p>
+  <div id="modes" class="btns"></div>
+  <div class="rule"><span>규칙</span><button id="ruleBtn" class="btn soft"></button></div>
+  <p class="small"><a href="../" style="color:#8a7a9a">← 게임 목록으로</a></p>
+</div></div>
+<div class="overlay" id="passOv" hidden><div class="card"><p class="huge" id="passE">🗡️</p><h2 id="passT"></h2><p>기기를 넘겨 주세요!</p><div class="btns"><button class="btn" id="passBtn">내 차례 시작</button></div></div></div>
+<div class="overlay" id="endOv" hidden><div class="card"><p class="huge">🎉</p><h2 id="endT"></h2><p id="endS"></p><div class="btns"><button class="btn" id="againBtn">한 판 더!</button><button class="btn soft" id="homeBtn">처음 화면</button></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body></html>

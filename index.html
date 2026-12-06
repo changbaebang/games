@@ -408,6 +408,21 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>알록달록 밤친구들</h2><p>밤이 되면 장난감 친구들이 깨어나요! 뭉실이·더듬이·쌩쌩이·쏙쏙이·펄럭이·반짝눈·쿵쿵이 몰래 살금살금 물건을 모으고, 위험하면 상자에 쏙 숨어요. 연구소·놀이공원·학교 세 장, 마지막 밤엔 열쇠로 탈출!</p>
       <div class="tags"><span>3D</span><span>숨바꼭질</span><span>1·2·3장</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./pop-barrel/" style="--c:#ff8a4a">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#ffe8cc"/><ellipse cx="160" cy="185" rx="150" ry="24" fill="#ffe08a"/>
+      <path d="M110 80 L210 80 L204 180 L116 180 Z" fill="#d8843a"/><rect x="106" y="76" width="108" height="10" rx="5" fill="#7a4a22"/><rect x="110" y="118" width="100" height="7" fill="#7a4a22"/><rect x="113" y="152" width="94" height="7" fill="#7a4a22"/>
+      <rect x="130" y="98" width="16" height="7" fill="#3a2010"/><rect x="172" y="98" width="16" height="7" fill="#3a2010"/><rect x="150" y="134" width="16" height="7" fill="#3a2010"/>
+      <rect x="196" y="133" width="50" height="5" fill="#dfe6f0" transform="rotate(-15 196 133)"/><rect x="236" y="116" width="6" height="20" fill="#ffd23f" transform="rotate(-15 236 116)"/><rect x="243" y="117" width="22" height="8" rx="4" fill="#3a8aff" transform="rotate(-15 243 117)"/>
+      <rect x="70" y="140" width="50" height="5" fill="#dfe6f0" transform="rotate(12 70 140)"/><rect x="60" y="130" width="22" height="8" rx="4" fill="#ff5a5a" transform="rotate(12 60 130)"/>
+      <circle cx="160" cy="48" r="30" fill="#ffb070"/><ellipse cx="132" cy="52" rx="9" ry="17" fill="#a8603a"/><ellipse cx="188" cy="52" rx="9" ry="17" fill="#a8603a"/><ellipse cx="160" cy="58" rx="13" ry="9" fill="#fff4e8"/><circle cx="160" cy="54" r="4" fill="#4a2a1a"/>
+      <circle cx="149" cy="42" r="5" fill="#fff"/><circle cx="171" cy="42" r="5" fill="#fff"/><circle cx="149" cy="43" r="3" fill="#2a1a10"/><circle cx="171" cy="43" r="3" fill="#2a1a10"/>
+      <path d="M136 26 L176 10 L184 30 Z" fill="#5a8aff"/><circle cx="178" cy="9" r="5" fill="#ffe066"/>
+      <text x="236" y="56" font-size="34" font-family="sans-serif" fill="#ff5a8a" stroke="#fff" stroke-width="3" paint-order="stroke">뿅!</text>
+    </svg>
+    <div class="info"><h2>통통 뽁이</h2><p>통 속에서 잠든 뽁이! 돌아가며 구멍에 장난감 칼을 꽂아요. 어느 구멍에서 뿅! 튀어나올지 몰라 두근두근. 컴퓨터 친구와 하거나 2~4명이 한 기기로 돌아가며 해요.</p>
+      <div class="tags"><span>3D</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -988,7 +1003,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 77개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 78개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1025,6 +1040,7 @@ const REC={
   'key-escape':()=>{const v=B('keyEscapes');return v?`${n(v)}번 탈출`:null},
   'dino-grow':()=>{const v=B('dinoBest');return v?`최고 크기 ${n(v)}`:null},
   'color-night':()=>{const v=B('colorNightNights');return v?`${n(v)}밤 성공`:null},
+  'pop-barrel':()=>{const v=B('popBarrelRounds');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},
