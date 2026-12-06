@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>통통 배구</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<link rel="stylesheet" href="../common/party.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="cv"></canvas>
+<div id="pads">
+  <div class="pad" id="padL"><button data-p="0" data-k="l">◀</button><button data-p="0" data-k="r">▶</button><button data-p="0" data-k="j" class="j">⤴</button><button data-p="0" data-k="h" class="h">💥</button></div>
+  <div class="pad" id="padR"><button data-p="1" data-k="l">◀</button><button data-p="1" data-k="r">▶</button><button data-p="1" data-k="j" class="j">⤴</button><button data-p="1" data-k="h" class="h">💥</button></div>
+</div>
+<div class="help" id="help"></div>
+<button id="homeBtn2" aria-label="처음 화면">✕</button>
+<div class="ptOv" id="titleOv"><div class="ptCard">
+  <h1>통통 배구</h1>
+  <p>공이 내 쪽 바닥에 떨어지면 안 돼요! 점프해서 공중에서 <b>💥 치기</b>를 누르면 스파이크! 아래(↓)를 누르고 치면 더 세게 내리꽂아요. 먼저 <b id="winN"></b>점이면 이겨요.</p>
+  <div class="lv" id="levels"></div>
+  <div class="ptBtns"><button class="ptBtn" id="soloBtn">🤖 컴퓨터 친구와</button><button class="ptBtn soft" id="duoBtn">👫 둘이서 (한 기기)</button></div>
+  <p class="ptSmall">키보드: 혼자 ←→ 움직이기 · ↑ 점프 · Z/Space 치기 / 둘이서 왼쪽 A·D·W·F, 오른쪽 ←·→·↑·Enter</p>
+  <p class="ptSmall"><a href="../">← 게임 목록으로</a></p>
+</div></div>
+<div class="ptOv" id="endOv" hidden><div class="ptCard"><p class="ptHuge" id="endE">🏆</p><h2 id="endT"></h2><p id="endS"></p><div class="ptBtns"><button class="ptBtn" id="againBtn">한 판 더!</button><button class="ptBtn soft" id="homeBtn">처음 화면</button></div></div></div>
+<script src="game.js"></script>
+</body></html>

@@ -1,0 +1,95 @@
+{
+ "_설명": "통통 배구 설정. 옆에서 보는 배구예요. 공이 내 쪽 바닥에 떨어지면 상대가 1점, 상대 쪽에 떨어지면 내가 1점. 점프해서 공중에서 치기 버튼을 누르면 스파이크! 먼저 win 점을 내면 이겨요. 좌표는 가로 480, 세로 300 기준이에요.",
+ "_필드": {
+  "win": "이기는 점수",
+  "court": "코트",
+  "court.w": "가로",
+  "court.h": "세로",
+  "court.ground": "바닥 높이(y)",
+  "court.netH": "네트 높이 (바닥에서)",
+  "court.netW": "네트 두께",
+  "ball": "공",
+  "ball.r": "공 반지름",
+  "ball.g": "공이 떨어지는 힘",
+  "ball.bounce": "공이 몸에 맞고 튀는 힘",
+  "ball.max": "공 가장 빠른 빠르기",
+  "player": "선수",
+  "player.r": "선수 몸 반지름",
+  "player.speed": "걷는 빠르기",
+  "player.jump": "점프 힘",
+  "player.g": "선수가 떨어지는 힘",
+  "spike": "스파이크",
+  "spike.power": "스파이크 공 빠르기",
+  "spike.reach": "스파이크가 닿는 거리",
+  "spike.cool": "스파이크 다시 쓰는 초",
+  "chars": "선수 모양 (왼쪽, 오른쪽)",
+  "chars[].name": "이름",
+  "chars[].c": "몸 색",
+  "chars[].c2": "배 색",
+  "chars[].ear": "귀 모양 (long 토끼귀, round 곰귀)",
+  "levels": "컴퓨터 친구 실력",
+  "levels[].name": "버튼 이름",
+  "levels[].react": "공을 보고 움직이는 늦음 (초)",
+  "levels[].spike": "스파이크를 노리는 확률",
+  "levels[].err": "자리를 잘못 잡는 정도"
+ },
+ "win": 11,
+ "court": {
+  "w": 480,
+  "h": 300,
+  "ground": 268,
+  "netH": 96,
+  "netW": 8
+ },
+ "ball": {
+  "r": 17,
+  "g": 520,
+  "bounce": 330,
+  "max": 620
+ },
+ "player": {
+  "r": 27,
+  "speed": 230,
+  "jump": 430,
+  "g": 980
+ },
+ "spike": {
+  "power": 560,
+  "reach": 58,
+  "cool": 0.35
+ },
+ "chars": [
+  {
+   "name": "통통 토끼",
+   "c": "#ffb8d0",
+   "c2": "#fff4f8",
+   "ear": "long"
+  },
+  {
+   "name": "뭉치 곰",
+   "c": "#c8946a",
+   "c2": "#ffe8d0",
+   "ear": "round"
+  }
+ ],
+ "levels": [
+  {
+   "name": "🐣 쉬움",
+   "react": 0.32,
+   "spike": 0.25,
+   "err": 28
+  },
+  {
+   "name": "🐥 보통",
+   "react": 0.18,
+   "spike": 0.55,
+   "err": 12
+  },
+  {
+   "name": "🦅 어려움",
+   "react": 0.08,
+   "spike": 0.85,
+   "err": 4
+  }
+ ]
+}

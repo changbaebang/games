@@ -1,0 +1,26 @@
+/* VOICE: 통! 뿅! 스파이크! 깔깔 모래사장 배구
+   IDEA: 옆에서 보는 1:1 배구, 점프해서 때리기
+   PICTURE: 파란 하늘 아래 모래 코트, 가운데 네트, 토끼와 곰
+   COLOUR and TYPE: 하늘 파랑, 모래 노랑, 분홍 토끼·갈색 곰 / Jua
+   LAYOUT: 위 가운데 코트 화면, 아래 양쪽 버튼 */
+:root{--pt-ac:#ff8a3a;--pt-ac2:#c85a1a;--pt-ink:#3a2a10;--pt-soft:#fff4e0;--pt-soft2:#f0d0a0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#8ad0ff;font-family:'Jua',system-ui,sans-serif;color:#3a2a10;user-select:none;-webkit-user-select:none;touch-action:none}
+#cv{position:fixed;left:50%;transform:translateX(-50%);top:max(6px,env(safe-area-inset-top));border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+#pads{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(2,auto);gap:8px;pointer-events:auto}
+.pad button{width:68px;height:62px;border-radius:16px;border:0;font:inherit;font-size:26px;background:rgba(255,255,255,.85);color:#3a2a10;box-shadow:0 4px 0 rgba(0,0,0,.15);touch-action:none}
+.pad button.on{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15);background:#ffe066}
+.pad .j{background:#cfe9ff}.pad .h{background:#ffd0b0}
+body.solo #padL .j,body.solo #padL .h,body.solo #padR button[data-k=l],body.solo #padR button[data-k=r]{display:none}
+body.solo #padL{grid-template-columns:repeat(2,auto)}body.solo #padR{grid-template-columns:repeat(2,auto)}
+body.solo #padR .j,body.solo #padR .h{width:84px;height:84px;font-size:32px}
+body.duo .pad button{width:58px;height:54px;font-size:22px}
+@media (pointer:fine){#pads{display:none}}
+.help{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:13px;background:rgba(255,255,255,.6);padding:4px 12px;border-radius:10px;pointer-events:none;white-space:nowrap}
+@media (pointer:coarse){.help{display:none}}
+#homeBtn2{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.2);color:#fff;font:inherit;font-size:18px;z-index:8}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}
+.lv button{font:inherit;font-size:15px;border:3px solid #ff8a3a;border-radius:12px;background:#fff;color:#3a2a10;min-height:44px}
+.lv button.on{background:#ff8a3a;color:#fff}
+body.port::after{content:'📱 가로로 돌리면 더 크게 보여요';position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:14px;background:rgba(255,255,255,.7);border-radius:10px;padding:3px 10px;white-space:nowrap}

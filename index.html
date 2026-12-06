@@ -599,6 +599,18 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>조각 퍼즐 경주</h2><p>조각을 끌어다 돌리고 뒤집어서 모양 판을 빈틈없이 채워요! 컴퓨터 친구보다 먼저 채우면 💎 보석을 많이 받아요. 여럿이면 같은 문제를 차례로 풀어 시간을 겨뤄요.</p>
       <div class="tags"><span>퍼즐</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./volley-jump/" style="--c:#ff8a3a">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#8ad0ff"/><rect y="160" width="320" height="40" fill="#ffe28a"/><rect x="156" y="98" width="8" height="62" fill="#fff"/><rect x="153" y="94" width="14" height="6" fill="#ff6a6a"/>
+      <ellipse cx="60" cy="60" rx="30" ry="14" fill="#fff"/><ellipse cx="250" cy="44" rx="26" ry="12" fill="#fff"/>
+      <g><ellipse cx="80" cy="96" rx="7" ry="18" fill="#ffb8d0" transform="rotate(-15 80 96)"/><ellipse cx="100" cy="96" rx="7" ry="18" fill="#ffb8d0" transform="rotate(15 100 96)"/><circle cx="90" cy="134" r="27" fill="#ffb8d0"/><ellipse cx="94" cy="143" rx="16" ry="13" fill="#fff4f8"/><circle cx="90" cy="128" r="3" fill="#2a2050"/><circle cx="104" cy="128" r="3" fill="#2a2050"/></g>
+      <g><circle cx="216" cy="70" r="9" fill="#c8946a"/><circle cx="250" cy="70" r="9" fill="#c8946a"/><circle cx="233" cy="88" r="27" fill="#c8946a"/><ellipse cx="229" cy="97" rx="16" ry="13" fill="#ffe8d0"/><circle cx="221" cy="82" r="3" fill="#2a2050"/><circle cx="235" cy="82" r="3" fill="#2a2050"/></g>
+      <circle cx="190" cy="56" r="15" fill="#fff" stroke="#ffb83a" stroke-width="3"/><path d="M176 56 Q190 62 204 56" stroke="#3a8aff" stroke-width="3" fill="none"/>
+      <text x="200" y="36" font-size="18" font-family="sans-serif" fill="#ff5a3a">스파이크!</text>
+    </svg>
+    <div class="info"><h2>통통 배구</h2><p>옆에서 보는 1:1 모래사장 배구! 점프해서 공중에서 치면 스파이크, 아래를 누르고 치면 더 세게 내리꽂아요. 컴퓨터 친구(쉬움·보통·어려움)나 둘이서 한 기기로 해요.</p>
+      <div class="tags"><span>스포츠</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1179,7 +1191,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 93개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 94개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1232,6 +1244,7 @@ const REC={
   'wall-block':()=>{const v=B('wallBlockGames');return v?`${n(v)}판 놀았어요`:null},
   'stick-drop':()=>{const v=B('stickDropGames');return v?`${n(v)}판 놀았어요`:null},
   'piece-race':()=>{const v=B('pieceRaceGames');return v?`${n(v)}게임 했어요`:null},
+  'volley-jump':()=>{const v=B('volleyWins');return v?`${n(v)}번 이겼어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},
