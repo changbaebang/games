@@ -38,15 +38,42 @@ function buildMap(i){grid.fill(0);burn.fill(0);
     if(k==='tree'){for(let y=0;y<4;y++)setV(x,y,z,'T');for(let y=4;y<6;y++)for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)setV(x+dx,y,z+dz,'L');setV(x,6,z,'L')}
     else if(k==='hill'){const w=b[3],d=b[4],h=b[5];for(let l=0;l<h;l++)for(let xx=x+l;xx<x+w-l;xx++)for(let zz=z+l;zz<z+d-l;zz++)setV(xx,l,zz,'d')}
     else if(k==='trailer'){for(let y=0;y<3;y++)for(let xx=x;xx<x+6;xx++)for(let zz=z;zz<z+4;zz++){const edge=xx===x||xx===x+5||zz===z||zz===z+3;if(edge)setV(xx,y,zz,y===1&&zz===z+3&&xx>x&&xx<x+5?'G':'W')}for(const zz of [z+1,z+2])for(const y of [0,1])setV(x,y,zz,0);for(let xx=x;xx<x+6;xx++)for(let zz=z;zz<z+4;zz++)setV(xx,3,zz,'W');setV(x+6,0,z+1,'W');setV(x+6,0,z+2,'W');setV(x+7,0,z+1,0)}
+    else if(k==='bunker'){// 흙 언덕 속 돌방: 지붕이 돌이라 별똥별·회오리·지진에 튼튼해요
+      const w=b[3],d=b[4];for(let y=0;y<=3;y++)for(let xx=x;xx<x+w;xx++)for(let zz=z;zz<z+d;zz++){const edge=xx===x||xx===x+w-1||zz===z||zz===z+d-1;if(y===3||edge)setV(xx,y,zz,'#')}
+      const cx=x+Math.floor(w/2);for(const dx of [-1,0])for(const y of [0,1])setV(cx+dx,y,z+d-1,0);
+      for(let l=0;l<2;l++)for(let xx=x+l;xx<x+w-l;xx++)for(let zz=z+l;zz<z+d-l-1;zz++)setV(xx,4+l,zz,'d');
+      for(const dx of [-2,1])for(let y=0;y<3;y++)setV(cx+dx,y,z+d,'#');for(const dx of [-2,-1,0,1])setV(cx+dx,3,z+d,'#')}
+    else if(k==='cave'){// 돌 언덕 속 굴 (앞뒤로 뚫려 있어요)
+      const w=b[3],d=b[4],h=b[5];for(let l=0;l<h;l++)for(let xx=x+l;xx<x+w-l;xx++)for(let zz=z;zz<z+d;zz++)setV(xx,l,zz,'#');
+      const cx=x+Math.floor(w/2);for(let zz=z;zz<z+d;zz++)for(const dx of [-1,0])for(let y=0;y<3;y++)setV(cx+dx,y,zz,0);
+      for(let zz=z+2;zz<z+d-2;zz++)for(const dx of [-3,-2,1,2]){const xx=cx+dx,hc=Math.min(xx-x,x+w-1-xx)+1;if(Math.min(hc,h)>=5)for(let y=0;y<3;y++)setV(xx,y,zz,0)}}
+    else if(k==='tower'||k==='treehouse'){// 나선 계단을 빙글빙글 올라가는 탑 (treehouse 는 나무라 불에 타요)
+      const h=b[3],tree=k==='treehouse',core=tree?'T':'#',step=tree?'W':'#';for(let y=0;y<=h+(tree?0:0);y++)for(const dx of [0,1])for(const dz of [0,1])setV(x+dx,y,z+dz,core);
+      const ring=[];for(let i=-1;i<=2;i++)ring.push([i,-1]);for(let i=0;i<=2;i++)ring.push([2,i]);for(let i=1;i>=-1;i--)ring.push([i,2]);for(let i=1;i>=0;i--)ring.push([-1,i]);
+      for(let s=0;s<h;s++){const [dx,dz]=ring[s%ring.length];setV(x+dx,s,z+dz,step)}
+      const top=h;for(let dx=-2;dx<=3;dx++)for(let dz=-2;dz<=3;dz++)setV(x+dx,top,z+dz,tree?'W':'#');
+      for(let s=h-3;s<h;s++){const [dx,dz]=ring[s%ring.length];setV(x+dx,top,z+dz,0)}
+      for(let dx=-2;dx<=3;dx++)for(let dz=-2;dz<=3;dz++){const edge=dx===-2||dx===3||dz===-2||dz===3;if(edge&&(dx+dz)%2===0)setV(x+dx,top+1,z+dz,tree?'W':'#')}
+      for(const [dx,dz] of [[-2,-2],[3,-2],[-2,3],[3,3]])for(let y=top+1;y<top+4;y++)setV(x+dx,y,z+dz,tree?'T':'W');
+      for(let dx=-2;dx<=3;dx++)for(let dz=-2;dz<=3;dz++)setV(x+dx,top+4,z+dz,tree?'L':'W');if(tree)for(let dx=-1;dx<=2;dx++)for(let dz=-1;dz<=2;dz++)setV(x+dx,top+5,z+dz,'L')}
+    else if(k==='bridge'){// 높은 다리: 위는 물을 피하고, 밑은 비를 피해요
+      const len=b[3],h=b[4],ax=b[5]==='z';const P=(a,c,y,t)=>ax?setV(x+c,y,z+a,t):setV(x+a,y,z+c,t);
+      for(let a=0;a<len;a++)for(let c=0;c<3;c++)P(a,c,h,'W');for(let a=0;a<len;a+=4)for(const c of [0,2])for(let y=0;y<h;y++)P(a,c,y,'#');
+      for(let a=0;a<len;a++)for(const c of [0,2])if(a%2===0)P(a,c,h+1,'W');
+      for(let s=1;s<=h;s++){for(let c=0;c<3;c++){P(-s,c,h-s,'#');P(len-1+s,c,h-s,'#')}}}
+    else if(k==='wall'){// 돌담·방파제: 모래바람과 파도를 막아요
+      const len=b[3],ax=b[4]==='z',h=b[5]||3;for(let a=0;a<len;a++)for(let y=0;y<h;y++)ax?setV(x,y,z+a,'#'):setV(x+a,y,z,'#')}
     else if(k==='house'){const w=b[3],d=b[4],fl=b[5],m=b[6];const slab=m==='#'?'#':'W';
       for(let f=0;f<fl;f++){const base=f*5;for(let y=base;y<base+4;y++)for(let xx=x;xx<x+w;xx++)for(let zz=z;zz<z+d;zz++){const edge=xx===x||xx===x+w-1||zz===z||zz===z+d-1;if(!edge)continue;let t=m;if(f>0&&y===base+1&&(xx+zz)%3===0)t='G';setV(xx,y,zz,t)}
         if(f===0){const cx=x+Math.floor(w/2);for(const dx of [-1,0])for(const y of [0,1,2]){setV(cx+dx,y,z,0);setV(cx+dx,y,z+d-1,0)}}
         for(let xx=x;xx<x+w;xx++)for(let zz=z;zz<z+d;zz++)setV(xx,base+4,zz,slab);
-        if(f<fl-1){const dir=f%2===0?1:-1,sx=dir>0?x+1:x+w-2,sz=z+d-3;for(let s=0;s<4;s++)for(let y=base;y<=base+s;y++)for(const dz of [0,1])setV(sx+dir*s,y,sz+dz,slab==='#'?'#':'W');for(let s=1;s<=4;s++)for(const dz of [0,1])setV(sx+dir*s,base+4,sz+dz,0)}}
+        if(f<fl-1){const dir=f%2===0?1:-1,sx=dir>0?x+1:x+w-2,sz=f%2===0?z+d-3:z+1,st=slab==='#'?'#':'W';for(let s=0;s<5;s++)for(let y=base;y<=base+s;y++)for(const dz of [0,1])setV(sx+dir*s,y,sz+dz,st);for(let s=1;s<=3;s++)for(const dz of [0,1])setV(sx+dir*s,base+4,sz+dz,0)}}
       const top=fl*5-1;for(let xx=x;xx<x+w;xx++)for(let zz=z;zz<z+d;zz++)if(xx===x||xx===x+w-1||zz===z||zz===z+d-1)if((xx+zz)%2===0)setV(xx,top+1,zz,m==='#'?'#':'B')}}
   rebuild()}
 function lowAt(x,z){const vx=Math.floor(x),vz=Math.floor(z);for(let y=0;y<YM-2;y++)if(!solidV(vx,y,vz)&&!solidV(vx,y+1,vz))return y;return 0}
 function topAt(x,z){const vx=Math.floor(x),vz=Math.floor(z);for(let y=YM-1;y>=0;y--)if(solidV(vx,y,vz)&&!solidV(vx,y+1,vz)&&!solidV(vx,y+2,vz))return y+1;return 0}
+function behindWall(e,dir){const vx=Math.floor(e.x),vz=Math.floor(e.z),vy=Math.floor(e.y+.8);for(let k=1;k<=8;k++)if(getT(vx-dir*k,vy,vz)==='#'&&getT(vx-dir*k,vy+1,vz)==='#')return true;return sturdy(e)}
+function sturdy(e){const vx=Math.floor(e.x),vz=Math.floor(e.z);for(let y=Math.floor(e.y+1.8);y<YM;y++){const t=getT(vx,y,vz);if(t==='#'||t==='d')return true}return false}
 function roofed(e){const vx=Math.floor(e.x),vz=Math.floor(e.z);for(let y=Math.floor(e.y+1.8);y<YM;y++){const t=getT(vx,y,vz);if(t&&t!=='L')return true}return false}
 
 // ---------- 생물
@@ -107,15 +134,15 @@ function updDis(dt){
   if(waterY!=null&&waterT!=null){if(floodHold>0){floodHold-=dt;if(floodHold<=0)waterT=-1}waterY+=clamp(waterT-waterY,-1.2*dt,.9*dt);if(waterY<-.4&&waterT<0){waterY=null;waterT=null}}
   if(lavaY!=null)lavaY+=clamp(lavaT-lavaY,-dt,.06*dt);
   if(wave){wave.x+=wave.sp*wave.dir*dt;const cx=Math.floor(wave.x+wave.dir*2);for(let z=-HN;z<HN;z++)for(let y=0;y<wave.h;y++)if(Math.random()<dt*6)breakV(cx,y,z,2);
-    for(const e of ents)if(!e.dead&&!e.hitWave&&Math.abs(e.x-wave.x)<2.4&&e.y<wave.h-.5){e.hitWave=true;hurt(e,35,'쓰나미');e.vx=wave.dir*14;e.vy=6;if(e.me)shake=.4}
+    for(const e of ents)if(!e.dead&&!e.hitWave&&Math.abs(e.x-wave.x)<2.4&&e.y<wave.h-.5&&!behindWall(e,wave.dir)){e.hitWave=true;hurt(e,35,'쓰나미');e.vx=wave.dir*14;e.vy=6;if(e.me)shake=.4}
     if(Math.abs(wave.x)>HN+14){wave=null;waterY=-.5;waterT=3.5;floodHold=12}}
   if(dis.has('quake')){shake=Math.max(shake,.12);quakeT-=dt;if(quakeT<=0){quakeT=.1;for(let k=0;k<5;k++){const x=Math.floor(rand(-HN,HN)),y=Math.floor(rand(0,YM)),z=Math.floor(rand(-HN,HN));if(getT(x,y,z))breakV(x,y,z,1)}}for(const e of ents)if(e.on&&Math.random()<dt*2)e.vy=3}
   if(dis.has('meteor')){if(Math.random()<dt*1.2){const al=ents.filter(e=>!e.dead);let tx=rand(-HN+2,HN-2),tz=rand(-HN+2,HN-2);if(al.length&&Math.random()<.35){const e=pick(al);tx=e.x+rand(-2,2);tz=e.z+rand(-2,2)}const ty=topAt(tx,tz);const ring=new THREE.Mesh(new THREE.RingGeometry(2.2,2.7,24),new THREE.MeshBasicMaterial({color:0xff3a3a,transparent:true,opacity:.8,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(tx,ty+.05,tz);scene.add(ring);const ball=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xff8a3a}));ball.scale.setScalar(1.6);scene.add(ball);meteors.push({tx,ty,tz,t:1.5,ring,ball})}
     for(const m of meteors){m.t-=dt;const k=Math.max(0,m.t/1.5);m.ball.position.set(m.tx+k*14,m.ty+k*40,m.tz+k*6);m.ring.material.opacity=.4+.4*Math.sin(time*16);if(m.t<=0&&!m.done){m.done=true;scene.remove(m.ring);scene.remove(m.ball);const cx=Math.floor(m.tx),cy=Math.floor(m.ty),cz=Math.floor(m.tz);for(let dy=-2;dy<=2;dy++)for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++)if(dx*dx+dy*dy+dz*dz<=5)breakV(cx+dx,cy+dy,cz+dz,2);
-      for(const e of ents)if(Math.hypot(e.x-m.tx,e.y-m.ty,e.z-m.tz)<3)hurt(e,30,'별똥별');snd('boom');shake=Math.max(shake,.25);const b=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffb030,transparent:true,opacity:.8}));b.scale.setScalar(5);b.position.set(m.tx,m.ty+1,m.tz);fxObj(b,.35)}}meteors=meteors.filter(m=>!m.done)}
+      for(const e of ents)if(Math.hypot(e.x-m.tx,e.y-m.ty,e.z-m.tz)<3&&!sturdy(e))hurt(e,30,'별똥별');snd('boom');shake=Math.max(shake,.25);const b=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffb030,transparent:true,opacity:.8}));b.scale.setScalar(5);b.position.set(m.tx,m.ty+1,m.tz);fxObj(b,.35)}}meteors=meteors.filter(m=>!m.done)}
   if(tornado){tornado.t-=dt;if(tornado.t<=0){tornado.t=rand(2,4);const a=Math.random()*TAU;tornado.vx=Math.cos(a)*3.5;tornado.vz=Math.sin(a)*3.5}tornado.x=clamp(tornado.x+tornado.vx*dt,-HN+2,HN-2);tornado.z=clamp(tornado.z+tornado.vz*dt,-HN+2,HN-2);
     for(let k=0;k<6;k++){const x=Math.floor(tornado.x+rand(-2,2)),z=Math.floor(tornado.z+rand(-2,2)),y=Math.floor(rand(0,14));if(Math.random()<dt*25)breakV(x,y,z,3)}
-    for(const e of ents){if(e.dead)continue;const d=Math.hypot(e.x-tornado.x,e.z-tornado.z);if(d<2.6){e.vy=Math.max(e.vy,7);const a=Math.atan2(e.z-tornado.z,e.x-tornado.x)+1.4;e.vx+=Math.cos(a)*30*dt;e.vz+=Math.sin(a)*30*dt;hurt(e,12*dt,'회오리바람')}}}
+    for(const e of ents){if(e.dead||sturdy(e))continue;const d=Math.hypot(e.x-tornado.x,e.z-tornado.z);if(d<2.6){e.vy=Math.max(e.vy,7);const a=Math.atan2(e.z-tornado.z,e.x-tornado.x)+1.4;e.vx+=Math.cos(a)*30*dt;e.vz+=Math.sin(a)*30*dt;hurt(e,12*dt,'회오리바람')}}}
   if(dis.has('fire')){let n=0;for(let i=0;i<burn.length;i++){if(burn[i]<=0)continue;burn[i]+=dt;const x=i%N-HN,z=Math.floor(i/N)%N-HN,y=Math.floor(i/(N*N));
       if(Math.random()<dt*.5){const [dx,dy,dz]=pick([[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]);if(inB(x+dx,y+dy,z+dz)){const j=idx(x+dx,y+dy,z+dz);if(grid[j]&&FLAM.has(code[grid[j]-1])&&burn[j]<=0)burn[j]=.01}}
       if(burn[i]>8){grid[i]=0;burn[i]=0;dirty=true;continue}if(n<3000){M4.makeScale(1.08,1.08+Math.sin(time*10+i)*.1,1.08);M4.setPosition(x+.5,y+.55,z+.5);fireMesh.setMatrixAt(n++,M4)}
@@ -131,13 +158,13 @@ function updDis(dt){
     for(const b of bolts){b.t-=dt;b.cl.material.color.set(Math.sin(time*30)>0&&b.t<.6?0xfff0a0:0x4a4a5a);if(b.t<=0&&!b.done){b.done=true;scene.remove(b.cl);const ty=topAt(b.x,b.z);const bolt=cube(new THREE.MeshBasicMaterial({color:0xfff8a0}),.35,22-ty,.35,b.x,(22+ty)/2,b.z);fxObj(bolt,.25);fxFlash('rgba(255,255,220,.45)');
       for(const e of ents)if(!e.dead&&Math.hypot(e.x-b.x,e.z-b.z)<1.6&&!roofed(e))hurt(e,45,'번개');const vx=Math.floor(b.x),vz=Math.floor(b.z);for(let y=YM-1;y>=0;y--){const t=getT(vx,y,vz);if(t){if(FLAM.has(t)){burn[idx(vx,y,vz)]=.01;dis.add('fire')}break}}snd('zap');shake=Math.max(shake,.15)}}bolts=bolts.filter(b=>!b.done)}
   if(waterY!=null)for(const e of ents){if(e.dead)continue;if(e.y+1.45<waterY){e.air=Math.max(0,e.air-dt*14);if(e.air<=0)hurt(e,12*dt,'물에 빠짐')}else e.air=Math.min(100,e.air+dt*40)}
-  for(const b of debris){b.vy-=PS.gravity*dt;b.m.position.x+=b.vx*dt;b.m.position.y+=b.vy*dt;b.m.position.z+=b.vz*dt;b.m.rotation.x+=dt*4;b.t-=dt;for(const e of ents)if(!e.dead&&b.vy<-4&&Math.abs(b.m.position.x-e.x)<.8&&Math.abs(b.m.position.z-e.z)<.8&&b.m.position.y>e.y&&b.m.position.y<e.y+e.HT){hurt(e,8,'무너진 블록');b.t=0}if(b.m.position.y<0)b.t=Math.min(b.t,.2);if(b.t<=0)scene.remove(b.m)}debris=debris.filter(b=>b.t>0)}
+  for(const b of debris){b.vy-=PS.gravity*dt;b.m.position.x+=b.vx*dt;b.m.position.y+=b.vy*dt;b.m.position.z+=b.vz*dt;b.m.rotation.x+=dt*4;b.t-=dt;for(const e of ents)if(!e.dead&&!sturdy(e)&&b.vy<-4&&Math.abs(b.m.position.x-e.x)<.8&&Math.abs(b.m.position.z-e.z)<.8&&b.m.position.y>e.y&&b.m.position.y<e.y+e.HT){hurt(e,8,'무너진 블록');b.t=0}if(b.m.position.y<0)b.t=Math.min(b.t,.2);if(b.t<=0)scene.remove(b.m)}debris=debris.filter(b=>b.t>0)}
 function resetDis(){dis.clear();waterY=waterT=lavaY=lavaT=null;wave=tornado=null;for(const m of meteors){scene.remove(m.ring);scene.remove(m.ball)}for(const b of bolts)scene.remove(b.cl);for(const b of bombs)scene.remove(b.m);for(const b of debris)scene.remove(b.m);meteors=[];bolts=[];bombs=[];debris=[];floodHold=0;fireMesh.count=0;burn.fill(0)}
 
 // ---------- 동물 친구 생각
 function bestSpot(kind,e){let best={x:e.x,z:e.z},bs=-1e9;for(let i=0;i<50;i++){const x=rand(-HN+1,HN-1),z=rand(-HN+1,HN-1),y=topAt(x,z);let s=-Math.hypot(x-e.x,z-e.z)*.15;
-    if(kind==='high')s+=Math.min(y,4)*3-(y>6?12:0);if(kind==='roof'){const ly=lowAt(x,z);s+=roofed({x,y:ly,z})?20:-20}if(kind==='away'&&tornado)s+=Math.hypot(x-tornado.x,z-tornado.z)*.8;if(s>bs){bs=s;best={x,z}}}return best}
-function npcThink(e,dt){if(e.dead)return [0,0,false];if(state==='play'&&dis.size&&e.on&&safeNow(e)[0]&&!dis.has('quake')&&!dis.has('meteor')){e.think=Math.max(e.think,1);return [0,0,false]}e.think-=dt;if(e.think<=0){e.think=rand(2,4);let kind='wander';if(state==='play'){const ids=[...dis];if(ids.some(i=>i==='flood'||i==='tsunami'||i==='volcano'))kind='high';else if(ids.some(i=>['acid','snow','thunder','meteor','sand'].includes(i)))kind='roof';else if(ids.includes('tornado'))kind='away'}
+    if(kind==='high')s+=Math.min(y,4)*3-(y>6?12:0);if(kind==='roof'){const ly=lowAt(x,z);s+=roofed({x,y:ly,z})?20:-20}if(kind==='away'&&tornado)s+=Math.hypot(x-tornado.x,z-tornado.z)*.8;if(kind==='stone'){const ly=lowAt(x,z);s+=sturdy({x,y:ly,z})?30:(tornado?Math.hypot(x-tornado.x,z-tornado.z)*.5:-10)}if(s>bs){bs=s;best={x,z}}}return best}
+function npcThink(e,dt){if(e.dead)return [0,0,false];if(state==='play'&&dis.size&&e.on&&safeNow(e)[0]&&(sturdy(e)||!dis.has('quake')&&!dis.has('meteor'))){e.think=Math.max(e.think,1);return [0,0,false]}e.think-=dt;if(e.think<=0){e.think=rand(2,4);let kind='wander';if(state==='play'){const ids=[...dis];if(ids.some(i=>i==='flood'||i==='tsunami'||i==='volcano'))kind='high';else if(ids.some(i=>['acid','snow','thunder','sand'].includes(i)))kind='roof';else if(ids.some(i=>i==='tornado'||i==='meteor'||i==='quake'))kind=Math.random()<.7?'stone':(ids.includes('tornado')?'away':'roof')}
     const t=kind==='wander'?{x:clamp(e.x+rand(-6,6),-HN+1,HN-1),z:clamp(e.z+rand(-6,6),-HN+1,HN-1)}:bestSpot(kind,e);e.tx=t.x;e.tz=t.z}
   if(e.slideT>0){e.slideT-=dt;return [e.sdx,e.sdz,false]}
   let dx=e.tx-e.x,dz=e.tz-e.z;const d=Math.hypot(dx,dz);if(d<.6){dx=dz=0}else{dx/=d;dz/=d}
@@ -203,7 +230,7 @@ function update(dt){for(let i=timers.length-1;i>=0;i--){timers[i].t-=dt;if(timer
   if(window.__autoMe&&!P.dead){const [a,b,j]=npcThink(P,dt);physics(P,dt,a,b,j)}else if(P.dead){P.x+=mx*10*dt;P.z+=mz*10*dt;P.y=clamp(P.y+(jump?8:0)*dt,0,30);P.vy=0}else physics(P,dt,mx,mz,jump);
   for(const e of npcs){const [a,b,j]=npcThink(e,dt);if(!e.dead)physics(e,dt,a,b,j)}
   shake=Math.max(0,shake-dt);dotT=Math.max(0,dotT-dt);if(state==='play'&&ents.every(e=>e.dead))stT=Math.min(stT,.5);hud()}
-function safeNow(e){let ok=true,why='';for(const id of dis){if(id==='flood'&&waterT!=null&&e.y+1.45<waterT){ok=false;why='더 높은 곳으로!'}if(id==='tsunami'&&wave&&e.y<wave.h-.5){ok=false;why='아주 높은 곳으로!'}if((id==='acid'||id==='snow'||id==='thunder')&&!roofed(e)){ok=false;why='지붕 아래로!'}if(id==='volcano'&&e.y<lavaT-.3){ok=false;why='높은 곳으로!'}if(id==='tornado'&&tornado&&Math.hypot(e.x-tornado.x,e.z-tornado.z)<9){ok=false;why='회오리에서 멀리!'}if(id==='sand'){const vx=Math.floor(e.x),vz=Math.floor(e.z),vy=Math.floor(e.y+.8);let sh=false;for(let k=1;k<=5;k++)if(solidV(vx-k,vy,vz)){sh=true;break}if(!sh){ok=false;why='벽 뒤로 숨어요!'}}if(id==='fire'&&e.burnT>0){ok=false;why='불에서 멀리!'}}return [ok,why]}
+function safeNow(e){let ok=true,why='';for(const id of dis){if(id==='flood'&&waterT!=null&&e.y+1.45<waterT){ok=false;why='더 높은 곳으로!'}if(id==='tsunami'&&wave&&e.y<wave.h-.5){ok=false;why='아주 높은 곳으로!'}if((id==='acid'||id==='snow'||id==='thunder')&&!roofed(e)){ok=false;why='지붕 아래로!'}if(id==='volcano'&&e.y<lavaT-.3){ok=false;why='높은 곳으로!'}if(id==='tornado'&&tornado&&!sturdy(e)&&Math.hypot(e.x-tornado.x,e.z-tornado.z)<9){ok=false;why='회오리에서 멀리! 돌 대피소·동굴도 좋아요'}if(id==='tsunami'&&wave&&e.y<wave.h-.5&&behindWall(e,wave.dir)){ok=true;why=''}if(id==='meteor'&&!sturdy(e)&&e.on&&meteors.some(m=>Math.hypot(e.x-m.tx,e.z-m.tz)<3)){ok=false;why='빨간 동그라미에서 나와요! 돌 지붕 아래면 안전해요'}if(id==='sand'){const vx=Math.floor(e.x),vz=Math.floor(e.z),vy=Math.floor(e.y+.8);let sh=false;for(let k=1;k<=5;k++)if(solidV(vx-k,vy,vz)){sh=true;break}if(!sh){ok=false;why='벽 뒤로 숨어요!'}}if(id==='fire'&&e.burnT>0){ok=false;why='불에서 멀리!'}}return [ok,why]}
 function hud(){$('hpFill').style.width=Math.max(0,P.hp)+'%';setT($('ptTxt'),S.pts);setT($('aliveTxt'),ents.filter(e=>!e.dead).length+'/'+ents.length);
   const ds=curDis.map(i=>DIS[i]);setT($('stage'),state==='warn'?'⚠️ '+ds.map(d=>d.icon+' '+d.name).join(' + ')+' · '+Math.ceil(stT):state==='play'?ds.map(d=>d.icon).join('')+' 버텨요! '+Math.ceil(stT)+'초':'');
   const uw=waterY!=null&&P.y+1.45<waterY&&!P.dead;$('airBox').hidden=!(uw||P.air<100)||P.dead;$('airFill').style.width=P.air+'%';$('coldBox').hidden=!dis.has('snow')||P.dead;$('coldFill').style.width=P.cold+'%';
@@ -229,5 +256,5 @@ buildMap(0);dressUp();
 let last=performance.now();
 function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;time+=dt;update(dt);render(dt);requestAnimationFrame(frame)}
 toTitle();requestAnimationFrame(frame);
-window.__ds={P:()=>P,get ents(){return ents},get state(){return state},keys,S,closePanel,get curDis(){return curDis},startBtn:()=>$('startBtn').onclick(),forceDis:ids=>{curDis=ids},get paused(){return paused},buildMap,topAt,roofed,solidV,physics:(e,dt,a,b,j)=>physics(e,dt,a,b,j)};
+window.__ds={P:()=>P,get ents(){return ents},get state(){return state},keys,S,closePanel,get curDis(){return curDis},startBtn:()=>$('startBtn').onclick(),forceDis:ids=>{curDis=ids},get paused(){return paused},buildMap,topAt,roofed,sturdy,behindWall,getT,solidV,physics:(e,dt,a,b,j)=>physics(e,dt,a,b,j)};
 });

@@ -6,7 +6,7 @@
 
 ## 한눈에 보기
 
-자연재해 살아남기(3D) 설정. size 섬 크기(칸), maps 지도(build 건물 목록: house x,z,넓이,깊이,층수,재료 / tree x,z / hill x,z,넓이,깊이,높이 / trailer x,z), disasters 재난 11가지(warn 경고, tip 살아남는 법), round 경고·재난·결과·대기 시간(초), double 두 재난 확률, reward 점수, shop 상점.
+자연재해 살아남기(3D) 설정. size 섬 크기(칸), maps 지도(build 구조물 목록 — house x,z,넓이,깊이,층수,재료 / tree x,z / hill x,z,넓이,깊이,높이 / trailer x,z / bunker x,z,넓이,깊이: 흙 언덕 속 돌 대피소 / cave x,z,넓이,깊이,높이: 앞뒤로 뚫린 돌 동굴 / tower x,z,높이: 나선 계단 돌 전망탑 / treehouse x,z,높이: 나선 계단 나무 위 집(불에 타요) / bridge x,z,길이,높이,방향(x/z): 높은 다리와 그 밑 / wall x,z,길이,방향(x/z),높이: 돌담·방파제), disasters 재난 11가지(warn 경고, tip 살아남는 법), round 경고·재난·결과·대기 시간(초), double 두 재난 확률, reward 점수, shop 상점. 돌(#)·흙 지붕 아래는 별똥별·회오리·지진 조각에 안전하고, 돌담 뒤는 쓰나미 파도를 막아요.
 
 3D 게임이에요. `view3d` 는 공통 3D 설정이에요. 자세한 뜻은 [3D 공통 설명](../docs/3D.md#datajson-의-view3d)에 있어요.
 
@@ -40,15 +40,15 @@
 | &nbsp;&nbsp;`npcs[].name` | 글 | `"토토"` | 이름 |
 | &nbsp;&nbsp;`npcs[].c` | 글 | `"#f4ecec"` | 색 |
 | &nbsp;&nbsp;`npcs[].ear` | 글 | `"long"` | 귀 모양 |
-| `maps` | 묶음 목록 (6개) |  | 지도 목록 |
-| &nbsp;&nbsp;`maps[].name` | 글 | `"행복한 집"` | 이름 |
-| &nbsp;&nbsp;`maps[].build` | 목록 (5개) | `[["house", -6, -5, 12, 10, 2, "B"], ["tr…` | 건물 목록: house x |
+| `maps` | 묶음 목록 (8개) |  | 지도 목록 |
+| &nbsp;&nbsp;`maps[].name` | 글 | `"행복한 마을"` | 이름 |
+| &nbsp;&nbsp;`maps[].build` | 목록 (7개) | `[["house", -6, -6, 12, 10, 2, "B"], ["bu…` | 구조물 목록 (house 집, tree 나무, hill 언덕, trailer 캠핑카, bunker 돌 대피소, cave 동굴, tower 전망탑, treehouse 나무 위 집, bridge 높은 다리, wall 돌담·방파제) |
 | `disasters` | 묶음 목록 (11개) |  | 재난 목록 |
 | &nbsp;&nbsp;`disasters[].id` | 글 | `"flood"` | 구별하는 이름(바꾸면 저장 기록이 이어지지 않아요) |
 | &nbsp;&nbsp;`disasters[].name` | 글 | `"홍수"` | 이름 |
 | &nbsp;&nbsp;`disasters[].icon` | 글 | `"🌊"` | 아이콘(이모지) |
 | &nbsp;&nbsp;`disasters[].warn` | 글 | `"홍수가 와요!"` | 경고 |
-| &nbsp;&nbsp;`disasters[].tip` | 글 | `"높은 곳으로 올라가요! 물속에서는 숨이 줄어요"` | 살아남는 법) |
+| &nbsp;&nbsp;`disasters[].tip` | 글 | `"높은 곳(탑·나무 위 집·다리 위)으로 올라가요! 물속에서는 숨이 줄어요"` | 살아남는 법) |
 | &nbsp;&nbsp;`disasters[].flood` | 숫자 | `8` | 홍수 물 높이 |
 | `shop` | 묶음 목록 (5개) |  | 가게 물건 목록 |
 | &nbsp;&nbsp;`shop[].id` | 글 | `"apple"` | 구별하는 이름(바꾸면 저장 기록이 이어지지 않아요) |
