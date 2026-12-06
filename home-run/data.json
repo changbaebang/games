@@ -1,0 +1,152 @@
+{
+ "_설명": "딱딱 야구 설정. 경기(innings 회, 3아웃마다 공격·수비가 바뀌어요)와 홈런 더비(공 derby 개 중 홈런 많이)가 있어요. 칠 때는 공이 홈에 올 때 맞춰 치기! 던질 때는 공 종류와 자리를 골라요. 길이 단위는 미터.",
+ "_필드": {
+  "innings": "경기 회 수",
+  "derby": "홈런 더비 공 수",
+  "pitches": "공 종류",
+  "pitches[].id": "이름표",
+  "pitches[].name": "이름",
+  "pitches[].e": "아이콘",
+  "pitches[].time": "홈까지 걸리는 초 (클수록 느려요)",
+  "pitches[].bend": "옆으로 휘는 정도",
+  "pitches[].drop": "아래로 떨어지는 정도",
+  "window": "치기 타이밍",
+  "window.perfect": "딱 맞는 범위 (초)",
+  "window.good": "잘 맞는 범위 (초)",
+  "window.ok": "맞기는 하는 범위 (초)",
+  "fence": "홈런 담장 거리",
+  "levels": "컴퓨터 친구 실력",
+  "levels[].name": "이름",
+  "levels[].zone": "컴퓨터 투수가 스트라이크를 던질 확률",
+  "levels[].swing": "컴퓨터 타자가 스트라이크에 칠 확률",
+  "levels[].chase": "컴퓨터 타자가 볼에 칠 확률",
+  "levels[].power": "컴퓨터 타자 힘 (잘 맞힐 확률)",
+  "levels[].guess": "컴퓨터 타자가 공 종류를 맞힐 확률",
+  "modes": "놀이 방법",
+  "modes[].name": "버튼 이름",
+  "modes[].kind": "game 경기, derby 홈런 더비",
+  "modes[].level": "컴퓨터 친구 실력 번호",
+  "modes[].humans": "홈런 더비 사람 수 (차례로)",
+  "bot": "컴퓨터 친구",
+  "bot.name": "이름",
+  "bot.e": "이모지",
+  "bot.c": "색",
+  "players": "사람 이름과 색",
+  "players[].name": "이름",
+  "players[].c": "색"
+ },
+ "innings": 3,
+ "derby": 10,
+ "pitches": [
+  {
+   "id": "fast",
+   "name": "빠른 공",
+   "e": "🔥",
+   "time": 0.95,
+   "bend": 0,
+   "drop": 0
+  },
+  {
+   "id": "curve",
+   "name": "휘는 공",
+   "e": "🌀",
+   "time": 1.15,
+   "bend": 0.45,
+   "drop": 0.25
+  },
+  {
+   "id": "slow",
+   "name": "느린 공",
+   "e": "🐢",
+   "time": 1.45,
+   "bend": 0,
+   "drop": 0.15
+  }
+ ],
+ "window": {
+  "perfect": 0.045,
+  "good": 0.09,
+  "ok": 0.15
+ },
+ "fence": 75,
+ "levels": [
+  {
+   "name": "🐣 쉬움",
+   "zone": 0.85,
+   "swing": 0.6,
+   "chase": 0.35,
+   "power": 0.35,
+   "guess": 0.3
+  },
+  {
+   "name": "🐥 보통",
+   "zone": 0.75,
+   "swing": 0.72,
+   "chase": 0.28,
+   "power": 0.5,
+   "guess": 0.4
+  },
+  {
+   "name": "🦅 어려움",
+   "zone": 0.7,
+   "swing": 0.82,
+   "chase": 0.2,
+   "power": 0.62,
+   "guess": 0.5
+  }
+ ],
+ "modes": [
+  {
+   "name": "⚾ 경기 · 컴퓨터 친구와 (쉬움)",
+   "kind": "game",
+   "level": 0
+  },
+  {
+   "name": "⚾ 경기 · 컴퓨터 친구와 (보통)",
+   "kind": "game",
+   "level": 1
+  },
+  {
+   "name": "⚾ 경기 · 컴퓨터 친구와 (어려움)",
+   "kind": "game",
+   "level": 2
+  },
+  {
+   "name": "💥 홈런 더비 (혼자)",
+   "kind": "derby",
+   "humans": 1
+  },
+  {
+   "name": "💥 홈런 더비 (둘이서 차례로)",
+   "kind": "derby",
+   "humans": 2
+  }
+ ],
+ "bot": {
+  "name": "곰돌이",
+  "e": "🐻",
+  "c": "#a8743a"
+ },
+ "players": [
+  {
+   "name": "1번",
+   "c": "#ff5a5a"
+  },
+  {
+   "name": "2번",
+   "c": "#3a8aff"
+  }
+ ],
+ "view3d": {
+  "_설명": "3D 화면 설정 (docs/3D.md).",
+  "fov": {
+   "land": 50,
+   "port": 68
+  },
+  "far": 400,
+  "camera": {
+   "dist": 0,
+   "pitch": 0
+  }
+ }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>딱딱 야구</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<script src="../common/arcade3d.js"></script>
+<link rel="stylesheet" href="../common/party.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="game"></div>
+<div id="sb"><div id="line"></div><div id="cnt"></div><div id="bases"><i class="b2"></i><i class="b3"></i><i class="b1"></i></div></div>
+<div id="msg"></div>
+<div id="toast"></div>
+<div id="zone" hidden></div>
+<div id="pitchUI" hidden><div id="ptypes"></div><p id="pHint">공 종류를 고르고, 위 네모에서 던질 곳을 눌러요</p></div>
+<button id="swingBtn" hidden>⚾ 치기!</button>
+<button id="homeBtn2" aria-label="처음 화면">✕</button>
+<div class="ptOv" id="titleOv"><div class="ptCard">
+  <h1>딱딱 야구</h1>
+  <p><b>칠 때</b>는 공이 홈에 딱 올 때 ⚾ 치기 (화면 어디든 눌러도 돼요). <b>던질 때</b>는 공 종류를 고르고 던질 곳을 눌러요. 3회 경기 또는 홈런 더비!</p>
+  <div class="ptBtns" id="modes"></div>
+  <p class="ptSmall" id="best"></p>
+  <p class="ptSmall"><a href="../">← 게임 목록으로</a></p>
+</div></div>
+<div class="ptOv" id="passOv" hidden><div class="ptCard"><p class="ptHuge">⚾</p><h2 id="passT"></h2><p>기기를 넘겨 주세요!</p><div class="ptBtns"><button class="ptBtn" id="passBtn">시작!</button></div></div></div>
+<div class="ptOv" id="endOv" hidden><div class="ptCard"><p class="ptHuge" id="endE">🏆</p><h2 id="endT"></h2><p id="endS"></p><div class="ptBtns"><button class="ptBtn" id="againBtn">한 판 더!</button><button class="ptBtn soft" id="homeBtn">처음 화면</button></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body></html>

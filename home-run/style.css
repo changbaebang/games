@@ -1,0 +1,32 @@
+/* VOICE: 딱! 날아간다~ 홈런!
+   IDEA: 타이밍 맞춰 치고, 공 골라 던지는 3회 야구
+   PICTURE: 포수 뒤에서 보는 야구장, 초록 잔디와 흙 내야, 멀리 담장
+   COLOUR and TYPE: 잔디 초록, 흙 주황, 하늘 파랑, 전광판 남색 / Jua
+   LAYOUT: 위 전광판(점수·볼카운트·주자), 가운데 투수와 공, 아래 치기 버튼 또는 공 고르기 */
+:root{--pt-ac:#e85a3a;--pt-ac2:#a83a1a;--pt-ink:#2a1a10;--pt-soft:#fff0e8;--pt-soft2:#f0c8b0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#7ac8ff;font-family:'Jua',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+#game{position:fixed;inset:0}#game canvas{display:block}
+#sb{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(20,30,60,.85);border-radius:14px;padding:6px 12px;z-index:5;pointer-events:none;white-space:nowrap}
+#sb:empty{display:none}#line{font-size:16px}#cnt{font-size:15px;color:#ffe066}
+#bases{position:relative;width:34px;height:30px}#bases i{position:absolute;width:11px;height:11px;transform:rotate(45deg);background:rgba(255,255,255,.25);border:1.5px solid #fff}
+#bases .b2{left:11px;top:1px}#bases .b3{left:1px;top:12px}#bases .b1{left:21px;top:12px}#bases i.on{background:#ffe066}
+#msg{position:fixed;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 54px);transform:translateX(-50%);background:rgba(255,255,255,.92);color:#2a1a10;border-radius:14px;padding:4px 14px;font-size:clamp(15px,4.2vw,20px);z-index:5;pointer-events:none;white-space:nowrap}
+#msg:empty{display:none}
+#toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:clamp(34px,11vw,72px);color:#fff;-webkit-text-stroke:5px #a83a1a;paint-order:stroke;pointer-events:none;z-index:7;opacity:0;white-space:nowrap}
+#toast.on{animation:tst 1.5s ease-out}
+@keyframes tst{0%{opacity:0;scale:.5}15%{opacity:1;scale:1.2}75%{opacity:1;scale:1}100%{opacity:0}}
+#zone{position:fixed;z-index:4;display:grid;grid-template-columns:1fr repeat(3,1fr) 1fr;grid-template-rows:1fr repeat(3,1fr) 1fr;gap:3px}
+#zone[hidden]{display:none}
+#zone button{border:0;border-radius:6px;background:rgba(255,255,255,.35);font:inherit;color:#fff;font-size:12px;cursor:pointer}
+#zone button.in{background:rgba(255,255,255,.55);border:2px solid #fff}#zone button.out{background:rgba(255,120,100,.3)}
+#zone button:active{background:#ffe066}
+#pitchUI{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;text-align:center}
+#pitchUI[hidden]{display:none}
+#ptypes{display:flex;gap:8px;justify-content:center}
+#ptypes button{font:inherit;font-size:17px;border:0;border-radius:14px;padding:8px 12px;min-height:50px;background:#fff;color:#2a1a10;box-shadow:0 4px 0 #c8a890}
+#ptypes button.on{background:#e85a3a;color:#fff;box-shadow:0 4px 0 #a83a1a}
+#pHint{margin:6px 0 0;font-size:13px;background:rgba(20,30,60,.6);border-radius:10px;padding:3px 10px}
+#swingBtn{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;font:inherit;font-size:28px;border:0;border-radius:24px;padding:14px 40px;background:#e85a3a;color:#fff;box-shadow:0 6px 0 #a83a1a}
+#swingBtn[hidden]{display:none}#swingBtn:active{transform:translate(-50%,4px);box-shadow:0 2px 0 #a83a1a}
+#homeBtn2{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:18px;z-index:8}
