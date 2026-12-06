@@ -1,0 +1,10 @@
+/* VOICE: 톡… 톡… 풍덩! 깔깔
+   IDEA: 얼음 위 펭귄, 돌아가며 얼음을 깨다 펭귄이 빠지면 걸려요
+   PICTURE: 파란 물 위 주황 틀, 하얀 얼음판 가운데 펭귄
+   COLOUR and TYPE: 하늘 바다 파랑, 얼음 하양, 틀 주황 / Jua
+   LAYOUT: 위 사람들 줄, 가운데 얼음판, 아래 안내 (공통 Party 화면) */
+:root{--pt-ac:#3a9ae8;--pt-ac2:#1a6ab0;--pt-ink:#1a3050;--pt-soft:#e8f6ff;--pt-soft2:#b8d8f0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe8ff;font-family:'Jua',system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#game{position:fixed;inset:0}#game canvas{display:block}
+.help{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:13px;color:#1a3050;background:rgba(255,255,255,.6);padding:4px 12px;border-radius:10px;pointer-events:none;z-index:5;white-space:nowrap}

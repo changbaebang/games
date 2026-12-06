@@ -449,6 +449,18 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>흔들 탑 빼기</h2><p>나무 블록 탑에서 돌아가며 블록을 쏙 빼서 맨 위에 올려요. 와르르 무너뜨리면 걸려요! 블록을 고르면 얼마나 흔들릴지 얼굴로 알려 줘요.</p>
       <div class="tags"><span>3D</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./penguin-ice/" style="--c:#3a9ae8">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#bfe8ff"/><ellipse cx="160" cy="185" rx="160" ry="30" fill="#4ab0f0"/>
+      <path d="M70 120 L160 80 L250 120 L160 165 Z" fill="#ff8a5a"/><path d="M84 120 L160 88 L236 120 L160 156 Z" fill="#d8f4ff"/>
+      <g stroke="#9ad0f0" stroke-width="1.5"><line x1="103" y1="112" x2="179" y2="148"/><line x1="122" y1="104" x2="198" y2="140"/><line x1="141" y1="96" x2="217" y2="132"/><line x1="103" y1="128" x2="179" y2="96"/><line x1="122" y1="136" x2="198" y2="104"/><line x1="141" y1="144" x2="217" y2="112"/></g>
+      <path d="M200 128 L218 120 L236 128 L218 136 Z" fill="#4ab0f0"/><path d="M110 128 L128 120 L146 128 L128 136 Z" fill="#4ab0f0"/>
+      <ellipse cx="160" cy="92" rx="18" ry="22" fill="#2a3a6a"/><ellipse cx="160" cy="98" rx="12" ry="15" fill="#fff"/><circle cx="160" cy="66" r="14" fill="#2a3a6a"/><circle cx="155" cy="64" r="2.5" fill="#fff"/><circle cx="165" cy="64" r="2.5" fill="#fff"/><path d="M157 70 L163 70 L160 75 Z" fill="#ffaa3a"/><rect x="148" y="50" width="24" height="8" rx="3" fill="#ffe066"/><circle cx="160" cy="48" r="4" fill="#ff5a7a"/>
+      <rect x="226" y="60" width="8" height="34" fill="#c8945a" transform="rotate(30 230 77)"/><rect x="212" y="52" width="26" height="14" rx="4" fill="#ff5a5a" transform="rotate(30 225 59)"/>
+    </svg>
+    <div class="info"><h2>펭귄 얼음 톡톡</h2><p>얼음 위에 펭귄 뒤뚱이가 서 있어요. 돌아가며 망치로 얼음을 하나씩 톡! 틀에 이어지지 않은 얼음은 같이 떨어져요. 뒤뚱이가 풍덩 빠지면 걸려요.</p>
+      <div class="tags"><span>3D</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1029,7 +1041,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 80개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 81개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1069,6 +1081,7 @@ const REC={
   'pop-barrel':()=>{const v=B('popBarrelRounds');return v?`${n(v)}판 놀았어요`:null},
   'hippo-teeth':()=>{const v=B('hippoRounds');return v?`${n(v)}판 놀았어요`:null},
   'wobble-tower':()=>{const v=B('wobbleRounds');return v?`${n(v)}판 놀았어요`:null},
+  'penguin-ice':()=>{const v=B('penguinRounds');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},
