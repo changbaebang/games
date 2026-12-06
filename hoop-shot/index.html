@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>슛슛 농구</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<script src="../common/arcade3d.js"></script>
+<link rel="stylesheet" href="../common/party.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="game"></div>
+<div id="hud"><div id="who"></div><div id="sc"><b id="score">0</b><span id="fire"></span></div><div id="tm"></div><div id="botSc"></div></div>
+<div id="toast"></div>
+<div class="help" id="help">밑에서 위로 쓱 밀어서 던져요 · 세게 밀면 멀리, 옆으로 밀면 옆으로</div>
+<button id="homeBtn2" aria-label="처음 화면">✕</button>
+<div class="ptOv" id="titleOv"><div class="ptCard">
+  <h1>슛슛 농구</h1>
+  <p>화면을 <b>밑에서 위로 쓱</b> 밀면 공을 던져요! 60초 동안 골을 많이 넣어요. 3골 연속이면 🔥 불꽃 모드로 점수가 2배! 시간이 지나면 골대가 움직여요.</p>
+  <div class="ptBtns" id="modes"></div>
+  <p class="ptSmall" id="best"></p>
+  <p class="ptSmall"><a href="../">← 게임 목록으로</a></p>
+</div></div>
+<div class="ptOv" id="passOv" hidden><div class="ptCard"><p class="ptHuge">🏀</p><h2 id="passT"></h2><p>기기를 넘겨 주세요!</p><div class="ptBtns"><button class="ptBtn" id="passBtn">시작!</button></div></div></div>
+<div class="ptOv" id="endOv" hidden><div class="ptCard"><p class="ptHuge" id="endE">🏆</p><h2 id="endT"></h2><div id="rank"></div><div class="ptBtns"><button class="ptBtn" id="againBtn">한 판 더!</button><button class="ptBtn soft" id="homeBtn">처음 화면</button></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body></html>
