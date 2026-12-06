@@ -22,42 +22,42 @@
 | &nbsp;&nbsp;`rooms[].walls` | 묶음 목록 (4개) |  | 벽 4개 (◀ ▶ 로 돌아봐요) |
 | &nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].name` | 글 | `"문 쪽"` | 벽 이름 |
 | &nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items` | 묶음 목록 (4개) |  | 벽에 있는 물건 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].id` | 글 | `"door"` | 구별하는 이름(바꾸면 저장 기록이 이어지지 않아요) |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].e` | 글 | `"🚪"` | 이모지 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].x` | 숫자 | `50` | 가로 위치 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].y` | 숫자 | `52` | 세로(높이) 위치 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].s` | 숫자 | `34` |  |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].label` | 글 | `"방문"` | 표시 글 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].act` | 묶음 (3개 항목) |  |  |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].unless` | 글 | `"open"` | 로 보이거나 바뀌어요 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].id` | 글 | `"door"` | 물건 이름표 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].e` | 글 | `"🚪"` | 그림(이모지) 또는 글 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].x` | 숫자 | `50` | 가로 자리 (%) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].y` | 숫자 | `52` | 세로 자리 (%) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].s` | 숫자 | `34` | 크기 (화면 짧은 쪽의 %) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].label` | 글 | `"방문"` | 물건 이름 (아래에 작게) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].act` | 묶음 (3개 항목) |  | 눌렀을 때 할 일 (say 말, zoom 가까이 보기, take 가방에 넣기, need 가방 물건 쓰기+then/fail, lock 자물쇠+then, flag 깃발, exit 나가기, if 깃발이 있으면/else 없으면) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].walls[].items[].unless` | 글 | `"open"` | 이 깃발이 생기면 사라져요 |
 | &nbsp;&nbsp;`rooms[].views` | 묶음 (4개 항목) |  | 가까이 본 화면 (이름표 → name 이름, bg 바탕색, items 물건) |
 | &nbsp;&nbsp;&nbsp;&nbsp;`rooms[].views.<이름>` | 이름별 4개 | `drawer, poster, under, basket` | 이름마다 같은 모양의 값 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].views.<이름>.name` | 글 | `"책상 서랍"` | 이름 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].views.<이름>.items` | 묶음 목록 (2개) |  | )이 있고 |
 | &nbsp;&nbsp;`rooms[].items` | 묶음 (1개 항목) |  | 가방에 넣는 물건 (이름표 → 이름·그림·설명) |
-| &nbsp;&nbsp;&nbsp;&nbsp;`rooms[].items.flashlight` | 묶음 (3개 항목) |  |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;`rooms[].items.flashlight` | 묶음 (3개 항목) |  | 가방 물건 |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].items.flashlight.name` | 글 | `"손전등"` | 이름 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].items.flashlight.e` | 글 | `"🔦"` | 이모지 |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].items.flashlight.desc` | 글 | `"깜깜한 곳을 비춰요"` | 설명 글 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].items.flashlight.e` | 글 | `"🔦"` | 그림 |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`rooms[].items.flashlight.desc` | 글 | `"깜깜한 곳을 비춰요"` | 설명 |
 | &nbsp;&nbsp;`rooms[].hints` | 묶음 목록 (3개) |  | 힌트 (unless 깃발이 아직 없을 때 보여요) |
 | &nbsp;&nbsp;&nbsp;&nbsp;`rooms[].hints[].unless` | 글 | `"got_flashlight"` | 이 깃발이 생기면 다음 힌트로 |
 | &nbsp;&nbsp;&nbsp;&nbsp;`rooms[].hints[].t` | 글 | `"책상을 눌러 서랍을 열어 봐요."` | 힌트 글 |
 | `colors` | 묶음 (5개 항목) |  | 색깔 자물쇠 색 (이름표 → 색) |
-| &nbsp;&nbsp;`colors.red` | 글 | `"#ff4a4a"` |  |
-| &nbsp;&nbsp;`colors.yellow` | 글 | `"#ffd23f"` |  |
-| &nbsp;&nbsp;`colors.green` | 글 | `"#3ac85a"` |  |
-| &nbsp;&nbsp;`colors.blue` | 글 | `"#3a7aff"` |  |
-| &nbsp;&nbsp;`colors.purple` | 글 | `"#a85ae8"` |  |
+| &nbsp;&nbsp;`colors.red` | 글 | `"#ff4a4a"` | 색 |
+| &nbsp;&nbsp;`colors.yellow` | 글 | `"#ffd23f"` | 색 |
+| &nbsp;&nbsp;`colors.green` | 글 | `"#3ac85a"` | 색 |
+| &nbsp;&nbsp;`colors.blue` | 글 | `"#3a7aff"` | 색 |
+| &nbsp;&nbsp;`colors.purple` | 글 | `"#a85ae8"` | 색 |
 | `shapes` | 묶음 (5개 항목) |  | 모양 자물쇠 모양 (이름표 → 그림) |
-| &nbsp;&nbsp;`shapes.circle` | 글 | `"⚪"` |  |
-| &nbsp;&nbsp;`shapes.triangle` | 글 | `"🔺"` |  |
-| &nbsp;&nbsp;`shapes.square` | 글 | `"🟥"` |  |
-| &nbsp;&nbsp;`shapes.star` | 글 | `"⭐"` |  |
-| &nbsp;&nbsp;`shapes.heart` | 글 | `"❤️"` |  |
+| &nbsp;&nbsp;`shapes.circle` | 글 | `"⚪"` | 모양 그림 |
+| &nbsp;&nbsp;`shapes.triangle` | 글 | `"🔺"` | 모양 그림 |
+| &nbsp;&nbsp;`shapes.square` | 글 | `"🟥"` | 모양 그림 |
+| &nbsp;&nbsp;`shapes.star` | 글 | `"⭐"` | 모양 그림 |
+| &nbsp;&nbsp;`shapes.heart` | 글 | `"❤️"` | 모양 그림 |
 | `arrows` | 묶음 (4개 항목) |  | 화살표 자물쇠 (이름표 → 그림) |
-| &nbsp;&nbsp;`arrows.up` | 글 | `"⬆️"` | 늘어나는 모양 |
-| &nbsp;&nbsp;`arrows.down` | 글 | `"⬇️"` |  |
-| &nbsp;&nbsp;`arrows.left` | 글 | `"⬅️"` |  |
-| &nbsp;&nbsp;`arrows.right` | 글 | `"➡️"` | 맞는 식 |
+| &nbsp;&nbsp;`arrows.up` | 글 | `"⬆️"` | 화살표 그림 |
+| &nbsp;&nbsp;`arrows.down` | 글 | `"⬇️"` | 화살표 그림 |
+| &nbsp;&nbsp;`arrows.left` | 글 | `"⬅️"` | 화살표 그림 |
+| &nbsp;&nbsp;`arrows.right` | 글 | `"➡️"` | 화살표 그림 |
 
-항목 47개 · 뜻이 적힌 항목 32개
+항목 47개 · 뜻이 적힌 항목 47개

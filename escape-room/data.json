@@ -18,7 +18,22 @@
   "rooms[].hints[].t": "힌트 글",
   "colors": "색깔 자물쇠 색 (이름표 → 색)",
   "shapes": "모양 자물쇠 모양 (이름표 → 그림)",
-  "arrows": "화살표 자물쇠 (이름표 → 그림)"
+  "arrows": "화살표 자물쇠 (이름표 → 그림)",
+  "rooms[].walls[].items[].id": "물건 이름표",
+  "rooms[].walls[].items[].e": "그림(이모지) 또는 글",
+  "rooms[].walls[].items[].x": "가로 자리 (%)",
+  "rooms[].walls[].items[].y": "세로 자리 (%)",
+  "rooms[].walls[].items[].s": "크기 (화면 짧은 쪽의 %)",
+  "rooms[].walls[].items[].label": "물건 이름 (아래에 작게)",
+  "rooms[].walls[].items[].unless": "이 깃발이 생기면 사라져요",
+  "rooms[].walls[].items[].act": "눌렀을 때 할 일 (say 말, zoom 가까이 보기, take 가방에 넣기, need 가방 물건 쓰기+then/fail, lock 자물쇠+then, flag 깃발, exit 나가기, if 깃발이 있으면/else 없으면)",
+  "rooms[].items.*": "가방 물건",
+  "rooms[].items.*.name": "이름",
+  "rooms[].items.*.e": "그림",
+  "rooms[].items.*.desc": "설명",
+  "colors.*": "색",
+  "shapes.*": "모양 그림",
+  "arrows.*": "화살표 그림"
  },
  "rooms": [
   {
