@@ -553,6 +553,18 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>사목 떨어뜨리기</h2><p>돌아가며 위에서 동전을 톡! 가로·세로·대각선으로 4개를 먼저 이으면 이겨요. 부엉이 컴퓨터 친구는 쉬움·보통·어려움이 있어요.</p>
       <div class="tags"><span>보드게임</span><span>수 읽기</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./code-tiles/" style="--c:#5a6ae8">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#2a3070"/>
+      <g stroke-width="3"><rect x="62" y="30" width="38" height="54" rx="6" fill="#22253a" stroke="#5a5e80"/><rect x="108" y="30" width="38" height="54" rx="6" fill="#fafaff" stroke="#c8cce8"/><rect x="154" y="30" width="38" height="54" rx="6" fill="#22253a" stroke="#ffe066"/><rect x="200" y="30" width="38" height="54" rx="6" fill="#fafaff" stroke="#c8cce8"/></g>
+      <g font-family="sans-serif" font-size="28" text-anchor="middle"><text x="81" y="66" fill="#5a5e80">?</text><text x="127" y="66" fill="#c8cce8">?</text><text x="173" y="66" fill="#fff">7</text><text x="219" y="66" fill="#c8cce8">?</text></g>
+      <g stroke-width="3"><rect x="62" y="120" width="38" height="54" rx="6" fill="#fafaff" stroke="#c8cce8"/><rect x="108" y="120" width="38" height="54" rx="6" fill="#22253a" stroke="#5a5e80"/><rect x="154" y="120" width="38" height="54" rx="6" fill="#22253a" stroke="#5a5e80"/><rect x="200" y="120" width="38" height="54" rx="6" fill="#fafaff" stroke="#c8cce8"/></g>
+      <g font-family="sans-serif" font-size="28" text-anchor="middle"><text x="81" y="157" fill="#1a2050">1</text><text x="127" y="157" fill="#fff">4</text><text x="173" y="157" fill="#fff">8</text><text x="219" y="157" fill="#1a2050">10</text></g>
+      <text x="262" y="66" font-size="28" font-family="sans-serif">🔍</text>
+    </svg>
+    <div class="info"><h2>숫자 코드 맞히기</h2><p>작은 수부터 순서대로 놓인 상대의 숨은 숫자 타일을 추리해서 맞혀요. 맞히면 한 번 더, 틀리면 내 타일이 열려요. 마지막까지 숨은 타일이 남은 사람이 이겨요.</p>
+      <div class="tags"><span>추리</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1133,7 +1145,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 89개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 90개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1182,6 +1194,7 @@ const REC={
   'old-maid':()=>{const v=B('oldMaidGames');return v?`${n(v)}판 놀았어요`:null},
   'chicken-race':()=>{const v=B('chickenGames');return v?`${n(v)}판 놀았어요`:null},
   'four-drop':()=>{const v=B('fourDropGames');return v?`${n(v)}판 놀았어요`:null},
+  'code-tiles':()=>{const v=B('codeTileGames');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},
