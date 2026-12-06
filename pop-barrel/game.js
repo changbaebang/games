@@ -4,7 +4,7 @@ Arcade.boot(D=>{
 const snd=(...a)=>window.Arcade&&Arcade.play(...a);
 const $=id=>document.getElementById(id),TAU=Math.PI*2,rand=(a,b)=>a+Math.random()*(b-a);
 const setT=(el,v)=>{v=String(v);if(el.textContent!==v)el.textContent=v};
-const hasB=w=>{const c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0};const iga=w=>w+(hasB(w)?'이':'가');
+const hasB=w=>{const c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0};const iga=w=>w==='나'?'내가':w+(hasB(w)?'이':'가');
 const RULE_KEY='popBarrel.rule';let rule=(()=>{try{return localStorage.getItem(RULE_KEY)||'lose'}catch(_){return 'lose'}})();
 
 // ---------- three.js

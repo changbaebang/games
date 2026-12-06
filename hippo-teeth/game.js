@@ -39,7 +39,7 @@ const PT=Party(D,{key:'hippoTeeth',recKey:'hippoRounds',myTurn:'내 차례! 이�
   onRound(){sore=new Set();while(sore.size<D.sore)sore.add(Math.floor(Math.random()*D.teeth));for(const t of teeth){t.pressed=false;t.ty=0;t.m.material=lam('#ffffff')}openT=D.openAngle;eyes.open.visible=true;eyes.shut.visible=false;SORE_FACE.visible=false;PT.left('남은 이 '+D.teeth)},
   onBot(){botAim=null;busy=rand(D.botThink[0],D.botThink[1])},
   onTitle(){for(const t of teeth){t.pressed=false;t.ty=0;t.m.material=lam('#ffffff')}openT=D.openAngle;eyes.open.visible=true;eyes.shut.visible=false},
-  endTitle:p=>{const c=p.name.charCodeAt(p.name.length-1);return p.name+(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'이':'가')+' 아픈 이를 눌렀어요!'}});
+  endTitle:p=>{return PT.iga(p.name)+' 아픈 이를 눌렀어요!'}});
 function press(i){const t=teeth[i];if(!t||t.pressed||PT.state!=='play')return;t.pressed=true;t.ty=-.24;t.m.material=lam('#e8e0f0');snd('click');
   const left=teeth.filter(q=>!q.pressed).length;PT.left('남은 이 '+left);
   if(sore.has(i)){setTimeout(()=>{openT=0;shake=.5;snd('slam');PT.big('앙!','#ff5a8a');eyes.open.visible=false;eyes.shut.visible=true;t.m.material=lam('#ffb0c0');

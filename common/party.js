@@ -10,7 +10,7 @@
   window.Party = function (D, o) {
     var snd = function () { if (window.Arcade) Arcade.play.apply(null, arguments); };
     var hasB = function (w) { var c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
-    var iga = function (w) { return w + (hasB(w) ? '이' : '가'); };
+    var iga = function (w) { return w === '나' ? '내가' : w + (hasB(w) ? '이' : '가'); };
     var RK = o.key + '.rule', rule = 'lose';
     try { rule = localStorage.getItem(RK) || 'lose'; } catch (_) {}
     var wrap = document.createElement('div');
@@ -26,6 +26,7 @@
     var setT = function (el, v) { v = String(v); if (el.textContent !== v) el.textContent = v; };
     var P = { ps: [], turn: 0, state: 'title', starter: 0, lastHuman: -1, rounds: 0 };
     P.rule = function () { return rule; };
+    P.iga = iga;
     P.cur = function () { return P.ps[P.turn]; };
     P.humans = function () { return P.ps.filter(function (q) { return !q.bot; }).length; };
     P.canAct = function () { return P.state === 'play' && P.cur() && !P.cur().bot; };

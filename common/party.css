@@ -1,6 +1,6 @@
 /* Party 공통 화면 (common/party.js). 게임 style.css 에서 --pt-bg, --pt-ac, --pt-ac2, --pt-ink 로 색만 바꿔요. */
 :root{--pt-ac:#ff8a4a;--pt-ac2:#c85a2a;--pt-ink:#4a3020;--pt-soft:#fff0e0;--pt-soft2:#e8c4a0}
-#ptPlayers{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5;max-width:calc(100% - 110px);justify-content:center}
+#ptPlayers{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5;max-width:calc(100% - 16px);justify-content:center}
 .ptPl{background:#fff;color:var(--pt-ink);border-radius:14px;padding:4px 10px;font-size:16px;border:3px solid var(--c);white-space:nowrap;transition:transform .2s}
 .ptPl.on{transform:scale(1.1);background:var(--c);color:#fff}
 #ptMsg{position:fixed;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 46px);transform:translateX(-50%);font-size:clamp(17px,4.6vw,26px);background:rgba(255,255,255,.88);color:var(--pt-ink);border-radius:14px;padding:4px 14px;z-index:5;white-space:nowrap;pointer-events:none}
@@ -20,4 +20,4 @@
 .ptBtn.soft{background:var(--pt-soft);box-shadow:0 5px 0 var(--pt-soft2);color:var(--pt-ink)}.ptBtn:active{transform:translateY(3px)}
 .ptBtns{display:grid;gap:10px;margin-top:8px}
 .ptRule{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:14px}.ptRule[hidden]{display:none}.ptRule span{font-size:16px}.ptRule .ptBtn{font-size:15px;min-height:44px;padding:8px 10px}
-@media (max-width:520px){#ptPlayers{gap:4px}.ptPl{font-size:13px;padding:3px 6px;border-width:2px}.ptPl.on{transform:scale(1.06)}#ptMsg{font-size:17px;top:calc(max(8px,env(safe-area-inset-top)) + 38px)}}
+@media (max-width:520px){#ptPlayers{gap:3px}.ptPl{font-size:12px;padding:2px 5px;border-width:2px}.ptPl.on{transform:scale(1.06)}#ptMsg{font-size:17px;top:calc(max(8px,env(safe-area-inset-top)) + 38px)}}

@@ -1,0 +1,14 @@
+/* VOICE: 살살… 쏙! 와르르 깔깔
+   IDEA: 나무 블록 탑에서 하나씩 빼서 위에 올리기
+   PICTURE: 거실 탁자 위 높은 블록 탑, 빙 돌려 볼 수 있어요
+   COLOUR and TYPE: 하늘 크림 바탕, 나무색과 파스텔 블록 / Jua
+   LAYOUT: 위 사람들 줄, 가운데 탑, 아래 고른 블록과 빼기 버튼 (공통 Party 화면) */
+:root{--pt-ac:#e8903a;--pt-ac2:#b0602a;--pt-ink:#4a3020;--pt-soft:#fff0e0;--pt-soft2:#e8c4a0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#dff0ff;font-family:'Jua',system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#game{position:fixed;inset:0}#game canvas{display:block}
+.help{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:13px;color:#4a3020;background:rgba(255,255,255,.6);padding:4px 12px;border-radius:10px;pointer-events:none;z-index:5;white-space:nowrap}
+#pick{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:8px 10px 8px 14px;z-index:6;box-shadow:0 5px 0 #e8c4a0;white-space:nowrap;color:#4a3020;font-size:18px}
+#pick[hidden]{display:none}
+#pullBtn{font:inherit;font-size:19px;border:0;border-radius:12px;padding:8px 16px;background:#e8903a;color:#fff;box-shadow:0 4px 0 #b0602a;min-height:46px}
+#pullBtn:active{transform:translateY(3px)}

@@ -436,6 +436,19 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>하품 하마</h2><p>하마가 입을 쩌억 벌리고 하품해요. 돌아가며 이를 하나씩 꾹! 아픈 이를 누르면 앙! 하고 입을 닫아요. 컴퓨터 친구와 하거나 2~4명이 돌아가며 해요.</p>
       <div class="tags"><span>3D</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./wobble-tower/" style="--c:#e8903a">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#dff0ff"/><ellipse cx="160" cy="188" rx="140" ry="22" fill="#ffc08a"/>
+      <g stroke="#b08050" stroke-width="1.5"><rect x="128" y="160" width="64" height="16" fill="#e8c48a"/><rect x="128" y="144" width="20" height="16" fill="#c8e0a8"/><rect x="150" y="144" width="20" height="16" fill="#ffc8a8"/><rect x="172" y="144" width="20" height="16" fill="#e8c48a"/>
+      <rect x="128" y="128" width="64" height="16" fill="#e8c8f0"/><rect x="128" y="112" width="20" height="16" fill="#dcb47a"/><rect x="172" y="112" width="20" height="16" fill="#b8d8f0"/>
+      <rect x="128" y="96" width="64" height="16" fill="#f0d4a0"/><rect x="128" y="80" width="20" height="16" fill="#e8c48a"/><rect x="150" y="80" width="20" height="16" fill="#c8e0a8"/><rect x="172" y="80" width="20" height="16" fill="#ffc8a8"/>
+      <rect x="128" y="64" width="64" height="16" fill="#dcb47a"/><rect x="150" y="48" width="20" height="16" fill="#e8c8f0"/>
+      <rect x="200" y="106" width="60" height="16" fill="#ffe066" transform="rotate(-6 200 106)"/></g>
+      <text x="40" y="70" font-size="34" font-family="sans-serif">😬</text>
+    </svg>
+    <div class="info"><h2>흔들 탑 빼기</h2><p>나무 블록 탑에서 돌아가며 블록을 쏙 빼서 맨 위에 올려요. 와르르 무너뜨리면 걸려요! 블록을 고르면 얼마나 흔들릴지 얼굴로 알려 줘요.</p>
+      <div class="tags"><span>3D</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1016,7 +1029,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 79개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 80개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1055,6 +1068,7 @@ const REC={
   'color-night':()=>{const v=B('colorNightNights');return v?`${n(v)}밤 성공`:null},
   'pop-barrel':()=>{const v=B('popBarrelRounds');return v?`${n(v)}판 놀았어요`:null},
   'hippo-teeth':()=>{const v=B('hippoRounds');return v?`${n(v)}판 놀았어요`:null},
+  'wobble-tower':()=>{const v=B('wobbleRounds');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},
