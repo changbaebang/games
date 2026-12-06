@@ -21,7 +21,7 @@
 | &nbsp;&nbsp;`barrel.h` | 숫자 | `2.6` | 통 높이 |
 | &nbsp;&nbsp;`barrel.c` | 글 | `"#c8843a"` | 통 색 |
 | &nbsp;&nbsp;`barrel.c2` | 글 | `"#7a4a22"` | 테두리 색 |
-| `pop` | 묶음 (2개 항목) |  |  |
+| `pop` | 묶음 (2개 항목) |  | 뽁이가 튀어 오르는 힘 |
 | &nbsp;&nbsp;`pop.v` | 숫자 | `9` | 튀어 오르는 빠르기 |
 | &nbsp;&nbsp;`pop.g` | 숫자 | `20` | 떨어지는 힘 |
 | `botThink` | 목록 (2개) | `[0.8, 1.8]` | 컴퓨터 친구가 생각하는 초 [가장 짧게, 가장 길게] |
@@ -53,4 +53,4 @@
 | &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.distMax` | 숫자 | `14` | 가장 멀리 축소할 때 거리 |
 | &nbsp;&nbsp;&nbsp;&nbsp;`view3d.camera.zoomTop` | 숫자 | `64` | ＋/－ 버튼 위치(화면 위에서 px) |
 
-항목 38개 · 뜻이 적힌 항목 37개
+항목 38개 · 뜻이 적힌 항목 38개

@@ -423,6 +423,19 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>통통 뽁이</h2><p>통 속에서 잠든 뽁이! 돌아가며 구멍에 장난감 칼을 꽂아요. 어느 구멍에서 뿅! 튀어나올지 몰라 두근두근. 컴퓨터 친구와 하거나 2~4명이 한 기기로 돌아가며 해요.</p>
       <div class="tags"><span>3D</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./hippo-teeth/" style="--c:#8a6ae0">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#cdeefa"/><ellipse cx="160" cy="190" rx="170" ry="40" fill="#9ad86a"/>
+      <ellipse cx="160" cy="140" rx="80" ry="40" fill="#a890e0"/><ellipse cx="160" cy="128" rx="64" ry="26" fill="#ff8aa8"/><ellipse cx="160" cy="130" rx="26" ry="12" fill="#ff5a7a"/>
+      <g fill="#fff"><rect x="106" y="116" width="10" height="14" rx="3"/><rect x="120" y="128" width="10" height="14" rx="3"/><rect x="136" y="136" width="10" height="14" rx="3"/><rect x="152" y="138" width="10" height="14" rx="3"/><rect x="168" y="138" width="10" height="14" rx="3"/><rect x="184" y="134" width="10" height="14" rx="3"/><rect x="200" y="126" width="10" height="14" rx="3"/></g>
+      <rect x="152" y="138" width="10" height="14" rx="3" fill="#ffb0c0"/>
+      <ellipse cx="160" cy="70" rx="80" ry="36" fill="#a890e0" transform="rotate(-8 160 100)"/><ellipse cx="120" cy="44" rx="16" ry="18" fill="#fff"/><ellipse cx="196" cy="38" rx="16" ry="18" fill="#fff"/><circle cx="122" cy="46" r="8" fill="#2a2050"/><circle cx="198" cy="40" r="8" fill="#2a2050"/>
+      <circle cx="140" cy="86" r="5" fill="#5a3a8a"/><circle cx="178" cy="80" r="5" fill="#5a3a8a"/><rect x="118" y="96" width="9" height="18" rx="4" fill="#fff"/><rect x="194" y="90" width="9" height="18" rx="4" fill="#fff"/>
+      <text x="236" y="70" font-size="30" font-family="sans-serif" fill="#ff5a8a" stroke="#fff" stroke-width="3" paint-order="stroke">앙!</text>
+    </svg>
+    <div class="info"><h2>하품 하마</h2><p>하마가 입을 쩌억 벌리고 하품해요. 돌아가며 이를 하나씩 꾹! 아픈 이를 누르면 앙! 하고 입을 닫아요. 컴퓨터 친구와 하거나 2~4명이 돌아가며 해요.</p>
+      <div class="tags"><span>3D</span><span>보드게임</span><span>같이 하기</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1003,7 +1016,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 78개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 79개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1041,6 +1054,7 @@ const REC={
   'dino-grow':()=>{const v=B('dinoBest');return v?`최고 크기 ${n(v)}`:null},
   'color-night':()=>{const v=B('colorNightNights');return v?`${n(v)}밤 성공`:null},
   'pop-barrel':()=>{const v=B('popBarrelRounds');return v?`${n(v)}판 놀았어요`:null},
+  'hippo-teeth':()=>{const v=B('hippoRounds');return v?`${n(v)}판 놀았어요`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},

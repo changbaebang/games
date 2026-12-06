@@ -1,0 +1,23 @@
+/* Party 공통 화면 (common/party.js). 게임 style.css 에서 --pt-bg, --pt-ac, --pt-ac2, --pt-ink 로 색만 바꿔요. */
+:root{--pt-ac:#ff8a4a;--pt-ac2:#c85a2a;--pt-ink:#4a3020;--pt-soft:#fff0e0;--pt-soft2:#e8c4a0}
+#ptPlayers{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5;max-width:calc(100% - 110px);justify-content:center}
+.ptPl{background:#fff;color:var(--pt-ink);border-radius:14px;padding:4px 10px;font-size:16px;border:3px solid var(--c);white-space:nowrap;transition:transform .2s}
+.ptPl.on{transform:scale(1.1);background:var(--c);color:#fff}
+#ptMsg{position:fixed;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 46px);transform:translateX(-50%);font-size:clamp(17px,4.6vw,26px);background:rgba(255,255,255,.88);color:var(--pt-ink);border-radius:14px;padding:4px 14px;z-index:5;white-space:nowrap;pointer-events:none}
+#ptMsg:empty,#ptLeft:empty{display:none}
+#ptLeft{position:fixed;left:50%;bottom:calc(44px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:17px;background:rgba(255,255,255,.8);color:var(--pt-ink);border-radius:12px;padding:3px 12px;z-index:5;pointer-events:none;white-space:nowrap}
+#ptBig{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(0);font-size:clamp(60px,18vw,120px);color:#ff5a8a;-webkit-text-stroke:5px #fff;paint-order:stroke;z-index:7;pointer-events:none;white-space:nowrap}
+#ptBig.on{animation:ptBig 1.6s ease-out forwards}
+@keyframes ptBig{0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg)}20%{transform:translate(-50%,-50%) scale(1.25) rotate(8deg)}35%{transform:translate(-50%,-50%) scale(1) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+.ptOv{position:fixed;inset:0;display:grid;place-items:center;z-index:10;padding:12px;background:rgba(60,40,30,.35)}
+.ptOv[hidden]{display:none}
+.ptCard{background:#fff;color:var(--pt-ink);border-radius:22px;padding:18px 20px;max-width:440px;width:100%;max-height:calc(100dvh - 20px);overflow:auto;text-align:center;box-shadow:0 8px 0 var(--pt-ac2)}
+.ptCard h1{font-size:42px;margin:0 0 6px;color:var(--pt-ac);font-weight:400}
+.ptCard h2{font-size:30px;margin:0 0 6px;color:var(--pt-ac);font-weight:400}
+.ptCard p{margin:4px 0 10px;font-size:16px;opacity:.85}.ptSmall{font-size:13px!important}.ptSmall a{color:inherit}
+.ptHuge{font-size:56px;margin:0!important;line-height:1.1;opacity:1!important}
+.ptBtn{font:inherit;font-size:19px;border:0;border-radius:14px;padding:11px 18px;background:var(--pt-ac);color:#fff;box-shadow:0 5px 0 var(--pt-ac2);cursor:pointer;min-height:50px;width:100%}
+.ptBtn.soft{background:var(--pt-soft);box-shadow:0 5px 0 var(--pt-soft2);color:var(--pt-ink)}.ptBtn:active{transform:translateY(3px)}
+.ptBtns{display:grid;gap:10px;margin-top:8px}
+.ptRule{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:14px}.ptRule[hidden]{display:none}.ptRule span{font-size:16px}.ptRule .ptBtn{font-size:15px;min-height:44px;padding:8px 10px}
+@media (max-width:520px){#ptPlayers{gap:4px}.ptPl{font-size:13px;padding:3px 6px;border-width:2px}.ptPl.on{transform:scale(1.06)}#ptMsg{font-size:17px;top:calc(max(8px,env(safe-area-inset-top)) + 38px)}}

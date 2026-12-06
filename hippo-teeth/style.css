@@ -1,0 +1,10 @@
+/* VOICE: 꾹… 꾹… 앙! 깔깔
+   IDEA: 하품하는 하마 이를 돌아가며 누르다 아픈 이에 앙!
+   PICTURE: 물가 풀밭 위 보라 하마가 입을 크게 벌리고 앞을 봐요
+   COLOUR and TYPE: 하늘 연두 바탕, 보라 하마, 분홍 입 / Jua
+   LAYOUT: 위 사람들 줄, 가운데 하마 입, 아래 안내 (공통 Party 화면) */
+:root{--pt-ac:#8a6ae0;--pt-ac2:#5a40b0;--pt-ink:#2a2050;--pt-soft:#f0ecff;--pt-soft2:#c8bce8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cdeefa;font-family:'Jua',system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#game{position:fixed;inset:0}#game canvas{display:block}
+.help{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:13px;color:#2a2050;background:rgba(255,255,255,.6);padding:4px 12px;border-radius:10px;pointer-events:none;z-index:5;white-space:nowrap}
