@@ -646,6 +646,17 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
     <div class="info"><h2>딱딱 야구</h2><p>공이 홈에 딱 올 때 치기! 던질 때는 빠른 공·휘는 공·느린 공을 골라 원하는 곳에 던져요. 곰돌이와 3회 경기를 하거나 홈런 더비로 홈런을 겨뤄요.</p>
       <div class="tags"><span>3D</span><span>스포츠</span><span>같이 하기</span></div><span class="play">플레이</span></div>
   </a>
+  <a class="game" href="./escape-room/" style="--c:#8a5ae8">
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect width="320" height="200" fill="#ffe4ec"/><rect y="150" width="320" height="50" fill="#e8b88a"/>
+      <rect x="130" y="50" width="60" height="100" rx="4" fill="#c8743a"/><rect x="138" y="58" width="44" height="36" fill="#b8642a"/><rect x="138" y="102" width="44" height="40" fill="#b8642a"/><circle cx="142" cy="100" r="4" fill="#ddd"/>
+      <rect x="196" y="86" width="26" height="24" rx="5" fill="#ffd23f"/><path d="M201 86 V78 A8 8 0 0 1 217 78 V86" stroke="#ffd23f" stroke-width="4" fill="none"/>
+      <text x="40" y="110" font-size="40" font-family="sans-serif">🔦</text><text x="240" y="70" font-size="34" font-family="sans-serif">🔍</text><text x="250" y="140" font-size="30" font-family="sans-serif">🗝️</text>
+      <text x="60" y="44" font-size="20" font-family="sans-serif" fill="#8a5ae8">3 · 5 · 2 ?</text>
+    </svg>
+    <div class="info"><h2>꼬마 탐정 방탈출</h2><p>방에 갇혔어요! 물건을 눌러 살펴보고, 단서를 모아 숫자·색깔·화살표·모양 자물쇠를 풀어요. 내 방 → 부엌 → 과학실 → 마법 도서관, 막히면 💡 힌트!</p>
+      <div class="tags"><span>퍼즐</span><span>방탈출</span></div><span class="play">플레이</span></div>
+  </a>
   <a class="game" href="./night-rush/" style="--c:#ff3b8a">
     <svg viewBox="0 0 320 200" aria-hidden="true">
       <rect width="320" height="200" fill="#0b1030"/>
@@ -1226,7 +1237,7 @@ footer{max-width:1100px;margin:30px auto 0;color:var(--mute);font-size:15px}
       <div class="tags"><span>규칙과 대응·평균과 가능성</span><span>5학년</span><span>단계별 별 모으기</span></div><span class="play">플레이</span></div>
   </a>
 </main>
-<footer>게임 97개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
+<footer>게임 98개 · 처음 열 때는 인터넷이 필요하고, 한 번 연 게임은 오프라인에서도 열려요. 기록은 이 기기의 브라우저에만 저장돼요.</footer>
 <script>
 {
 const B=k=>window.Arcade?Arcade.best(k):null,n=v=>Math.round(v).toLocaleString(),mmss=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -1283,6 +1294,7 @@ const REC={
   'hoop-shot':()=>{const v=B('hoopBest');return v?`최고 ${n(v)}점`:null},
   'pk-shootout':()=>{const v=B('pkWins');return v?`${n(v)}번 이겼어요`:null},
   'home-run':()=>{const v=B('derbyBest');return v?`홈런 더비 ${n(v)}개`:null},
+  'escape-room':()=>{const v=B('escapeRooms');return v?`방 ${n(v)}개 탈출`:null},
   'night-rush':()=>{const w=B('nightRushWins'),e=B('nightRushEscapes');const a=[];if(w)a.push(`우승 ${n(w)}번`);if(e)a.push(`탈출 ${n(e)}번`);return a.length?a.join(' · '):null},
   'block-hunter':()=>{const v=B('blockHunterBest'),w=B('blockHunterWave');return v?`최다 처치 ${n(v)}마리`+(w?` · 웨이브 ${n(w)}`:''):null},
   'ace-strike':()=>{const v=B('aceHi');return v?`최고 ${n(v)}점`:null},

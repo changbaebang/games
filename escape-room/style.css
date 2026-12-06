@@ -1,0 +1,51 @@
+/* VOICE: 흠… 이건 뭐지? 찾았다! 딸깍!
+   IDEA: 물건 살펴보고 단서 모아 자물쇠 풀기
+   PICTURE: 따뜻한 방 한쪽 벽, 큼직한 물건들, 아래 가방
+   COLOUR and TYPE: 방마다 다른 벽 색, 나무 바닥, 노란 강조 / Jua
+   LAYOUT: 위 방 이름·시간, 양옆 ◀▶, 가운데 벽과 물건, 아래 말풍선과 가방 */
+:root{--pt-ac:#8a5ae8;--pt-ac2:#5a3ab0;--pt-ink:#2a2050;--pt-soft:#f0ecff;--pt-soft2:#c8bce8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#2a2050;font-family:'Jua',system-ui,sans-serif;color:#2a2050;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#scene{position:fixed;inset:0}
+#wallBg{position:absolute;inset:0 0 22% 0;background:var(--wall);background-image:radial-gradient(circle,rgba(255,255,255,.35) 2px,transparent 3px);background-size:34px 34px;transition:background-color .3s}
+#floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:var(--floor);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 80px);border-top:6px solid rgba(0,0,0,.12)}
+#things,#viewBox{position:absolute;inset:0}
+.th{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25));transition:transform .15s;font-family:'Jua',system-ui,sans-serif;color:#2a2050}
+.th:hover{transform:translate(-50%,-50%) scale(1.08)}.th:active{transform:translate(-50%,-50%) scale(.95)}
+.th.txt{background:#2a2a3a;color:#fff;border-radius:10px;padding:.2em .35em;filter:none}
+.th .lb{display:block;font-size:max(12px,1.6vmin);margin-top:2px;color:#2a2050;opacity:.75;white-space:nowrap}
+.th.pop{animation:pp .4s}
+@keyframes pp{50%{transform:translate(-50%,-50%) scale(1.25)}}
+#top{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5;white-space:nowrap}
+#top span{background:rgba(255,255,255,.85);border-radius:12px;padding:3px 12px;font-size:16px}#top span:empty{display:none}
+.turn{position:fixed;top:45%;transform:translateY(-50%);width:54px;height:84px;border:0;border-radius:18px;background:rgba(255,255,255,.75);font-size:28px;color:#2a2050;z-index:5;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+#leftB{left:max(6px,env(safe-area-inset-left))}#rightB{right:max(6px,env(safe-area-inset-right))}
+#hintB{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));border:0;border-radius:12px;background:#ffe066;font:inherit;font-size:16px;padding:8px 12px;z-index:6;box-shadow:0 3px 0 #c8a020}
+#homeBtn2{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:18px;z-index:8}
+#say{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(92vw,560px);background:#fff;border-radius:18px;padding:10px 16px;font-size:clamp(16px,4.2vw,20px);z-index:7;box-shadow:0 5px 0 rgba(0,0,0,.2);text-align:center}
+#say[hidden]{display:none}
+#bag{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(40,30,80,.85);display:flex;gap:8px;align-items:center;z-index:6;min-height:74px}
+.bagT{font-size:30px}#bagItems{display:flex;gap:8px;overflow-x:auto}
+#bagItems button{border:3px solid transparent;border-radius:14px;background:#fff;font:inherit;font-size:30px;width:58px;height:58px;flex:none}
+#bagItems button.sel{border-color:#ffe066;background:#fff6c0;transform:translateY(-4px)}
+#bagItems:empty::after{content:'아직 비어 있어요';color:#c8c0e8;font-size:15px}
+#viewCard{position:relative;width:min(92vw,620px);height:min(70vh,520px);background:var(--wall);border-radius:22px;border:6px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.25);overflow:hidden}
+#viewHead{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;z-index:2}
+#viewHead b{background:rgba(255,255,255,.85);border-radius:10px;padding:2px 10px;font-weight:400;font-size:17px}
+#viewX{border:0;border-radius:10px;width:38px;height:38px;background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:18px}
+#viewBox{top:44px}
+#lockUI{display:flex;justify-content:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+.dial{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dial button{width:54px;height:40px;border:0;border-radius:10px;background:#eeeaf8;font:inherit;font-size:20px}
+.dial b{display:grid;place-items:center;width:54px;height:62px;border-radius:12px;background:#2a2050;color:#fff;font-size:34px;font-weight:400}
+.slot{width:58px;height:58px;border-radius:50%;border:4px solid #2a2050;cursor:pointer;font-size:30px;display:grid;place-items:center;background:#fff}
+.arrows{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center}
+.arrows button{height:52px;border:0;border-radius:12px;background:#eeeaf8;font-size:26px}
+.seq{display:flex;gap:6px;justify-content:center;min-height:44px;width:100%;font-size:32px}
+#lockCard.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#roomList{display:grid;gap:8px;margin:8px 0}
+#roomList button{display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:18px;border:0;border-radius:14px;padding:12px 14px;background:var(--c);color:#2a2050;box-shadow:0 4px 0 rgba(0,0,0,.15);min-height:54px}
+#roomList button:disabled{opacity:.45}
+.stars{font-size:32px;letter-spacing:4px;margin:0}
+@media (max-width:600px){.turn{width:44px;height:70px;font-size:22px}}

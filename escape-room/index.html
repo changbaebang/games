@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>꼬마 탐정 방탈출</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<script src="../common/arcade.js"></script>
+<link rel="stylesheet" href="../common/party.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="scene"><div id="wallBg"></div><div id="floor"></div><div id="things"></div></div>
+<div id="top"><span id="roomN"></span><span id="wallN"></span><span id="timer"></span></div>
+<button class="turn" id="leftB" aria-label="왼쪽으로 돌기">◀</button><button class="turn" id="rightB" aria-label="오른쪽으로 돌기">▶</button>
+<button id="hintB">💡 힌트</button>
+<button id="homeBtn2" aria-label="처음 화면">✕</button>
+<div id="say" hidden></div>
+<div id="bag"><span class="bagT">🎒</span><div id="bagItems"></div></div>
+<div class="ptOv" id="viewOv" hidden><div id="viewCard"><div id="viewHead"><b id="viewN"></b><button id="viewX">✕</button></div><div id="viewBox"></div></div></div>
+<div class="ptOv" id="lockOv" hidden><div class="ptCard" id="lockCard"><h2 id="lockT">🔒</h2><p id="lockP"></p><div id="lockUI"></div><div class="ptBtns"><button class="ptBtn" id="lockGo">열어 보기</button><button class="ptBtn soft" id="lockX">그만</button></div></div></div>
+<div class="ptOv" id="titleOv"><div class="ptCard">
+  <h1>꼬마 탐정 방탈출</h1>
+  <p>방에 갇혔어요! 물건을 눌러 살펴보고, 단서를 모아 자물쇠를 풀어요. 🎒 가방 속 물건은 눌러서 고른 다음 쓸 곳을 눌러요. ◀ ▶ 로 방을 둘러봐요.</p>
+  <div id="roomList"></div>
+  <p class="ptSmall"><a href="../">← 게임 목록으로</a></p>
+</div></div>
+<div class="ptOv" id="clearOv" hidden><div class="ptCard"><p class="ptHuge">🎉</p><h2 id="clearT">탈출 성공!</h2><p id="clearS"></p><p class="stars" id="clearStars"></p><div class="ptBtns"><button class="ptBtn" id="nextB">다음 방</button><button class="ptBtn soft" id="listB">방 고르기</button></div></div></div>
+<script src="game.js"></script>
+</body></html>
